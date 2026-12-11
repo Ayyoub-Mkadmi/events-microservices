@@ -63,69 +63,69 @@
   ],
   "assertions": [
     {
-      "name": null,
+      "name": "Statut HTTP 200",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 201",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 202",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 202",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 200",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 202",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 202",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 200",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 400",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 200",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 503",
       "passed": true,
       "error": null
     },
     {
-      "name": null,
+      "name": "Statut HTTP 503",
       "passed": true,
       "error": null
     }
   ],
   "scriptErrors": [],
   "error": null,
-  "timestamp": "2026-12-11T17:06:26.502266+00:00",
+  "timestamp": "2026-12-11T17:15:22.801067+00:00",
   "engine": "Existing Postman Desktop bundled Postman Runtime",
   "desktopVersion": "12.30.5",
   "status": "PASSED",

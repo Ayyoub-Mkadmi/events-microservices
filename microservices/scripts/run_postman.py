@@ -74,7 +74,7 @@ def main():
               request: (error, cursor, response, request, item) => report.requests.push({
                 name: item.name, status: response ? response.code : null, error: error ? error.message : null}),
               assertion: (cursor, assertions) => assertions.forEach(assertion => report.assertions.push({
-                name: assertion.assertion, passed: !assertion.error,
+                name: assertion.name || assertion.assertion, passed: assertion.passed === true && !assertion.error && !assertion.skipped,
                 error: assertion.error ? assertion.error.message : null})),
               script: (error) => { if (error) report.scriptErrors.push(error.message); },
               done: error => resolve({...report, error: error ? error.message : null})

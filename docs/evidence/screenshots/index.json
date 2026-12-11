@@ -1,0 +1,65 @@
+[
+  {
+    "page": "interface-cqrs",
+    "url": "http://localhost:18080",
+    "queryParticipant": "0b594ca5-70cb-42c4-8abe-ed4a7a132593",
+    "capturedAt": "2026-12-11T17:10:46.376518+00:00",
+    "sha256": "efbb546ae5cca5a4c3354032f225451902867c0e29ff97f53360b627ca0bb20d"
+  },
+  {
+    "page": "eureka-instances",
+    "url": "http://localhost:18761",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:10:48.748944+00:00",
+    "sha256": "754e7899fdaca4a9ea7ef55b5bebf9e2332dcec702a189588a26000bc8d4ab5a"
+  },
+  {
+    "page": "axon-server",
+    "url": "http://localhost:18024",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:10:52.598609+00:00",
+    "sha256": "2697895867ec68cb69a60c634152a5832449e2486c6a7850dd949d064059fdca"
+  },
+  {
+    "page": "prometheus-targets",
+    "url": "http://localhost:19091/targets",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:10:55.176669+00:00",
+    "sha256": "05f48bbb212b3524b4f5e86811a0f60c4c132a9a828de54d0a014aeff04d9640"
+  },
+  {
+    "page": "swagger-roles",
+    "url": "http://localhost:18083/swagger-ui/index.html",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:10:58.511954+00:00",
+    "sha256": "2d1b12482feb36b88be0196381c29b69593edd8f9539cfa9a1f286dec0898b2c"
+  },
+  {
+    "page": "swagger-participants",
+    "url": "http://localhost:18081/swagger-ui/index.html",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:11:01.272845+00:00",
+    "sha256": "950cbe79b852b5f27cbef05676c50ce3f385564e1cc57f8cbb3a48d03f039a00"
+  },
+  {
+    "page": "zipkin-distributed-trace",
+    "url": "http://localhost:19411/zipkin/traces/6b1c2ea59122e4ec3a7d4e2e1b19b6e8",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:11:05.681208+00:00",
+    "sha256": "43671f01fbddfab77a0f67d92b944513568140e9e37956d9ccfabf2274627c7f"
+  },
+  {
+    "page": "grafana-dashboard",
+    "url": "http://localhost:13001/d/events-roles?orgId=1&from=now-15m&to=now",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:11:09.218092+00:00",
+    "sha256": "f4a1c54c4da708141c2b881468baf1acc6690ebc1d3dac96fbf07bcade301d0d"
+  },
+  {
+    "page": "jacoco-role-service",
+    "url": "file:///C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices/microservices/role-service/target/site/jacoco/index.html",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T17:11:15.613307+00:00",
+    "sha256": "e4367c06f22a6958e1cccd1f6b7c866a6b928a5df816e4d53ef465befbf0e0b6"
+  }
+]
