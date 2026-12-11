@@ -86,6 +86,6 @@
   },
   {
     "title": "Git : une traçabilité réelle",
-    "description": "Commits séparés par responsabilité, branche issue du commit initial et preuves versionnées.\n\nL'installation Atlassian est confirmée et la création du projet autorisée. Les outils Jira restent absents de cette session : aucun projet ou ticket n'est inventé.\n\nLe backlog d'import et les liens de commits sont préparés."
+    "description": "Commits structures et preuves versionnees.\n\nOutils Atlassian disponibles ; site Jira HTTP 404 : Site temporarily unavailable. Le connecteur ne cree pas de projet Jira.\n\nAucun ticket invente. Reactiver le site et creer le projet logiciel EVMS dans Jira."
   }
 ]

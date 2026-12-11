@@ -1,3 +1,6 @@
+> Actualisation Jira, 11 décembre 2026 : Les outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira. Aucun projet ou ticket créé. Réactiver le site et créer le projet logiciel EVMS dans Jira permettra de remplir le backlog préparé.
+> Les mentions antérieures d’outils absents décrivent la session précédente.
+
 # Grille DS Microservices et preuves
 
 Les deux PDF fournis sont les références du devoir. Ils ne sont pas inclus ici :

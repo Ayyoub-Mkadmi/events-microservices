@@ -100,3 +100,8 @@ Le journal a survécu et une commande suivante a produit INVITE, revision 3.
 Le test d'instance restante observe le service rendu ; il ne mesure pas un délai
 garanti d'éviction dans les caches Eureka. Les caches sont explicitement documentés.
 Preuve : evidence/runtime/failure-scenarios.json. Aucun volume supprimé.
+
+## Jira status update - 2026-12-11
+
+Atlassian tools are available. Jira returns HTTP 404: Site temporarily unavailable. The connector exposes no Jira project creation operation. No project or issues have been created. Reactivate Jira and create the software project EVMS in its interface; the prepared backlog can then be populated.
+Evidence: evidence/jira-blocker.json.

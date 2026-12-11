@@ -17,7 +17,7 @@
     "atlassianInstalled": true,
     "jiraReadWriteScopesConfirmed": true
   },
-  "blocker": "No Atlassian/Jira tools are exposed in this active session. Do not claim project or tickets were created.",
+  "blocker": "Atlassian tools are available. Jira returns HTTP 404: Site temporarily unavailable. The connector exposes no Jira project creation operation. No project or issues have been created. Reactivate Jira and create the software project EVMS in its interface; the prepared backlog can then be populated.",
   "instructions": [
     "Read accessible Atlassian resources to locate the user's Jira site.",
     "Search for this project before creating it; check the proposed key for collisions.",

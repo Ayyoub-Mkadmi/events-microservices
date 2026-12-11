@@ -116,7 +116,7 @@ def main():
         jira = json.loads(jira_path.read_text(encoding="utf-8"))
         text("Git et Jira : une traçabilité réelle", "Commits séparés par responsabilité, branche issue du commit initial.\n\nProjet Jira : " + jira["projectUrl"] + "\nTickets réels reliés aux commits et aux vérifications.\n\nLes statuts reflètent les résultats effectivement obtenus.")
     else:
-        text("Git : une traçabilité réelle", "Commits séparés par responsabilité, branche issue du commit initial et preuves versionnées.\n\nL'installation Atlassian est confirmée et la création du projet autorisée. Les outils Jira restent absents de cette session : aucun projet ou ticket n'est inventé.\n\nLe backlog d'import et les liens de commits sont préparés.")
+        text("Git et Jira : situation établie", "Commits structurés et preuves versionnées.\n\nLes outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira.\n\nAucun ticket inventé ; backlog préparé. Réactiver le site et créer le projet logiciel EVMS dans Jira.")
     destination = ROOT / "docs/presentation/slides.json"
     destination.parent.mkdir(exist_ok=True)
     destination.write_text(json.dumps(slides, ensure_ascii=False, indent=2), encoding="utf-8")
