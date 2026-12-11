@@ -67,7 +67,23 @@ réussie après les 35 tests du reactor complet.
 
 ## Jira — état de la connexion
 
+## Acceptation distribuée réussie
+
+42 contrôles HTTP réussis sur la pile réelle : catalogue initial, comptes Gateway,
+Eureka avec deux instances Participant, configuration centrale, cycle CQRS complet,
+404/409 transportés par Axon, projection MySQL et retrait sans suppression.
+Les compteurs des serveurs Participant montrent exactement trois appels pour une
+panne logique. Circuit ouvert rapide, récupération half-open, rafale 429 et timeout
+sur réponse de six secondes vérifiés. Six targets Prometheus UP, datasource Grafana
+saine, requête Grafana réelle et trace Zipkin commune aux deux services métier.
+Preuve : evidence/runtime/acceptance.json. Les pannes physiques continuent ensuite.
+
+## Jira — autorisation conservée
+
 L'utilisateur a installé Atlassian et autorisé la création d'un projet Events
 Microservices. L'installation est confirmée par l'annuaire des plugins. Les outils
 Jira ne sont toutefois pas encore exposés dans cette session active ; aucun projet
 ou ticket n'est annoncé créé à ce jalon. L'autorisation reste acquise.
+La connexion Primary dispose bien de scopes Jira lecture/écriture ; aucune nouvelle
+autorisation de compte n'est nécessaire. Le blocage porte sur les outils absents
+de la session, pas sur un refus ou un mot de passe manquant.

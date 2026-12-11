@@ -18,7 +18,7 @@ for line in (ROOT / ".env").read_text(encoding="utf-8-sig").splitlines():
         ENV[key] = value
 AUTH = "Basic " + base64.b64encode(
     (ENV.get("DEMO_USERNAME", "etudiant") + ":" + ENV["DEMO_PASSWORD"]).encode()).decode()
-BASE = "http://localhost:18080"
+BASE = "http://127.0.0.1:18080"
 REPORT = {"timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(), "checks": []}
 
 
@@ -27,6 +27,10 @@ def request(path, method="GET", body=None, auth=True, timeout=25):
     if auth:
         headers["Authorization"] = auth if isinstance(auth, str) else AUTH
     url = path if path.startswith("http") else BASE + path
+    # Ports bind IPv4 only. Windows IPv6 localhost fallback otherwise adds ~2s,
+    # invalidating latency measurements of a fast open circuit.
+    if url.startswith("http://localhost:"):
+        url = url.replace("http://localhost:", "http://127.0.0.1:", 1)
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
                                  method=method, headers=headers)
     try:
@@ -66,7 +70,14 @@ def scenario():
     for port in [18888, 18761, 18080, 18081, 18082, 18083]:
         eventually(f"http://localhost:{port}/actuator/health", lambda s, d: s == 200 and d["status"] == "UP", auth=False)
     check("six service endpoints healthy", True)
-    code, registry = request("http://localhost:18761/eureka/apps", auth=False)
+    def registered(status, data):
+        if status != 200 or not data:
+            return False
+        entries = data.get("applications", {}).get("application", [])
+        counts = {entry["name"]: len([instance for instance in entry.get("instance", [])
+                                     if instance.get("status") == "UP"]) for entry in entries}
+        return counts.get("PARTICIPANT-SERVICE") == 2 and counts.get("ROLE-SERVICE") == 1 and counts.get("GATEWAY") == 1
+    code, registry = eventually("http://localhost:18761/eureka/apps", registered, auth=False)
     applications = registry.get("applications", {}).get("application", []) if registry else []
     counts = {entry["name"]: len(entry.get("instance", [])) for entry in applications}
     check("Eureka registers both directory instances and business routing services", code == 200
@@ -74,7 +85,8 @@ def scenario():
           and counts.get("GATEWAY") == 1, counts)
     code, _ = request("/api/catalogue/roles", auth=False)
     check("Gateway rejects anonymous API requests", code == 401)
-    code, roles = request("/api/catalogue/roles")
+    code, roles = eventually("/api/catalogue/roles", lambda s, data: s == 200 and data is not None
+                             and set(data) == {"INVITE", "ORGANISATEUR", "SERVEUR", "ANIMATEUR"}, seconds=120)
     check("Original Tache enum preserved", code == 200 and set(roles) == {"INVITE", "ORGANISATEUR", "SERVEUR", "ANIMATEUR"})
     code, config = request("http://localhost:18888/role-service/default", auth=False)
     check("Central configuration served", code == 200 and any(
@@ -82,15 +94,22 @@ def scenario():
     code, participant = request("/api/participants", "POST", {"nom": "Demonstration", "prenom": "Amal"})
     check("Participant created", code == 201)
     pid = participant["id"]
+    REPORT["participantId"] = pid
+    eventually("/api/demo/participants/" + pid, lambda s, data: s == 200 and not data["degraded"], seconds=120)
     instances = set()
     for _ in range(8):
         code, p = request("/api/participants/" + pid)
         check("Participant routed successfully", code == 200)
         instances.add(p["instanceId"])
     check("Gateway balances two participant instances", len(instances) == 2, sorted(instances))
+    code, _ = request("/api/commands/roles/" + pid, "PUT", {"tache": "INVITE"})
+    check("Remote missing aggregate is a controlled 404", code == 404)
     code, _ = request("/api/commands/roles/" + pid, "POST")
     check("Axon profile registration accepted", code == 202)
     eventually("/api/queries/roles/" + pid, lambda s, d: s == 200 and d["tache"] is None)
+    time.sleep(1)
+    code, _ = request("/api/commands/roles/" + pid, "POST")
+    check("Duplicate aggregate registration is a controlled 409", code == 409)
     time.sleep(1)
     code, _ = request("/api/commands/roles/" + pid, "PUT", {"tache": "SERVEUR"})
     check("Role command accepted", code == 202)
@@ -115,7 +134,7 @@ def scenario():
     def unavailable_requests():
         count = 0
         for port in [18081, 18082]:
-            with urllib.request.urlopen(f"http://localhost:{port}/actuator/prometheus", timeout=5) as response:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/actuator/prometheus", timeout=5) as response:
                 exposition = response.read().decode()
             for line in exposition.splitlines():
                 if line.startswith("http_server_requests_seconds_count{") and 'status="503"' in line and 'uri="/participants/{id}"' in line:

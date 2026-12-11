@@ -8,5 +8,7 @@ docker compose --project-directory $projectRoot -f "$projectRoot/compose.yml" co
 if ($LASTEXITCODE -ne 0) { throw 'Invalid Compose configuration.' }
 docker compose --project-directory $projectRoot -f "$projectRoot/compose.yml" up -d --build --wait --wait-timeout 240
 if ($LASTEXITCODE -ne 0) { throw 'Stack startup failed; inspect docker compose logs.' }
+python (Join-Path $PSScriptRoot 'wait_ready.py')
+if ($LASTEXITCODE -ne 0) { throw 'Gateway routing is not ready after discovery propagation.' }
 Write-Host 'Containers requested. Run python scripts/verify.py for real readiness and scenario checks.'
 exit 0

@@ -1,0 +1,230 @@
+{
+  "timestamp": "2026-12-11T16:57:48.097304+00:00",
+  "checks": [
+    {
+      "name": "six service endpoints healthy",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Eureka registers both directory instances and business routing services",
+      "passed": true,
+      "details": {
+        "GATEWAY": 1,
+        "ROLE-SERVICE": 1,
+        "PARTICIPANT-SERVICE": 2
+      }
+    },
+    {
+      "name": "Gateway rejects anonymous API requests",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Original Tache enum preserved",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Central configuration served",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant created",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Participant routed successfully",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Gateway balances two participant instances",
+      "passed": true,
+      "details": [
+        "participant-1",
+        "participant-2"
+      ]
+    },
+    {
+      "name": "Remote missing aggregate is a controlled 404",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Axon profile registration accepted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Duplicate aggregate registration is a controlled 409",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Role command accepted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "MySQL projection updated",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Unknown role rejected",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Clear command accepted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Clearing role preserves participant",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Synchronous service call works",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Synchronous service call works",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Synchronous service call works",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Synchronous service call works",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Role service balances participant instances",
+      "passed": true,
+      "details": [
+        "participant-1",
+        "participant-2"
+      ]
+    },
+    {
+      "name": "Availability fallback is honest",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Retries include two 500 ms pauses",
+      "passed": true,
+      "details": 1.156
+    },
+    {
+      "name": "One logical failure makes exactly three real HTTP attempts",
+      "passed": true,
+      "details": 3.0
+    },
+    {
+      "name": "Corrupt response rejected",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Open circuit fails fast",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Half-open probe recovers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Half-open probe recovers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Rate limiter returns 429 for burst",
+      "passed": true,
+      "details": {
+        "200": 5,
+        "429": 7
+      }
+    },
+    {
+      "name": "Response exceeding five seconds times out",
+      "passed": true,
+      "details": 16.125
+    },
+    {
+      "name": "Prometheus scrapes all six services",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Grafana datasource is healthy",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Grafana queries real collected data",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Zipkin receives business-service spans",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Shared trace crosses both business services",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "participantId": "cb76ef5f-712d-490b-adeb-508453d2fdd9",
+  "status": "PASSED"
+}
