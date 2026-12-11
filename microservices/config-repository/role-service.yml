@@ -1,0 +1,62 @@
+server:
+  port: 18083
+spring:
+  datasource:
+    url: ${ROLE_DB_URL:jdbc:mysql://localhost:13317/roles}
+    username: ${ROLE_DB_USER:roles}
+    password: ${ROLE_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+axon:
+  axonserver:
+    servers: ${AXON_SERVER:localhost:18124}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+  eventhandling:
+    processors:
+      roles:
+        mode: tracking
+        initial-segment-count: 1
+        thread-count: 1
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db
+resilience4j:
+  retry:
+    instances:
+      participants:
+        max-attempts: 3
+        wait-duration: 500ms
+        retry-exceptions:
+          - tn.esprit.events.role.ParticipantUnavailableException
+  circuitbreaker:
+    instances:
+      participants:
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+        ignore-exceptions:
+          - tn.esprit.events.role.ParticipantNotFoundException
+  ratelimiter:
+    instances:
+      participants:
+        limit-for-period: 5
+        limit-refresh-period: 1s
+        timeout-duration: 0
+demo:
+  participant-base-url: ${PARTICIPANT_BASE_URL:http://participant-service}
+  faults:
+    enabled: ${DEMO_FAULTS_ENABLED:false}
