@@ -67,9 +67,9 @@ def eventually(path, predicate, seconds=90, auth=True):
 
 
 def scenario():
-    for port in [18888, 18761, 18080, 18081, 18082, 18083]:
+    for port in [18888, 18761, 18080, 18081, 18082, 18083, 18084, 18085, 18086, 18087]:
         eventually(f"http://localhost:{port}/actuator/health", lambda s, d: s == 200 and d["status"] == "UP", auth=False)
-    check("six service endpoints healthy", True)
+    check("ten application endpoints healthy", True)
     def registered(status, data):
         if status != 200 or not data:
             return False
@@ -176,15 +176,15 @@ def scenario():
     code, result = request("/api/demo/participants/" + pid + "?fault=slow")
     elapsed = time.monotonic() - start
     check("Response exceeding five seconds times out", code == 503 and result["degraded"] and 15 <= elapsed < 22, round(elapsed, 3))
-    eventually("http://localhost:19091/api/v1/targets", lambda s, d: s == 200 and len(d["data"]["activeTargets"]) == 6
+    eventually("http://localhost:19091/api/v1/targets", lambda s, d: s == 200 and len(d["data"]["activeTargets"]) == 10
                and all(t["health"] == "up" for t in d["data"]["activeTargets"]), auth=False)
-    check("Prometheus scrapes all six services", True)
+    check("Prometheus scrapes all ten applications", True)
     grafana_auth = "Basic " + base64.b64encode(("etudiant:" + ENV["GRAFANA_PASSWORD"]).encode()).decode()
     code, health = request("http://localhost:13001/api/datasources/uid/events-prometheus/health", auth=grafana_auth)
     check("Grafana datasource is healthy", code == 200 and health.get("status") == "OK")
     code, metrics = request("http://localhost:13001/api/datasources/proxy/uid/events-prometheus/api/v1/query?query=up", auth=grafana_auth)
     check("Grafana queries real collected data", code == 200 and metrics.get("status") == "success"
-          and len(metrics["data"]["result"]) == 6)
+          and len(metrics["data"]["result"]) == 10)
     eventually("http://localhost:19411/api/v2/services",
                lambda s, d: s == 200 and "role-service" in d and "participant-service" in d, auth=False)
     check("Zipkin receives business-service spans", True)

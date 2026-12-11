@@ -16,6 +16,30 @@ spring:
             - Path=/api/commands/**,/api/queries/**,/api/catalogue/**,/api/demo/**
           filters:
             - StripPrefix=1
+        - id: event
+          uri: lb://event-service
+          predicates:
+            - Path=/api/events/**
+          filters:
+            - StripPrefix=1
+        - id: logistics
+          uri: lb://logistics-service
+          predicates:
+            - Path=/api/logistics/**
+          filters:
+            - StripPrefix=1
+        - id: feedback
+          uri: lb://feedback-service
+          predicates:
+            - Path=/api/feedback/**
+          filters:
+            - StripPrefix=1
+        - id: statistics
+          uri: lb://statistics-service
+          predicates:
+            - Path=/api/statistics/**
+          filters:
+            - StripPrefix=1
 demo:
   security:
     username: ${DEMO_USERNAME:etudiant}

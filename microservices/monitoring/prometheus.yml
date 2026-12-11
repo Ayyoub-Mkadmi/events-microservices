@@ -11,3 +11,7 @@ scrape_configs:
           - role-service:18083
           - config-server:18888
           - discovery-server:18761
+          - event-service:18084
+          - logistics-service:18085
+          - feedback-service:18086
+          - statistics-service:18087

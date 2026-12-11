@@ -17,7 +17,11 @@ def check(name,valid,details=None):
 
 def main():
     for port,expected in [(18081,["/participants","/participants/{id}"]),
-                          (18083,["/commands/roles/{id}","/queries/roles/{id}","/catalogue/roles"])]:
+                          (18083,["/commands/roles/{id}","/queries/roles/{id}","/queries/roles/{id}/history","/catalogue/roles"]),
+                          (18084,["/events","/events/{id}/registrations"]),
+                          (18085,["/logistics/resources","/logistics/reservations"]),
+                          (18086,["/feedback","/feedback/{id}"]),
+                          (18087,["/statistics/live","/statistics/snapshots"])]:
         status,spec=api.request(f"http://127.0.0.1:{port}/v3/api-docs",auth=False)
         check("Live OpenAPI document "+str(port),status==200 and all(path in spec.get("paths",{}) for path in expected),expected)
         status,_=api.request(f"http://127.0.0.1:{port}/swagger-ui/index.html",auth=False)
