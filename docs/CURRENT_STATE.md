@@ -1,5 +1,12 @@
 # État de reprise — 11 décembre 2026
 
+Extension en cours après la livraison initiale : voir EXPANSION_PLAN.md.
+Branche feat/participant-roles-microservices avancée sans réécriture à 1c8b97e.
+Changements non encore validés : recherche/pagination Participant et historique
+réel Axon. KAN-11 suit la comparaison ; KAN-1 est rouvert. Ne pas annoncer
+l'extension terminée avant les nouveaux tests et contrôles. Les résultats
+ci-dessous concernent la livraison initiale.
+
 Dépôt personnel : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
 Origine : mhbxii/pipeline_devops_igl5 ; base exacte de7dfdae59987cab76d18946bd8be8cd9cc3e1ff.

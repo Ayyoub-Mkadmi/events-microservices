@@ -1,5 +1,20 @@
 # Journal de validation réelle — 11 décembre 2026
 
+## Extension demandée après comparaison
+
+Le reactor élargi compile et passe 64 tests Maven/Spring, zéro échec ou erreur.
+Le premier run en comptait 55 ; le second ajoute recherche/pagination,
+historique Axon et contrats du client REST. Les tests de concurrence passent
+sur H2 : capacité événement et stock logistique. La vérification MySQL réelle
+reste à exécuter. Quatre bases Docker dédiées créées, saines, sans altérer les
+volumes précédents. L'interface française couvre six espaces de travail.
+
+Référence inspectée en lecture seule : ouemnaa/event-management-microservices,
+develop à 7eabcf68b3e8573029be88178cd42ee551de6203 ; clones ignorés sous .local.
+L'utilisateur demande un périmètre aussi large : voir EXPANSION_PLAN.md.
+Aucun code tiers exécuté ou importé. KAN-11 ouvert ; KAN-1 rouvert.
+Recherche Participant et historique Axon ajoutés mais pas encore validés.
+
 ## Téléchargement et premier démarrage
 
 Docker Desktop a été démarré par l'utilisateur, puis le lancement de la pile locale
