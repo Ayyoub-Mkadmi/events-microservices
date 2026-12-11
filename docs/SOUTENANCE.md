@@ -1,5 +1,10 @@
 # Soutenance — contenu visible des diapositives
 
+Support actuel : presentation/Events-Microservices-Soutenance.pptx et PDF,
+20 diapositives générées depuis slides.json, descriptions visibles et aucune note
+orateur. Les douze sections conceptuelles ci-dessous sont une fiche de défense,
+pas la numérotation de ce support actuel. Voir presentation/validation.json.
+
 Les descriptions ci-dessous sont destinées aux diapositives, sans notes orateur.
 Les preuves de services encore non exécutés doivent être présentées comme attendues.
 
@@ -113,3 +118,27 @@ Ici les retries concernent uniquement la lecture du répertoire.
 
 **Pourquoi garder l'ancien src ?** Pour préserver la contribution d'équipe et montrer
 la provenance. Le reactor microservices ne compile pas ce module historique.
+
+**Pourquoi trois tentatives produisaient-elles six requêtes ?** Un retry implicite
+peut exister sous Resilience4j : LoadBalancer ou Apache HttpClient. Le transport JDK
+est maintenant explicite et le retry Cloud désactivé. Le test de transport emploie
+un vrai serveur HTTP 503 ; le run Docker compte exactement trois appels et deux
+pauses de 500 ms, sans se fier seulement au YAML.
+
+**Pourquoi un 404 local devenait-il 500 avec Axon Server ?** La sérialisation d'une
+exception ne préserve pas sa classe Java comme une exécution locale. CommandFailure
+transporte des codes stables ROLE_NOT_FOUND/ROLE_EXISTS, mappés en 404/409. L'intercepteur
+est enregistré au démarrage Axon pour éviter une dépendance circulaire de beans.
+
+**Pourquoi CREATE_IF_MISSING ?** RegisterRole charge un aggregate existant ou en crée
+un vide. Le handler peut rejeter explicitement un profil existant avant de tenter
+d'écrire un événement de séquence zéro déjà présent.
+
+**Un conteneur healthy suffit-il ?** Non. Eureka et les clients ont des caches.
+Start.ps1 attend les healthchecks puis une réponse authentifiée via la Gateway.
+Le test d'instance restante constate le service rendu sans promettre un délai
+d'éviction précis dans tous les caches.
+
+**Que reste-t-il réellement pour Jira ?** L'accès lecture/écriture est autorisé et
+confirmé, mais les outils ne sont pas chargés dans cette session. Aucune activité
+Jira ne doit être inventée ; la demande du projet et les tickets sont préparés.

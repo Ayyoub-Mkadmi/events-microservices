@@ -11,6 +11,10 @@ Attendre que les six applications répondent et qu'Eureka affiche les deux insta
 participant-service. Le cache et l'enregistrement peuvent demander une minute.
 Exécuter ensuite `python microservices/scripts/verify.py` ; le rapport réel est écrit
 dans microservices/.local/acceptance.json et ne contient aucun mot de passe.
+Les 42 contrôles ont réussi sur la pile réelle. Exécuter ensuite verify_failures.py
+pour les 18 contrôles physiques réversibles, run_postman.py pour la collection
+avec le runtime Desktop installé, puis verify_observability.py pour les 11 contrôles
+Swagger/Grafana/politique effective. Les rapports conservés sont dans evidence/runtime/.
 
 ## Scénario principal
 

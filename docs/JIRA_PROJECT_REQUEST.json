@@ -1,0 +1,85 @@
+{
+  "status": "PREPARED_NOT_CREATED",
+  "project": {
+    "name": "Events Microservices",
+    "preferredKey": "EVMS",
+    "type": "software",
+    "board": "Kanban",
+    "workflow": [
+      "To do",
+      "In progress",
+      "Done"
+    ]
+  },
+  "authorization": {
+    "projectCreationExplicitlyAuthorized": true,
+    "ticketManagementExplicitlyAuthorized": true,
+    "atlassianInstalled": true,
+    "jiraReadWriteScopesConfirmed": true
+  },
+  "blocker": "No Atlassian/Jira tools are exposed in this active session. Do not claim project or tickets were created.",
+  "instructions": [
+    "Read accessible Atlassian resources to locate the user's Jira site.",
+    "Search for this project before creating it; check the proposed key for collisions.",
+    "Use real issue types and workflow transition IDs from that site.",
+    "Do not backdate Jira activity or rewrite Git commits to add issue keys.",
+    "Use evidence links in the created tickets and save actual project/issue URLs in docs/evidence/jira.json.",
+    "After creating and verifying tickets, update documentation and regenerate the final slide."
+  ],
+  "tickets": [
+    {
+      "summary": "Architecture Spring Cloud et frontières métier",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "Config Server, Eureka et Gateway : commits 73ae641 et 2b724ba. Voir docs/ARCHITECTURE.md et docs/evidence/runtime/acceptance.json."
+    },
+    {
+      "summary": "Répertoire Participant et base autonome",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "API validée, deux instances et compte SQL isolé. Commit 79bf4a6 ; preuves acceptance.json et failure-scenarios.json."
+    },
+    {
+      "summary": "Rôles Axon CQRS et erreurs distribuées",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "Commandes, événements, aggregate, projection, QueryHandler, codes 404/409. Commits 153ca67 et 4aa8994 ; preuve HTTP réelle."
+    },
+    {
+      "summary": "Résilience et trois tentatives réellement mesurées",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "Transport JDK sans retry de statut implicite, trois appels, pauses 500 ms, limite 5/s, circuit et fallback. Commits f4c4e98 et 2e32909 ; 42 contrôles d'acceptation."
+    },
+    {
+      "summary": "Pannes physiques, reprise et persistance",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "18 contrôles : MySQL arrêté, URL erronée, instances hors ligne, récupération et redémarrage Axon. Commit 1192940 ; journal conservé, INVITE revision 3."
+    },
+    {
+      "summary": "Postman et documentation OpenAPI",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "Postman Runtime existant : 12 requêtes et 12 assertions réussies ; Swagger des deux services vérifié. Commit 334584b ; rapports postman-run.json et observability.json."
+    },
+    {
+      "summary": "Traces, métriques et dashboard Grafana",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "Trace commune Rôle/Participant, six targets UP, six panneaux avec données réelles. Commit 64957c9 ; captures authentiques."
+    },
+    {
+      "summary": "Soutenance française et défense du code",
+      "issueType": "Task",
+      "desiredStatus": "Done",
+      "description": "Support PowerPoint/PDF de 20 slides, descriptions visibles sans notes orateur. Vérification docs/presentation/validation.json et docs/SOUTENANCE.md."
+    },
+    {
+      "summary": "Lier Jira aux commits et vérifier la livraison",
+      "issueType": "Task",
+      "desiredStatus": "To do",
+      "description": "Créer les tickets dans le vrai projet, conserver leurs URL/identifiants, lier les preuves et transitionner seulement les étapes vérifiées. Ne déclarer Done qu'après vérification réelle des tickets."
+    }
+  ]
+}

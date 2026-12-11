@@ -6,11 +6,11 @@ Le cahier des charges d'équipe cité sur Classroom n'est pas disponible.
 
 | Critère | Points | Livraison / preuve |
 | --- | ---: | --- |
-| Travail effectué | 9 | Services Spring Cloud, bases isolées, REST, Axon CQRS, résilience ; tests et scénario à exécuter |
-| Scénario | 1 | DEMONSTRATION.md et script verify.py ; résultat distribué en attente de Docker |
+| Travail effectué | 9 | Spring Cloud, bases isolées, REST, Axon CQRS, résilience : 38 tests et validation Docker réelle |
+| Scénario | 1 | 42 contrôles d'acceptation et 18 contrôles de panne/persistance réussis |
 | Excellence | 3 | Interface française, tests, traces, dashboard, idempotence et documentation ; appréciation de l'évaluateur |
 | Maîtrise code et cours | 5 | SOUTENANCE.md et défense fichier par fichier ; dépend de la maîtrise de l'étudiant |
-| Git/JIRA | 2 | Fork authentique, branche et commits structurés ; tickets JIRA non créés |
+| Git/JIRA | 2 | Fork authentique, branche et commits structurés ; Jira autorisé mais outils absents de la session |
 | Total | 20 | Aucune note garantie |
 
 ## Énoncé, correspondances

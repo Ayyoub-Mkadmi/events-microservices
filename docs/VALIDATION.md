@@ -1,5 +1,21 @@
 # Vérifications — 11 décembre 2026
 
+## Résultat actuel de la livraison technique
+
+38 tests Maven/Spring sans échec, erreur ou test ignoré ; 42 contrôles distribués,
+18 contrôles de panne/persistance, 12 requêtes et 12 assertions Postman Runtime,
+11 contrôles OpenAPI/Swagger/Grafana/politique effective. Douze conteneurs du
+projet restaurés ; JAR des six applications identiques aux artefacts construits,
+UID 10001 ; ports publiés uniquement sur 127.0.0.1.
+
+Rapports actuels : evidence/runtime/. Captures indexées par URL, date et SHA-256 :
+evidence/screenshots/. Le support français de 20 slides et son PDF sont validés
+par presentation/validation.json, sans texte dans les notes orateur.
+La création du projet Jira reste bloquée par l'absence des outils dans cette
+session malgré la connexion lecture/écriture confirmée et l'autorisation donnée.
+
+Les sections suivantes conservent les étapes historiques du diagnostic.
+
 ## Build du fork
 
 Commande : Maven 3.9.14 existant, JDK 22 existant, compilation cible Java 17 :
@@ -23,7 +39,7 @@ Secrets aléatoires générés dans microservices/.env (ignoré ; jamais affich�
 Existence des tags Docker vérifiée via l'API publique Docker Hub pour MySQL,
 Axon Server, Zipkin, Prometheus et Grafana. Aucune image téléchargée.
 
-## Limite actuelle
+## Limite initiale, levée ensuite
 
 Docker Engine inaccessible (pipe dockerDesktopLinuxEngine absent).
 Les conteneurs MySQL/Axon et l'architecture distribuée complète ne sont donc pas
@@ -54,4 +70,5 @@ ont été arrêtés ensuite. Rapport : evidence/platform-smoke.json.
 
 Code initial src/ et pom.xml : diff vide par rapport à de7dfda. Build original
 Java 8/Maven offline : SUCCESS (pas de tests présents dans le code initial).
-La pile distribuée Docker reste non exécutée et le blocage reste actuel.
+À cette étape initiale, la pile Docker restait non exécutée. Ce blocage est levé
+par la validation réelle ci-dessus et le journal RUNTIME_JOURNAL.md.

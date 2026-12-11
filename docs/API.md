@@ -21,7 +21,7 @@ http://localhost:18083/swagger-ui/index.html.
 
 Les endpoints /demo existent uniquement si DEMO_FAULTS_ENABLED=true.
 400 : contrat invalide ; 401 : identifiants absents/incorrects ; 404 : ressource
-absente ; 429 : limite dépassée, Retry-After: 1 ; 503 : dépendance indisponible.
+absente ; 409 : profil déjà enregistré ; 429 : limite dépassée, Retry-After: 1 ; 503 : dépendance indisponible.
 504 : résultat de commande non confirmé après timeout ; relire avant de réessayer,
 car l'écriture peut encore aboutir. Ne pas traiter ce cas comme une écriture annulée.
 Les commandes nécessitent un profil enregistré avant affectation/retrait.

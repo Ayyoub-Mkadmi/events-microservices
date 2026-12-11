@@ -59,6 +59,10 @@ Composition fonctionnelle explicite :
 Une permission correspond à une requête logique et non à chaque tentative.
 Le circuit compte l'échec final après les retries. Retry : trois tentatives au total,
 500 ms entre tentatives. Une absence métier 404 n'est ni répétée ni comptée comme panne.
+Le transport JDK est choisi explicitement : le client Apache sélectionné automatiquement
+répétait les réponses 503. Un test contre un vrai serveur HTTP et les compteurs
+des instances imposent exactement trois appels. Le retry interne LoadBalancer est
+également désactivé. /actuator/info expose les paramètres non sensibles effectifs.
 Les réponses mal formées, erreurs réseau et 5xx sont traitées comme indisponibilité.
 Le client HTTP coupe une tentative après cinq secondes d'attente de lecture ;
 une opération avec trois tentatives peut donc dépasser quinze secondes.
