@@ -59,6 +59,101 @@
       "name": "Réponse corrompue",
       "status": 503,
       "error": null
+    },
+    {
+      "name": "Répertoire paginé",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Journal Axon réel",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Créer événement Postman",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Inscription participant",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Inscription dupliquée refusée",
+      "status": 409,
+      "error": null
+    },
+    {
+      "name": "Créer matériel Postman",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Réserver matériel",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Publier avis participant inscrit",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Avis dupliqué refusé",
+      "status": 409,
+      "error": null
+    },
+    {
+      "name": "Tableau de bord distribué",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Enregistrer relevé durable",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Modifier avis",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Libérer réservation de validation",
+      "status": 204,
+      "error": null
+    },
+    {
+      "name": "Retirer avis de validation",
+      "status": 204,
+      "error": null
+    },
+    {
+      "name": "Retirer inscription de validation",
+      "status": 204,
+      "error": null
+    },
+    {
+      "name": "Archiver matériel de validation",
+      "status": 204,
+      "error": null
+    },
+    {
+      "name": "Annuler événement de validation",
+      "status": 204,
+      "error": null
+    },
+    {
+      "name": "Annulation conservée dans le répertoire",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Relire le relevé après nettoyage",
+      "status": 200,
+      "error": null
     }
   ],
   "assertions": [
@@ -121,11 +216,121 @@
       "name": "Statut HTTP 503",
       "passed": true,
       "error": null
+    },
+    {
+      "name": "Répertoire paginé — HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Journal Axon réel — HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Créer événement Postman — HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Inscription participant — HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Inscription dupliquée refusée — HTTP 409",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Créer matériel Postman — HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Réserver matériel — HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Coût décimal exact",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Publier avis participant inscrit — HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Avis dupliqué refusé — HTTP 409",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Tableau de bord distribué — HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Mesures métier réelles",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Enregistrer relevé durable — HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Modifier avis — HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Libérer réservation de validation — HTTP 204",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Retirer avis de validation — HTTP 204",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Retirer inscription de validation — HTTP 204",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Archiver matériel de validation — HTTP 204",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Annuler événement de validation — HTTP 204",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Annulation conservée dans le répertoire — HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Annulation logique",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Relire le relevé après nettoyage — HTTP 200",
+      "passed": true,
+      "error": null
     }
   ],
   "scriptErrors": [],
   "error": null,
-  "timestamp": "2026-12-11T17:15:22.801067+00:00",
+  "timestamp": "2026-12-11T22:45:24.183237+00:00",
   "engine": "Existing Postman Desktop bundled Postman Runtime",
   "desktopVersion": "12.30.5",
   "status": "PASSED",

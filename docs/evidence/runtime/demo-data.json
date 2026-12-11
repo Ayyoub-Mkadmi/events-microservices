@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-11T22:42:53.268876+00:00",
+  "created": {
+    "participants": 6,
+    "events": 3,
+    "registrations": 9,
+    "resources": 4,
+    "reservations": 6,
+    "feedback": 4
+  },
+  "reused": {},
+  "fixtures": {
+    "participants": [
+      "2ecaa6e3-2427-4052-afe5-ab31920d55db",
+      "2b1af538-2117-4183-8a6c-5e0706167dba",
+      "7862db97-4672-4d86-9672-f6bfe6759fea",
+      "38716d9d-9167-4ba0-b8cd-54aa88429b83",
+      "8bc3f372-762e-4b9b-a485-92e872528875",
+      "b2af5cfb-a838-4f33-9f22-6324cfaa810c"
+    ],
+    "events": [
+      "259f52f3-ba50-40c8-8c5d-d3d04f142aaa",
+      "fe3f0c79-56c0-4007-b05b-cc8d420c81e4",
+      "866c9eda-873b-49a7-aae6-08f5705f7a02"
+    ],
+    "resources": [
+      "3ab9baae-b2b7-4545-8ac0-acaf656bda25",
+      "53251e88-2eac-4881-8df7-9926311a06e2",
+      "0f85f966-2ee9-441b-9f25-a1e0c13ab8ab",
+      "5d15f02d-9f03-4604-98ef-f4669da663e5"
+    ],
+    "snapshot": "e0729894-ef6d-487a-8648-60c4a9d580f0"
+  },
+  "status": "PASSED"
+}

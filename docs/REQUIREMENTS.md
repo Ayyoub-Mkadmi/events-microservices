@@ -10,7 +10,7 @@ pas le projet DevOps historique.
 | Eureka | discovery-server | acceptance.json : Gateway, Rôle et deux instances Participant UP ; capture Eureka |
 | Services métiers autonomes | participant-service et role-service | runtime-verification.json : processus/JAR distincts |
 | Gateway : routage et sécurité | routes lb://, Basic Auth local | acceptance.json : 401 anonyme, cycle HTTP authentifié ; tests Gateway |
-| MySQL indépendant par service | deux conteneurs, comptes et volumes | failure-scenarios.json : SHOW DATABASES et panne isolée |
+| MySQL indépendant par service | six conteneurs, comptes et volumes | failure-scenarios.json : SHOW DATABASES et panne isolée |
 | Communication synchrone REST | RestTemplate instrumenté, transport JDK | acceptance.json : échanges et identifiants des instances |
 | Postman | collection v2.1 et runtime Desktop existant | postman-run.json : 12 requêtes et 12 assertions |
 | Swagger | OpenAPI Springdoc des deux services | observability.json : documents et UI HTTP 200 ; captures |
@@ -29,7 +29,7 @@ pas le projet DevOps historique.
 | Axon Server dans Docker | volume de journal persistant | failure-scenarios.json : redémarrage Axon puis commande suivante |
 | Projecteur et @QueryHandler | tracking processor roles, projection JPA | acceptance.json : lecture MySQL après commande ; tests intégration |
 | API Commandes / Requêtes | /commands/roles et /queries/roles | Swagger, Postman et acceptance.json |
-| Test et validation | 38 tests, 42 acceptation, 18 pannes, 12 Postman, 11 observabilité | rapports et captures versionnés |
+| Test et validation | 64 tests, 42 acceptation, 18 pannes, 64 plateforme, 27 Edge, 31 requêtes / 34 assertions Postman, 19 observabilité | rapports et captures versionnés |
 | Scénario | création, profil, affectation, remplacement, retrait, reprise | DEMONSTRATION.md, interface, scripts |
 | Excellence | interface française, tests, preuves, idempotence, traçabilité, JAR identiques et UID 10001 | captures, runtime-verification.json ; appréciation de l'évaluateur |
 | Git | fork initial, branche, commits structurés | historique réel et PR |
@@ -40,3 +40,11 @@ Les fichiers JSON cités sont dans evidence/runtime/. Les durées et répartitio
 rafale décrivent le run conservé ; elles ne sont pas des garanties de performance.
 Le cahier des charges Classroom manque : l'accord pédagogique sur ce périmètre
 reste à confirmer indépendamment de la validation technique.
+
+## Périmètre étendu demandé
+
+Événements/inscriptions, logistique/réservations, avis et statistiques complètent
+Participant/Rôle : PLATFORM.md décrit les règles et limites. Le rapport
+evidence/runtime/platform-acceptance.json vérifie 64 points réels, et
+browser-verification.json 27 points Edge. La comparaison de référence est
+documentée dans COMPARISON.md, sans import de code tiers.

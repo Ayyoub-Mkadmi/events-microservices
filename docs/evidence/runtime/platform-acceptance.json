@@ -1,0 +1,466 @@
+{
+  "timestamp": "2026-12-11T22:41:12.178240+00:00",
+  "checks": [
+    {
+      "name": "Anonymous request rejected /events",
+      "passed": true,
+      "details": {
+        "httpStatus": 401
+      }
+    },
+    {
+      "name": "Anonymous request rejected /logistics/resources",
+      "passed": true,
+      "details": {
+        "httpStatus": 401
+      }
+    },
+    {
+      "name": "Anonymous request rejected /feedback",
+      "passed": true,
+      "details": {
+        "httpStatus": 401
+      }
+    },
+    {
+      "name": "Anonymous request rejected /statistics/live",
+      "passed": true,
+      "details": {
+        "httpStatus": 401
+      }
+    },
+    {
+      "name": "Create first participant",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Create second participant",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Search directory case-insensitively",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Directory search gives stable pagination",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Reject unbounded directory requests",
+      "passed": true,
+      "details": {
+        "httpStatus": 400
+      }
+    },
+    {
+      "name": "Create event Validation-8a071e51",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Reject inverted event dates",
+      "passed": true,
+      "details": {
+        "httpStatus": 400
+      }
+    },
+    {
+      "name": "Event detail reflects capacity",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "MySQL concurrent registration cannot overbook",
+      "passed": true,
+      "details": [
+        409,
+        201
+      ]
+    },
+    {
+      "name": "Duplicate registration is rejected",
+      "passed": true,
+      "details": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "Eligibility can be read across services",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Eligibility belongs to the correct participant",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Create event Validation-8a071e51-second",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Create logistics resource",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Reserve logistics for actual event",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Reservation uses exact decimal price",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Reject insufficient remaining stock",
+      "passed": true,
+      "details": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "Cannot lower stock below active bookings",
+      "passed": true,
+      "details": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "Catalog price may change without rewriting history",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Read reservation price snapshot",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Previously reserved cost remains unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Reject out-of-range feedback",
+      "passed": true,
+      "details": {
+        "httpStatus": 400
+      }
+    },
+    {
+      "name": "Unregistered participant cannot publish",
+      "passed": true,
+      "details": {
+        "httpStatus": 404
+      }
+    },
+    {
+      "name": "Registered participant publishes feedback",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Duplicate feedback is a conflict",
+      "passed": true,
+      "details": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "Feedback can be edited",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Compute distributed dashboard",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Read authoritative event summary",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Read authoritative participant summary",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Read authoritative logistics summary",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Read authoritative feedback summary",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Dashboard agrees with every owning service",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Persist independent statistics snapshot",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Read snapshot count before fault",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Local database failure is explicit",
+      "passed": true,
+      "details": {
+        "httpStatus": 503
+      }
+    },
+    {
+      "name": "Unavailable source does not produce false live statistics",
+      "passed": true,
+      "details": {
+        "httpStatus": 503
+      }
+    },
+    {
+      "name": "Saved snapshot survives another service database outage",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Snapshot content remains stable during failure",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Failed collection is not saved as a snapshot",
+      "passed": true,
+      "details": {
+        "httpStatus": 503
+      }
+    },
+    {
+      "name": "Read snapshot count during source failure",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "No partial snapshot was persisted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Live statistics recover after restoring the source",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Read snapshot after statistics container recreation",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Independent statistics database survives service recreation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Database ownership isolated: participant",
+      "passed": true,
+      "details": {
+        "visibleSchemas": [
+          "information_schema",
+          "participants",
+          "performance_schema"
+        ]
+      }
+    },
+    {
+      "name": "Database ownership isolated: role",
+      "passed": true,
+      "details": {
+        "visibleSchemas": [
+          "information_schema",
+          "performance_schema",
+          "roles"
+        ]
+      }
+    },
+    {
+      "name": "Database ownership isolated: event",
+      "passed": true,
+      "details": {
+        "visibleSchemas": [
+          "event",
+          "information_schema",
+          "performance_schema"
+        ]
+      }
+    },
+    {
+      "name": "Database ownership isolated: logistics",
+      "passed": true,
+      "details": {
+        "visibleSchemas": [
+          "information_schema",
+          "logistics",
+          "performance_schema"
+        ]
+      }
+    },
+    {
+      "name": "Database ownership isolated: feedback",
+      "passed": true,
+      "details": {
+        "visibleSchemas": [
+          "feedback",
+          "information_schema",
+          "performance_schema"
+        ]
+      }
+    },
+    {
+      "name": "Database ownership isolated: statistics",
+      "passed": true,
+      "details": {
+        "visibleSchemas": [
+          "information_schema",
+          "performance_schema",
+          "statistics"
+        ]
+      }
+    },
+    {
+      "name": "Statistics trace crosses five real business services",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Read actual Axon role history",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Axon history has a genuine timestamp and cursor",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Release own logistics reservation",
+      "passed": true,
+      "details": {
+        "httpStatus": 204
+      }
+    },
+    {
+      "name": "Remove own feedback",
+      "passed": true,
+      "details": {
+        "httpStatus": 204
+      }
+    },
+    {
+      "name": "Remove own event registration",
+      "passed": true,
+      "details": {
+        "httpStatus": 204
+      }
+    },
+    {
+      "name": "Archive own unreserved resource",
+      "passed": true,
+      "details": {
+        "httpStatus": 204
+      }
+    },
+    {
+      "name": "Cancel own event without deleting its history",
+      "passed": true,
+      "details": {
+        "httpStatus": 204
+      }
+    },
+    {
+      "name": "Cancelled events reject new registrations",
+      "passed": true,
+      "details": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "Cancel secondary validation event",
+      "passed": true,
+      "details": {
+        "httpStatus": 204
+      }
+    }
+  ],
+  "fixtures": {
+    "participantId": "89574514-8494-419d-8fb6-de7833a5461c",
+    "otherParticipantId": "9d64215f-2d8c-4d4e-8773-991c4a8462a1",
+    "eventId": "3156fd25-5b11-48a6-84ae-cc95019d3cc3",
+    "resourceId": "3aa98949-a5d7-460e-b82b-7650b1dd0622",
+    "reservationId": "947f70ba-0bde-484f-8e16-1d1bde5e3912",
+    "feedbackId": "da9844ab-ad2d-4dbf-b213-ec667f31197f",
+    "snapshotId": "27199d2b-cbbe-43a4-8665-830b3d8d264f"
+  },
+  "status": "PASSED"
+}

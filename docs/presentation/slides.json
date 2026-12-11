@@ -1,91 +1,128 @@
 [
   {
-    "title": "Des rôles fiables pour les participants",
-    "description": "DS Architecture des composants — Spring Cloud, résilience et CQRS.\n\nModule : affecter, remplacer et retirer un rôle existant.\n\nProjet issu du commit initial de eventsProject. Validation réelle sous Docker, sans service cloud requis."
+    "title": "Agora : une application événementielle complète",
+    "description": "DS Architecture des composants — Spring Cloud, résilience, surveillance et CQRS.\n\nSix domaines métier, dix instances applicatives et six bases autonomes.\n\nÉvénements, inscriptions, rôles, matériel, réservations, avis et relevés statistiques dans une interface française."
   },
   {
-    "title": "Un fork propre, une contribution délimitée",
-    "description": "Fork : Ayyoub-Mkadmi/events-microservices.\nBase exacte : de7dfda, le commit initial.\n\nLe code initial src/ et pom.xml est conservé. Le reactor microservices porte la nouvelle architecture. Tache reste l'enum INVITE, ORGANISATEUR, SERVEUR, ANIMATEUR.\n\nAucune migration de données historique n'est prétendue."
+    "title": "Une extension maîtrisée du code initial",
+    "description": "Fork personnel : Ayyoub-Mkadmi/events-microservices.\nBase exacte : de7dfda, le commit initial.\n\nLe code initial src/ et pom.xml est conservé. La nouvelle application réside dans microservices/. Tache reste l'enum existant.\n\nLe périmètre a été élargi à la demande de l'utilisateur, sans importer le code de référence."
   },
   {
-    "title": "Des services autonomes et découvrables",
-    "description": "Config Server centralise les paramètres ; Eureka fournit les instances. La Gateway expose aussi directement le répertoire.",
+    "title": "Une architecture aux frontières explicites",
+    "description": "Six bases indépendantes ; Participant x2 ; journal de rôles dans Axon Server.",
+    "type": "platform"
+  },
+  {
+    "title": "Un tableau de bord alimenté par les services",
+    "image": "docs/evidence/screenshots/platform-dashboard.png",
+    "description": "Les mesures proviennent des services propriétaires.\n\nÉvénements, personnes, inscriptions, ressources, coûts et avis sont agrégés par REST.\n\nLes relevés enregistrés portent un horodatage distinct des mesures en direct."
+  },
+  {
+    "title": "Événements et inscriptions",
+    "image": "docs/evidence/screenshots/platform-events-registrations.png",
+    "description": "Dates cohérentes et capacité positive.\n\nSeules les identités présentes dans le répertoire peuvent être inscrites.\n\nDoublons et dépassements de capacité sont refusés ; l'annulation conserve les données."
+  },
+  {
+    "title": "La concurrence est une règle métier",
+    "description": "Un verrou PESSIMISTIC_WRITE protège l'événement avant comptage et inscription.\nUn verrou ressource protège le stock avant réservation.\n\nTests concurrents sur H2 puis sur MySQL réel pour les inscriptions : une place et deux candidats donnent 201 / 409.\n\nLes contraintes SQL et versions JPA complètent les contrôles."
+  },
+  {
+    "title": "Un répertoire utilisable sans copier d'UUID",
+    "image": "docs/evidence/screenshots/platform-participants-history.png",
+    "description": "Recherche par nom/prénom, pagination bornée et sélection d'une personne.\n\nDeux instances Participant partagent leur propre base.\n\nLes rôles restent distincts de l'identité et des inscriptions."
+  },
+  {
+    "title": "CQRS : intention, fait et projection",
+    "description": "RegisterRole / AssignRole / ClearRole sont les commandes.\nRoleRegistered / RoleAssigned / RoleCleared sont les événements persistés.\n\nLe tracking processor projette dans MySQL. QueryGateway et @QueryHandler lisent la projection.\n\nUn 202 n'implique pas une projection immédiatement actualisée."
+  },
+  {
+    "title": "Focus : le chemin d'un rôle",
+    "description": "Ce schéma zoome sur Participant/Rôle ; les autres domaines restent autonomes.",
     "type": "diagram"
   },
   {
-    "title": "CQRS : l'intention, le fait, la lecture",
-    "description": "RegisterRole / AssignRole / ClearRole sont des commandes.\nRoleRegistered / RoleAssigned / RoleCleared sont des faits persistés dans Axon Server.\n\nLe tracking processor projette les faits dans MySQL. QueryGateway et @QueryHandler lisent cette projection.\n\nHTTP 202 ne garantit pas une projection immédiatement actualisée : le client relit avec une attente bornée."
+    "title": "Lire le vrai journal Axon",
+    "image": "docs/evidence/screenshots/platform-participants-history.png",
+    "description": "L'historique expose séquence, type, rôle et horodatage réel.\n\nLa lecture est bornée, avec curseur de continuation.\n\nAffecter le même rôle ne crée pas d'événement supplémentaire."
   },
   {
-    "title": "Une politique de résilience mesurée",
-    "description": "RateLimiter(CircuitBreaker(Retry(appel REST))).\n\nTrois tentatives au total, deux pauses de 500 ms. Le retry interne LoadBalancer est désactivé pour éviter six tentatives.\n\nCinq requêtes par seconde et par instance Rôle. Circuit ouvert après échecs persistants, puis sondes de récupération. Timeout de lecture : cinq secondes par tentative."
+    "title": "Matériel, disponibilité et réservations",
+    "image": "docs/evidence/screenshots/platform-logistics-reservations.png",
+    "description": "Catalogue, prix, stock et disponibilité.\n\nUne réservation concerne un événement existant, non annulé.\n\nLibérer une réservation rend le stock disponible en conservant la trace métier."
   },
   {
-    "title": "Des erreurs explicites, aucune donnée inventée",
-    "description": "404 : participant ou profil absent. 409 : profil déjà enregistré. Les codes métier traversent la sérialisation Axon.\n\n429 : limite atteinte. 503 : dépendance indisponible. Le fallback signale degraded=true avec participant=null.\n\n504 : résultat de commande non confirmé ; une écriture peut encore aboutir. Relire avant de réessayer."
+    "title": "Des montants et une histoire cohérents",
+    "description": "BigDecimal remplace les calculs monétaires flottants.\nLe prix unitaire est copié lors de la réservation.\n\nModifier le catalogue ne réécrit pas un ancien total.\nUn stock inférieur aux réservations actives est refusé.\n\nL'archivage d'un matériel encore réservé est interdit."
   },
   {
-    "title": "Une interface française reliée aux vraies API",
-    "image": "docs/evidence/screenshots/interface-cqrs.png",
-    "description": "L'interface crée un participant et pilote les commandes. La lecture affichée provient de QueryGateway et de MySQL.\n\nLe mot de passe local n'est pas conservé ni montré dans cette capture."
+    "title": "Des avis liés à une participation réelle",
+    "image": "docs/evidence/screenshots/platform-feedback.png",
+    "description": "Une inscription est vérifiée par REST.\n\nNotes de 1 à 5, commentaire borné et unicité événement/participant.\n\nUn avis existant peut être modifié ou retiré ; un doublon est refusé."
   },
   {
-    "title": "Eureka : deux instances du répertoire",
+    "title": "Des statistiques réellement indépendantes",
+    "description": "Le service collecte les résumés Événements, Participant, Logistique et Avis.\n\nUne source indisponible produit une erreur explicite ; aucun relevé partiel n'est persisté.\n\nLes relevés antérieurs restent lisibles pendant la panne d'une source et après recréation du service Statistiques."
+  },
+  {
+    "title": "Une Gateway commune et sécurisée",
+    "description": "Les requêtes du navigateur et de Postman passent par /api.\nToutes les API métier refusent les appels anonymes.\n\nBasic Auth local ; les secrets restent dans .env ignoré.\nLes identifiants ne sont pas enregistrés dans le navigateur.\n\nLes ports directs sont réservés au diagnostic local."
+  },
+  {
+    "title": "Une résilience mesurée, pas seulement annotée",
+    "description": "Trois tentatives au total et deux pauses de 500 ms ; transport JDK sans retry implicite.\n\nLe rôle limite à cinq requêtes/s, avec circuit breaker et fallback 503 explicite.\nLes nouveaux clients ont un circuit par service distant et réessaient uniquement les GET.\n\nLes écritures ne sont pas réessayées automatiquement."
+  },
+  {
+    "title": "Découverte et équilibrage de charge",
     "image": "docs/evidence/screenshots/eureka-instances.png",
-    "description": "Les instances Participant sont enregistrées séparément. La Gateway et le service Rôle utilisent Spring Cloud LoadBalancer.\n\nLes appels réels ont atteint les deux instances."
+    "description": "Eureka découvre les services ; les routes utilisent lb://.\n\nLes deux identifiants d'instance Participant sont observés par les appels réels.\n\nLa reprise tient compte des caches de découverte."
   },
   {
-    "title": "Axon Server : commandes et journal persistant",
-    "image": "docs/evidence/screenshots/axon-server.png",
-    "description": "Le service Rôle se connecte par gRPC. Les événements persistent dans un volume dédié.\n\nL'aggregate reconstruit son état à partir des faits. Une affectation identique ne produit pas de nouvel événement."
+    "title": "Six bases : isoler les responsabilités et les pannes",
+    "description": "participants · roles · event · logistics · feedback · statistics\n\nSix conteneurs, comptes et volumes distincts.\nSHOW DATABASES vérifie que chaque compte ne voit que sa base métier.\n\nAucune jointure SQL interservice. Une base d'avis arrêtée n'empêche pas de lire un ancien relevé statistique."
   },
   {
-    "title": "Deux bases, deux responsabilités",
-    "description": "MySQL participants appartient au répertoire. MySQL roles contient la projection et les tokens du service Rôle.\n\nLes comptes métier ont été interrogés : chacun voit sa propre base et pas celle de l'autre service.\n\nPendant une panne réelle de la base Participant, la projection Rôle reste lisible et les commandes dépendantes sont bloquées."
-  },
-  {
-    "title": "Zipkin : une trace à travers les services",
+    "title": "Une traçabilité distribuée",
     "image": "docs/evidence/screenshots/zipkin-distributed-trace.png",
-    "description": "Une même trace contient des spans du service Rôle et du répertoire Participant.\n\nMicrometer propage le contexte sur l'appel REST. Les logs incluent traceId et spanId."
+    "description": "Le contexte traverse les appels REST.\n\nUne trace Rôle/Participant est conservée en capture.\n\nLe scénario élargi vérifie aussi une trace reliant Statistiques et ses quatre producteurs."
   },
   {
-    "title": "Prometheus : six applications collectées",
+    "title": "Dix applications effectivement collectées",
     "image": "docs/evidence/screenshots/prometheus-targets.png",
-    "description": "Les six targets applicatives sont UP. Le scénario vérifie la collecte, et pas seulement le démarrage du conteneur.\n\nLes compteurs HTTP ont permis de détecter puis corriger le double retry."
+    "description": "Les dix cibles applicatives sont UP après restauration.\n\nLa vérification interroge Prometheus et Grafana, pas seulement l'état des conteneurs.\n\nLes compteurs HTTP prouvent le nombre réel de tentatives."
   },
   {
-    "title": "Grafana : visualiser les mesures collectées",
+    "title": "Grafana : regarder les données produites",
     "image": "docs/evidence/screenshots/grafana-dashboard.png",
-    "description": "Datasource et dashboard sont provisionnés. Une requête réelle via Grafana retourne les mesures Prometheus.\n\nDisponibilité, débit, erreurs, retry, circuit et mémoire sont observables."
+    "description": "Disponibilité, trafic, erreurs, circuit, retry et mémoire.\n\nLes six panneaux provisionnés retournent des séries réelles.\n\nLes mesures persistent dans le volume Prometheus."
   },
   {
-    "title": "Les cinq types de panne ont été exercés",
-    "description": "Disponibilité : les deux instances arrêtées déclenchent le fallback.\nLatence : six secondes dépassent le timeout de cinq secondes.\nDonnées incorrectes : réponse corrompue refusée.\nRéseau : URL interservice inexistante, puis restauration.\nDépendance externe : arrêt réel de MySQL, écriture bloquée, puis récupération.\n\nTous les services sont restaurés après les tests."
+    "title": "Les cinq familles de panne ont été exercées",
+    "description": "Disponibilité : instances Participant arrêtées.\nLatence : six secondes dépassent le timeout de cinq secondes.\nDonnées incorrectes : réponse corrompue rejetée.\nRéseau : mauvaise URL puis restauration.\nDépendance externe : arrêts MySQL réels puis reprise.\n\nTous les services sont restaurés ; aucun volume supprimé."
   },
   {
-    "title": "Persistance et reprise démontrées",
-    "description": "Le profil et sa revision survivent à la recréation du service Rôle.\n\nUne nouvelle commande après recréation reconstitue l'aggregate depuis Axon. Le redémarrage d'Axon Server conserve le journal et permet une affectation suivante.\n\nLe participant de validation termine avec INVITE, revision 3."
+    "title": "Deux preuves de persistance complémentaires",
+    "description": "Axon : journal conservé après redémarrage ; une commande suivante reconstitue l'aggregate et actualise la projection.\n\nStatistiques : un relevé reste identique après recréation du conteneur applicatif.\n\nLes scénarios comparent les valeurs réelles et conservent leurs résultats JSON."
   },
   {
-    "title": "Swagger : commandes et requêtes documentées",
+    "title": "Des API documentées et vérifiées",
     "image": "docs/evidence/screenshots/swagger-roles.png",
-    "description": "Les contrats des commandes et des lectures sont exposés par OpenAPI.\n\nLa collection Postman utilise les mêmes routes, un UUID de scénario et les identifiants locaux en mémoire."
+    "description": "Swagger couvre les six services métier.\n\nLa collection Postman réalise le parcours complet et nettoie uniquement ses propres données.\n\nLes contrats sont décrits dans docs/API.md et PLATFORM.md."
   },
   {
-    "title": "Postman et validation automatisée",
-    "description": "Collection exécutée avec le Postman Runtime fourni par Postman Desktop 12.30.5.\n12 requêtes et 12 assertions, toutes réussies.\n\n38 tests Maven réussis ; 42 contrôles d'acceptation et 18 contrôles de panne/persistance.\n\nLes JAR des six conteneurs applicatifs sont identiques aux JAR construits ; UID 10001."
+    "title": "Des vérifications complémentaires",
+    "description": "64 tests Maven/Spring réussis.\n42 contrôles initiaux ; 18 contrôles de panne/persistance.\n64 contrôles de plateforme ; 27 contrôles Edge.\n\nPostman : 31 requêtes et 34 assertions réussies.\nObservabilité : 19 contrôles."
   },
   {
-    "title": "JaCoCo : des tests au-delà du chemin nominal",
-    "image": "docs/evidence/screenshots/jacoco-role-service.png",
-    "description": "Fixtures Axon, contrats MVC, projection JPA/H2, tracking processor et appels HTTP réels.\n\nUn test gRPC protège contre le conflit Guava détecté lors de la connexion réelle à Axon."
+    "title": "Une couverture agrégée sans exclusions",
+    "image": "docs/evidence/screenshots/jacoco-platform.png",
+    "description": "JaCoCo : 85.04 % des lignes et 67.55 % des branches.\n\nOnze modules, DTO et bootstrap inclus.\n\nLe navigateur est vérifié séparément. Aucune analyse SonarQube fictive."
   },
   {
     "title": "Défendre les choix et leurs limites",
-    "description": "Pourquoi deux bases ? Pour séparer la propriété des données.\nPourquoi une projection ? Pour découpler lecture et commande.\nPourquoi 202 ? Pour expliciter la cohérence éventuelle.\nPourquoi pas de retry sur une écriture distante ? Pour éviter les doublons.\n\nLaboratoire local : Basic Auth, aucun TLS ni haute disponibilité prétendus. Les sources et les limites sont documentées en français."
+    "description": "Pourquoi un verrou ? Pour protéger une capacité ou un stock sous concurrence.\nPourquoi copier le prix ? Pour conserver le coût historique.\nPourquoi une projection ? Pour séparer commandes et lectures.\nPourquoi un relevé local ? Pour relire sans toutes les sources.\n\nREST ne fournit pas une transaction distribuée. Une annulation concurrente peut demander une réconciliation."
   },
   {
-    "title": "Git et Jira : une traçabilité réelle",
-    "description": "Commits séparés par responsabilité, branche issue du commit initial.\n\nProjet Jira : https://ayyoubmkadmi3-1781120327650.atlassian.net/jira/software/projects/KAN/list\nTickets réels reliés aux commits et aux vérifications.\n\nLes statuts reflètent les résultats effectivement obtenus."
+    "title": "Git et Jira : une livraison traçable",
+    "description": "Commits structurés depuis le commit initial, sans réécriture.\n\nProjet KAN : deux epics, KAN-1 et KAN-12.\n16 tâches liées aux commits et aux preuves réelles.\n\nLes statuts reflètent les validations ; l'activité n'est pas antidatée.\nLa maîtrise orale reste à démontrer par l'étudiant."
   }
 ]

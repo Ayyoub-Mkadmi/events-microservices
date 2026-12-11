@@ -1,3 +1,6 @@
+> Périmètre élargi : lire PLATFORM.md pour les nouveaux domaines et leurs fichiers.
+> Les sections suivantes détaillent le socle Participant/Rôle, conservé intégralement.
+
 # Soutenance — contenu visible des diapositives
 
 Support actuel : presentation/Events-Microservices-Soutenance.pptx et PDF,

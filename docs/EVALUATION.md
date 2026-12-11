@@ -6,7 +6,7 @@ Le cahier des charges d'équipe cité sur Classroom n'est pas disponible.
 
 | Critère | Points | Livraison / preuve |
 | --- | ---: | --- |
-| Travail effectué | 9 | Spring Cloud, bases isolées, REST, Axon CQRS, résilience : 38 tests et validation Docker réelle |
+| Travail effectué | 9 | Spring Cloud, bases isolées, REST, Axon CQRS, résilience : 64 tests et validation Docker réelle |
 | Scénario | 1 | 42 contrôles d'acceptation et 18 contrôles de panne/persistance réussis |
 | Excellence | 3 | Interface française, tests, traces, dashboard, idempotence et documentation ; appréciation de l'évaluateur |
 | Maîtrise code et cours | 5 | SOUTENANCE.md et défense fichier par fichier ; dépend de la maîtrise de l'étudiant |
@@ -16,7 +16,7 @@ Le cahier des charges d'équipe cité sur Classroom n'est pas disponible.
 ## Énoncé, correspondances
 
 Config Server : config-server et config-repository. Eureka : discovery-server.
-API Gateway : gateway. Base indépendante : deux services MySQL dans compose.yml.
+API Gateway : gateway. Base indépendante : six services MySQL dans compose.yml.
 Communication : RestTemplate @LoadBalanced. Axon : aggregate, commandes, événements,
 tracking projection et @QueryHandler ; Axon Server prévu en conteneur persistant.
 Résilience : configuration centralisée 3 tentatives / 500 ms, 5 appels par seconde,
@@ -29,7 +29,19 @@ le domaine livré est le module Participant/Tache du code initial.
 
 ## Suivi JIRA
 
-Aucun accès JIRA n'est configuré et aucun compte/ticket n'est inventé.
-backlog.csv est importable dans un projet JIRA autorisé. Les statuts décrivent
-les travaux réels ; ils ne constituent pas une preuve d'utilisation de JIRA.
-La liaison des tickets aux commits devra employer les vrais identifiants attribués.
+Deux epics réels : KAN-1 et KAN-12. Seize tâches couvrent le module initial et
+l'extension complète. Les liens GitHub natifs et statuts sont relus dans Jira.
+Voir JIRA.md et evidence/jira.json ; aucun historique antidaté.
+
+## Extension et excellence
+
+Six domaines, six bases, dix instances applicatives et interface française
+unifiée. Les parcours incluent événements/inscriptions, stock/réservations,
+avis éligibles et statistiques durables. Verrous locaux, BigDecimal, historique
+réel Axon et dégradation explicite sont démontrables dans le code.
+
+64 tests Maven ; 42 contrôles initiaux, 18 pannes/persistance, 64 contrôles de
+plateforme, 27 contrôles Edge ; 31 requêtes et 34 assertions Postman ; 19 contrôles
+d'observabilité. JaCoCo réel : 85,04 % lignes / 67,55 % branches sur onze modules.
+Aucune analyse SonarQube n'est prétendue. Ces preuves soutiennent l'excellence ;
+elles ne remplacent pas les cinq points de maîtrise orale.

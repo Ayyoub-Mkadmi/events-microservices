@@ -1,3 +1,6 @@
+> Architecture complète : PLATFORM.md décrit les six domaines et bases autonomes.
+> Le focus Participant/Rôle ci-dessous explique le chemin CQRS préservé.
+
 # Architecture et décisions
 
 ## Point de départ et contribution

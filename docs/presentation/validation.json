@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-11T21:47:13.568094+00:00",
+  "timestamp": "2026-12-11T22:54:20.170717+00:00",
   "status": "PASSED",
-  "slides": 20,
-  "pdfPages": 20,
+  "slides": 28,
+  "pdfPages": 28,
   "speakerNoteBodyTextCount": 0,
   "allDescriptionsVisible": true,
   "pdfTextWithinPages": true,
-  "pptxSha256": "4d40d1b4e5d742776f3f474dac10882da42a240eb88288f521f8d76a2f7a3c26",
-  "pdfSha256": "350c55df2f02e4011cae50b01c99b4e469b089a62dbd1089df1ef5c0fc91fec4"
+  "pptxSha256": "dc66e90106eff3adbe84ccd628191a25d413fdf8b7f9106f590539b66aa140ea",
+  "pdfSha256": "85d45b877a5e7007e717cd631303e3d2413c79cea5da6be24c315738a09b7f15"
 }

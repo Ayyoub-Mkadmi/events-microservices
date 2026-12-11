@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T16:59:26.710398+00:00",
+  "timestamp": "2026-12-11T22:36:09.248702+00:00",
   "checks": [
     {
       "name": "participant-db account has isolated business database",
@@ -30,7 +30,7 @@
       "name": "Real MySQL outage triggers honest fallback",
       "passed": true,
       "details": {
-        "elapsedSeconds": 16.016
+        "elapsedSeconds": 16.047
       }
     },
     {
@@ -106,6 +106,6 @@
       "roles"
     ]
   },
-  "participantId": "0b594ca5-70cb-42c4-8abe-ed4a7a132593",
+  "participantId": "a79d23c0-f10c-406e-8c38-fc87e5046413",
   "status": "PASSED"
 }
