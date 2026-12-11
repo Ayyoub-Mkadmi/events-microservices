@@ -13,3 +13,5 @@ $env:Path = "$projectJava/bin;$env:Path"
 $executable = if ($projectMaven.Source) { $projectMaven.Source } else { $projectMaven.FullName }
 & $executable -B -ntp -f "$projectRoot/pom.xml" clean verify
 if ($LASTEXITCODE -ne 0) { throw 'Build/test failure; do not start the stack.' }
+# Windows PowerShell may retain stderr warning records despite Maven exit 0.
+exit 0

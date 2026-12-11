@@ -55,8 +55,15 @@ class RoleApiTest {
  }
  @Test void acceptedCommandAdvertisesEventualQueryLocation() throws Exception {
   UUID id=UUID.randomUUID();
+  when(commands.send(any())).thenReturn(CompletableFuture.completedFuture(null));
   mvc.perform(put("/commands/roles/"+id).contentType("application/json").content("{\"tache\":\"SERVEUR\"}"))
     .andExpect(status().isAccepted()).andExpect(header().string("Location","/api/queries/roles/"+id));
-  verify(commands).sendAndWait(eq(new AssignRole(id,Tache.SERVEUR)),eq(5L),eq(java.util.concurrent.TimeUnit.SECONDS));
+  verify(commands).send(eq(new AssignRole(id,Tache.SERVEUR)));
+ }
+ @Test void commandFailureCannotBecomeAnAcceptedResponse() throws Exception {
+  when(commands.send(any())).thenReturn(CompletableFuture.failedFuture(
+    new org.axonframework.modelling.command.AggregateNotFoundException("missing","Profile absent")));
+  mvc.perform(put("/commands/roles/"+UUID.randomUUID()).contentType("application/json")
+    .content("{\"tache\":\"SERVEUR\"}")).andExpect(status().isNotFound());
  }
 }

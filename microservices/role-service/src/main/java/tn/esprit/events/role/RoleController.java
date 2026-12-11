@@ -3,6 +3,8 @@ package tn.esprit.events.role;
 import java.net.URI;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeoutException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.http.*;
@@ -25,19 +27,19 @@ public class RoleController {
  public ResponseEntity<Map<String,Object>> register(@PathVariable UUID id) {
   // Never create an orphan aggregate when the directory is unavailable.
   participants.require(id);
-  commands.sendAndWait(new RegisterRole(id),5,TimeUnit.SECONDS);
+  dispatch(new RegisterRole(id));
   return ResponseEntity.accepted().location(URI.create("/api/queries/roles/"+id))
     .body(Map.of("participantId",id,"status","ACCEPTED"));
  }
  @PutMapping("/commands/roles/{id}")
  public ResponseEntity<Void> assign(@PathVariable UUID id,@Valid @RequestBody Assignment request) {
   participants.require(id);
-  commands.sendAndWait(new AssignRole(id,request.tache()),5,TimeUnit.SECONDS);
+  dispatch(new AssignRole(id,request.tache()));
   return ResponseEntity.accepted().location(URI.create("/api/queries/roles/"+id)).build();
  }
  @DeleteMapping("/commands/roles/{id}")
  public ResponseEntity<Void> clear(@PathVariable UUID id) {
-  commands.sendAndWait(new ClearRole(id),5,TimeUnit.SECONDS);
+  dispatch(new ClearRole(id));
   return ResponseEntity.accepted().location(URI.create("/api/queries/roles/"+id)).build();
  }
  @GetMapping("/queries/roles/{id}")
@@ -47,4 +49,16 @@ public class RoleController {
  }
  @GetMapping("/catalogue/roles")
  public Tache[] catalogue() { return Tache.values(); }
+ private void dispatch(Object command) {
+  try {
+   commands.send(command).get(5,TimeUnit.SECONDS);
+  } catch (InterruptedException e) {
+   Thread.currentThread().interrupt(); throw new CommandOutcomeUnknownException();
+  } catch (TimeoutException e) {
+   throw new CommandOutcomeUnknownException();
+  } catch (ExecutionException e) {
+   if (e.getCause() instanceof RuntimeException runtime) throw runtime;
+   throw new CommandOutcomeUnknownException();
+  }
+ }
 }

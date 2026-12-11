@@ -74,4 +74,10 @@ class ParticipantClientTest {
     .andRespond(withException(new java.net.ConnectException("offline")));
   assertThatThrownBy(() -> client.require(id)).isInstanceOf(ParticipantUnavailableException.class); server.verify();
  }
+ @Test void missingDiscoveryInstanceIsHandledAsUnavailable() {
+  server.expect(times(3),requestTo("http://directory/participants/"+id))
+    .andRespond(request -> { throw new IllegalStateException("No instances available for service-inexistant"); });
+  assertThatThrownBy(() -> client.require(id)).isInstanceOf(ParticipantUnavailableException.class);
+  server.verify();
+ }
 }

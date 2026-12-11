@@ -50,7 +50,7 @@ public class ParticipantClient {
    return p;
   } catch (HttpClientErrorException.NotFound e) {
    throw new ParticipantNotFoundException();
-  } catch (RestClientException e) {
+  } catch (RestClientException | IllegalStateException e) {
    throw new ParticipantUnavailableException("Participant service unavailable",e);
   }
  }

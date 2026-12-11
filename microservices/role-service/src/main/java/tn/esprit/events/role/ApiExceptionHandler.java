@@ -13,6 +13,10 @@ import org.slf4j.LoggerFactory;
 @RestControllerAdvice
 public class ApiExceptionHandler {
  private static final Logger log=LoggerFactory.getLogger(ApiExceptionHandler.class);
+ @ExceptionHandler(CommandOutcomeUnknownException.class)
+ ResponseEntity<ProblemDetail> uncertain(CommandOutcomeUnknownException e) {
+  return problem(504,"Résultat de commande non confirmé ; relire la projection avant de réessayer");
+ }
  @ExceptionHandler(ParticipantNotFoundException.class)
  ResponseEntity<ProblemDetail> missing(ParticipantNotFoundException e) { return problem(404,"Participant absent"); }
  @ExceptionHandler(AggregateNotFoundException.class)
