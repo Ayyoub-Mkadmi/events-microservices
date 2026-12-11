@@ -25,7 +25,7 @@ REPORT = {"timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
 def request(path, method="GET", body=None, auth=True, timeout=25):
     headers = {"Content-Type": "application/json"}
     if auth:
-        headers["Authorization"] = AUTH
+        headers["Authorization"] = auth if isinstance(auth, str) else AUTH
     url = path if path.startswith("http") else BASE + path
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None,
                                  method=method, headers=headers)
@@ -139,6 +139,12 @@ def scenario():
     eventually("http://localhost:19091/api/v1/targets", lambda s, d: s == 200 and len(d["data"]["activeTargets"]) == 6
                and all(t["health"] == "up" for t in d["data"]["activeTargets"]), auth=False)
     check("Prometheus scrapes all six services", True)
+    grafana_auth = "Basic " + base64.b64encode(("etudiant:" + ENV["GRAFANA_PASSWORD"]).encode()).decode()
+    code, health = request("http://localhost:13001/api/datasources/uid/events-prometheus/health", auth=grafana_auth)
+    check("Grafana datasource is healthy", code == 200 and health.get("status") == "OK")
+    code, metrics = request("http://localhost:13001/api/datasources/proxy/uid/events-prometheus/api/v1/query?query=up", auth=grafana_auth)
+    check("Grafana queries real collected data", code == 200 and metrics.get("status") == "success"
+          and len(metrics["data"]["result"]) == 6)
     eventually("http://localhost:19411/api/v2/services",
                lambda s, d: s == 200 and "role-service" in d and "participant-service" in d, auth=False)
     check("Zipkin receives business-service spans", True)
