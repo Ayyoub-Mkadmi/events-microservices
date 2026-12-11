@@ -1,0 +1,209 @@
+{
+  "verifiedAt": "2026-12-11T21:51:51.457887+00:00",
+  "status": "PASSED",
+  "siteUrl": "https://ayyoubmkadmi3-1781120327650.atlassian.net",
+  "projectKey": "KAN",
+  "projectName": "My Kanban Project",
+  "projectUrl": "https://ayyoubmkadmi3-1781120327650.atlassian.net/jira/software/projects/KAN/list",
+  "epic": {
+    "key": "KAN-1",
+    "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1",
+    "status": "Done"
+  },
+  "issues": [
+    {
+      "key": "KAN-2",
+      "id": "10001",
+      "summary": "Architecture Spring Cloud et frontières métier",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-2",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-3",
+      "id": "10002",
+      "summary": "Répertoire Participant et base autonome",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-3",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-4",
+      "id": "10003",
+      "summary": "Rôles Axon CQRS et erreurs distribuées",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-4",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-5",
+      "id": "10004",
+      "summary": "Résilience et trois tentatives réellement mesurées",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-5",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-6",
+      "id": "10005",
+      "summary": "Pannes physiques, reprise et persistance",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-6",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-7",
+      "id": "10006",
+      "summary": "Postman et documentation OpenAPI",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-8",
+      "id": "10007",
+      "summary": "Traces, métriques et dashboard Grafana",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-9",
+      "id": "10008",
+      "summary": "Soutenance française et défense du code",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9",
+      "parent": "KAN-1",
+      "status": "Done"
+    },
+    {
+      "key": "KAN-10",
+      "id": "10009",
+      "summary": "Lier Jira aux commits et vérifier la livraison",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10",
+      "parent": "KAN-1",
+      "status": "Done"
+    }
+  ],
+  "retrospective": true,
+  "backdated": false,
+  "verification": {
+    "issueCount": 10,
+    "taskCount": 9,
+    "allDone": true,
+    "allTasksParentVerified": true,
+    "nativeGitHubLinksVerified": 10,
+    "publishedIntegrationCommit": "c1cb930aa064e5dd168c6c59809c88f0c63867ef"
+  },
+  "nativeGitHubLinks": [
+    {
+      "key": "KAN-1",
+      "links": [
+        {
+          "id": 10000,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/1",
+          "title": "Livraison GitHub — PR 1",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-2",
+      "links": [
+        {
+          "id": 10001,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/73ae641",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-3",
+      "links": [
+        {
+          "id": 10002,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/79bf4a6",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-4",
+      "links": [
+        {
+          "id": 10003,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/4aa8994",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-5",
+      "links": [
+        {
+          "id": 10004,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/2e32909",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-6",
+      "links": [
+        {
+          "id": 10005,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/1192940",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-7",
+      "links": [
+        {
+          "id": 10006,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/334584b",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-8",
+      "links": [
+        {
+          "id": 10007,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/64957c9",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-9",
+      "links": [
+        {
+          "id": 10008,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/blob/feat/participant-roles-microservices/docs/presentation/Events-Microservices-Soutenance.pdf",
+          "title": "Soutenance française — PDF",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-10",
+      "links": [
+        {
+          "id": 10009,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/c1cb930",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    }
+  ]
+}

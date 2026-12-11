@@ -1,0 +1,58 @@
+{
+  "images": [
+    {
+      "image": "axoniq/axonserver:2024.2.4",
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:548e162b2c9c4c20a1ec88e0b0473059084cffc68dc3328e7e0be647a30958cd",
+      "configDigest": "sha256:6df2cc4b27576f51b4f6386d95ee604f6f123e3f891e215c25564fdb9fa5e0d6",
+      "loadedImageId": "sha256:4f281210633b3030524c08d5deee602124484924e592316b345b3a3de9c48275",
+      "verifiedLayers": 8,
+      "loaded": true
+    },
+    {
+      "image": "grafana/grafana:11.6.1",
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:95173c11b36f53a423ce47f00baee3f913a3e403f202a83c8bc3c7115a2cfdd0",
+      "configDigest": "sha256:3f992f5339a6acfbfc8612e080efa185c92eadaa803b0d0713d35008d3fbdd14",
+      "loadedImageId": "sha256:7e87f31e581eb8166713484c0105f7c7c10da8b775ebb27b5006bcc21d51d96f",
+      "verifiedLayers": 10,
+      "loaded": true
+    },
+    {
+      "image": "eclipse-temurin:17-jre-jammy",
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:b435c2342feee339cb80125eb9b4e8689b367701f79a41722bd785c2a27c981b",
+      "configDigest": "sha256:b000488116461aa9f41ae94d29a6052797d3da24e1ee62ccac4bb7553613734a",
+      "loadedImageId": "sha256:6933c1be1b55f7f1e9ce5d7005c3051f306430878b9962e41d925bafc8608067",
+      "verifiedLayers": 5,
+      "loaded": true
+    },
+    {
+      "image": "mysql:8.0.42",
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:762c34c55734d60982d24eeba342a33197fb7c3f6a7506f88999fc59b6fd2d64",
+      "configDigest": "sha256:7d4e34ccfad446a66c796fb083bc0ac82008cc34e842b92b518a532bbef0370c",
+      "loadedImageId": "sha256:31eab542387c0b312c5d40c4a465f9df63cc1404d4fb97ca3ba6aed699a53549",
+      "verifiedLayers": 11,
+      "loaded": true
+    },
+    {
+      "image": "openzipkin/zipkin:3.5.1",
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:377017bb389d7f38206f3a019f2330ab071cc0ab485fe496812cb3990d6fa662",
+      "configDigest": "sha256:db081968d3dba2d14cf1c792780cc92931b9dd8dd2504b1fbbb59f2f62fc142e",
+      "loadedImageId": "sha256:2fe3f4c6dfe009f3276b2335f2a00ba2c4f96ab8f09c5f89bdc2f486a009da53",
+      "verifiedLayers": 9,
+      "loaded": true
+    },
+    {
+      "image": "prom/prometheus:v3.3.0",
+      "platform": "linux/amd64",
+      "manifestDigest": "sha256:b41a46cf049d3865d87ba72f6c531b688f1651a579c86f31584f41ee6d45a437",
+      "configDigest": "sha256:7f8d8693d556ef2e32f0f5012dc33950b15062088bee0cbe732f24a2e34db787",
+      "loadedImageId": "sha256:daff1e899500e5c470b1304a6e4186e3068a99ffd939256aa8a39310bfc54cbf",
+      "verifiedLayers": 10,
+      "loaded": true
+    }
+  ]
+}

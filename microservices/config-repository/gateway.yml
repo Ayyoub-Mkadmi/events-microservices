@@ -1,0 +1,22 @@
+server:
+  port: 18080
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: participants
+          uri: lb://participant-service
+          predicates:
+            - Path=/api/participants/**
+          filters:
+            - StripPrefix=1
+        - id: roles
+          uri: lb://role-service
+          predicates:
+            - Path=/api/commands/**,/api/queries/**,/api/catalogue/**,/api/demo/**
+          filters:
+            - StripPrefix=1
+demo:
+  security:
+    username: ${DEMO_USERNAME:etudiant}
+    password: ${DEMO_PASSWORD}

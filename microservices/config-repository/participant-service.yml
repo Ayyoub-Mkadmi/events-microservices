@@ -1,0 +1,20 @@
+server:
+  port: ${PORT:18081}
+spring:
+  datasource:
+    url: ${PARTICIPANT_DB_URL:jdbc:mysql://localhost:13316/participants}
+    username: ${PARTICIPANT_DB_USER:participants}
+    password: ${PARTICIPANT_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db
+demo:
+  faults:
+    enabled: ${DEMO_FAULTS_ENABLED:false}

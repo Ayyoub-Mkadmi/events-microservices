@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "site": "https://ayyoubmkadmi3-1781120327650.atlassian.net",
+  "operation": "listJiraProjects",
+  "attempts": 2,
+  "httpStatus": 404,
+  "message": "Site temporarily unavailable",
+  "toolsAvailable": true,
+  "jiraProjectCreationOperationAvailable": false,
+  "projectCreated": false,
+  "issuesCreated": false,
+  "historical": true,
+  "resolved": true,
+  "resolution": "Exact user project URL supplied; KAN accessible, epic KAN-1 and tasks KAN-2 through KAN-10 created."
+}

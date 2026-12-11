@@ -1,0 +1,133 @@
+{
+  "requests": [
+    {
+      "name": "Catalogue Tache",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Créer participant",
+      "status": 201,
+      "error": null
+    },
+    {
+      "name": "Enregistrer profil Axon",
+      "status": 202,
+      "error": null
+    },
+    {
+      "name": "Affecter SERVEUR",
+      "status": 202,
+      "error": null
+    },
+    {
+      "name": "Lire projection (attendre si nécessaire)",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Remplacer par ANIMATEUR",
+      "status": 202,
+      "error": null
+    },
+    {
+      "name": "Retirer rôle",
+      "status": 202,
+      "error": null
+    },
+    {
+      "name": "Participant conservé",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Rôle invalide",
+      "status": 400,
+      "error": null
+    },
+    {
+      "name": "Appel interservice",
+      "status": 200,
+      "error": null
+    },
+    {
+      "name": "Panne disponibilité",
+      "status": 503,
+      "error": null
+    },
+    {
+      "name": "Réponse corrompue",
+      "status": 503,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "name": "Statut HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 201",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 202",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 202",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 202",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 202",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 400",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 200",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 503",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "Statut HTTP 503",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "scriptErrors": [],
+  "error": null,
+  "timestamp": "2026-12-11T17:15:22.801067+00:00",
+  "engine": "Existing Postman Desktop bundled Postman Runtime",
+  "desktopVersion": "12.30.5",
+  "status": "PASSED",
+  "dependencyRecoveredAfterCollection": true
+}

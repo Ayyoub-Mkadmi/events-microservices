@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rôles Participant — DS Microservices</title>
+<style>
+:root{font:16px system-ui;color:#e9edf7;background:#101624}body{max-width:1050px;margin:50px auto;padding:0 22px}h1{font-size:2.7rem;letter-spacing:-.05em;margin-bottom:8px}p{color:#acbbd4;line-height:1.6}.tag{color:#73e3c8;font-size:.8rem;letter-spacing:.15em}main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:#1b2538;border:1px solid #344159;border-radius:16px;padding:24px}h2{font-size:1.2rem;margin-top:0}label{display:block;margin-top:12px;font-size:.85rem}input,select,button{font:inherit;box-sizing:border-box;border-radius:7px;padding:11px;width:100%;margin-top:6px;border:1px solid #506280;background:#121c2d;color:inherit}button{background:#73e3c8;color:#102f2b;font-weight:700;cursor:pointer;border:none}.secondary{background:#344560;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;padding:18px;background:#0c1321;border-radius:9px;min-height:100px}#status{color:#73e3c8}a{color:#73e3c8}.full{grid-column:1/-1}@media(max-width:700px){main{grid-template-columns:1fr}h1{font-size:2rem}}
+</style></head><body>
+<div class="tag">EVENTSPROJECT / SPRING CLOUD + AXON</div>
+<h1>Un participant. Un rôle clair.</h1>
+<p>Répertoire indépendant, commandes métier et projection de lecture. Une commande acceptée peut apparaître après un court délai dans la projection.</p>
+<main>
+<section><h2>1 · Connexion à la Gateway</h2>
+<label for="username">Utilisateur</label><input id="username" value="etudiant" autocomplete="username">
+<label for="password">Mot de passe local (.env)</label><input id="password" type="password" autocomplete="current-password">
+<p>Les identifiants restent dans cette page et ne sont pas enregistrés.</p></section>
+<section><h2>2 · Créer un participant</h2>
+<form id="create"><label for="nom">Nom</label><input id="nom" required maxlength="100">
+<label for="prenom">Prénom</label><input id="prenom" required maxlength="100">
+<button>Créer dans le répertoire</button></form></section>
+<section><h2>3 · Gérer le rôle</h2>
+<label for="participant">Identifiant du participant</label><input id="participant" placeholder="UUID">
+<button id="register" class="secondary">Enregistrer son profil de rôle</button>
+<label for="role">Rôle</label><select id="role"><option>INVITE</option><option>ORGANISATEUR</option><option>SERVEUR</option><option>ANIMATEUR</option></select>
+<button id="assign">Affecter le rôle</button>
+<button id="clear" class="secondary">Retirer le rôle</button></section>
+<section><h2>4 · Lire la projection CQRS</h2>
+<button id="read">Actualiser le rôle</button><p id="status" role="status">En attente d'une action.</p>
+<pre id="output" aria-live="polite">{ }</pre></section>
+<section class="full"><h2>Observer le système</h2>
+<p><a href="http://localhost:18761" target="_blank" rel="noreferrer">Eureka</a> ·
+<a href="http://localhost:18024" target="_blank" rel="noreferrer">Axon Server</a> ·
+<a href="http://localhost:19411" target="_blank" rel="noreferrer">Zipkin</a> ·
+<a href="http://localhost:19091" target="_blank" rel="noreferrer">Prometheus</a> ·
+<a href="http://localhost:13001" target="_blank" rel="noreferrer">Grafana</a> ·
+<a href="http://localhost:18083/swagger-ui/index.html" target="_blank" rel="noreferrer">Swagger rôles</a></p></section>
+</main><script>
+const $=id=>document.getElementById(id);
+async function api(path,method='GET',body){
+ const headers={'Content-Type':'application/json','Authorization':'Basic '+btoa(unescape(encodeURIComponent($('username').value+':'+$('password').value)))};
+ $('status').textContent='Requête en cours…';
+ try{
+  const r=await fetch('/api'+path,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit'});
+  const text=await r.text();let value;try{value=JSON.parse(text)}catch{value=text||null}
+  $('output').textContent=JSON.stringify({http:r.status,resultat:value},null,2);
+  $('status').textContent=r.status===202?'Commande acceptée : actualisez la projection dans un instant.':r.ok?'Opération réussie.':'Requête refusée ; consultez le résultat.';
+  if(!r.ok)throw new Error('HTTP '+r.status);return value;
+ }catch(e){$('status').textContent='Échec : '+e.message;return null}
+}
+function id(){const value=$('participant').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)){ $('status').textContent='Saisissez un UUID valide.';return null}return value}
+$('create').onsubmit=async e=>{e.preventDefault();const p=await api('/participants','POST',{nom:$('nom').value,prenom:$('prenom').value});if(p)$('participant').value=p.id};
+$('register').onclick=()=>{const p=id();if(p)api('/commands/roles/'+p,'POST')};
+$('assign').onclick=()=>{const p=id();if(p)api('/commands/roles/'+p,'PUT',{tache:$('role').value})};
+$('clear').onclick=()=>{const p=id();if(p)api('/commands/roles/'+p,'DELETE')};
+$('read').onclick=()=>{const p=id();if(p)api('/queries/roles/'+p)};
+</script></body></html>
