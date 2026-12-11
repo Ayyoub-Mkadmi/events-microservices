@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-11T16:05:08.080880+00:00",
+  "repository": "https://github.com/Ayyoub-Mkadmi/events-microservices",
+  "branch": "feat/participant-roles-microservices",
+  "baseCommit": "de7dfdae59987cab76d18946bd8be8cd9cc3e1ff",
+  "validatedSourceCommit": "5e985e194887317c72f03acf82ca6badcd622b24",
+  "build": "Maven clean verify SUCCESS",
+  "jdk": "22.0.2",
+  "targetJava": 17,
+  "testCount": 34,
+  "testSuites": [
+    {
+      "name": "tn.esprit.events.gateway.GatewayLoadBalancingTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.gateway.GatewaySecurityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.participant.ParticipantApiTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.role.ParticipantClientTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.role.RoleAggregateTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.role.RoleApiTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.role.RoleCqrsIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.role.RoleProjectionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "module": "config-server",
+      "jarSha256": "f44e2dbc8d5ece36eff1fe6fb85b64e16bd2a594de717201c56614553b9b2a8e",
+      "javaClassMajorVersion": 61
+    },
+    {
+      "module": "contracts",
+      "jarSha256": "23fced8e2e7fdd7fe5b95b7e5ff4823b5426ea9f3f2547a3290d0c38f3bc3174",
+      "javaClassMajorVersion": 61
+    },
+    {
+      "module": "discovery-server",
+      "jarSha256": "2002d50663d64f26ecabe92c00b7d69e379c98b12ebe4a21cf581417c7103aa9",
+      "javaClassMajorVersion": 61
+    },
+    {
+      "module": "gateway",
+      "jarSha256": "115659b35d30aa6da846cc48ea3f135e6d4344540011cdcf3d1dced7f8547abb",
+      "javaClassMajorVersion": 61
+    },
+    {
+      "module": "participant-service",
+      "jarSha256": "3c86e1b0e2c58ceaa19b8a4945882eba9ab06d646b6c2e05c6cd582d5d4d020b",
+      "javaClassMajorVersion": 61
+    },
+    {
+      "module": "role-service",
+      "jarSha256": "3b2a7389d7478c4a24e20eec9b9701e91ad5f9b7e65ce1a457f4d995e27cedcb",
+      "javaClassMajorVersion": 61
+    }
+  ],
+  "initialSourceUnchanged": true,
+  "composeConfiguration": "VALID",
+  "distributedDockerAcceptance": "NOT RUN - Docker Engine unavailable"
+}

@@ -31,5 +31,27 @@ encore lancés. Les tests H2 et MockMvc ne constituent pas une preuve MySQL,
 de routage Eureka, de load balancing réel, de traces Zipkin ou de monitoring.
 Le script d'acceptation devra produire son rapport réel après démarrage.
 
-La modification ultérieure de la page d'accueil et les vérifications CQRS
-supplémentaires doivent encore faire l'objet d'un build final.
+## Validation finale à 17 h 03 (Tunis)
+
+Reactor clean verify : BUILD SUCCESS, **34 tests**, zéro échec/erreur/ignoré.
+La Gateway est testée avec de vraies requêtes HTTP vers deux serveurs légers
+découverts par SimpleDiscoveryClient : les deux instances reçoivent du trafic.
+Ce test ne prétend pas utiliser Eureka ou une base MySQL.
+
+Le test Spring/Axon complet désactive Axon Server et utilise le journal JPA/H2 :
+commande REST, événement persisté, tracking processor et projection interrogée
+via QueryGateway. Il complète les fixtures sans remplacer le test conteneur Axon.
+
+Le démarrage complet a révélé un mélange de versions Resilience4j imposé par le
+BOM Cloud ; import du BOM Resilience4j cohérent corrigé. Les commandes attendent
+désormais leur Future : un timeout ne peut plus devenir un faux 202. Une réponse
+504 précise que l'écriture peut encore aboutir. L'absence d'instance découverte
+est transformée en indisponibilité réessayable, avec test dédié.
+
+Smoke test des JAR réels : Config Server sert la configuration centralisée des
+rôles et Eureka répond à /eureka/apps. Les deux processus lancés par le script
+ont été arrêtés ensuite. Rapport : evidence/platform-smoke.json.
+
+Code initial src/ et pom.xml : diff vide par rapport à de7dfda. Build original
+Java 8/Maven offline : SUCCESS (pas de tests présents dans le code initial).
+La pile distribuée Docker reste non exécutée et le blocage reste actuel.

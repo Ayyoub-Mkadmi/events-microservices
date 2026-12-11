@@ -1,0 +1,12 @@
+Summary,Issue Type,Description,Status
+"Architecture Participant et Rôle","Task","Fork initial et frontières métier documentés","Done"
+"Socle Spring Cloud","Task","Config Server Eureka Gateway sécurisée ; tests locaux réussis","Done"
+"Répertoire Participant","Story","API validée et base indépendante ; tests H2 réussis","Done"
+"Rôles CQRS Axon","Story","Commandes événements aggregate projection et QueryHandler implémentés","Done"
+"Résilience REST","Task","Retry circuit breaker rate limiter et tests des erreurs","Done"
+"Interface de démonstration","Task","Interface française et contrats API","Done"
+"Validation distribuée Docker","Task","Démarrer Docker existant puis vérifier MySQL Axon Eureka traces et métriques","To Do"
+"Scénarios pannes DB et URL","Task","Produire preuves authentiques de panne et récupération","To Do"
+"Preuve de persistance","Task","Redémarrer service Rôle et relire rôle et revision","To Do"
+"Captures et soutenance","Task","Captures réelles après validation puis entraînement oral","To Do"
+"Suivi JIRA réel","Task","Importer ce backlog dans le projet autorisé et utiliser les vrais identifiants","To Do"

@@ -11,11 +11,17 @@ L'utilisateur demande la réalisation du DS Microservices sur son propre fork,
 l'affectation des rôles Participant, enum Tache. Le cahier des charges Classroom
 n'est pas fourni ; ne pas prétendre avoir validé cette hypothèse avec l'enseignant.
 
-Socle ajouté dans microservices/ : Maven multi-module Java 17, Spring Boot 3.4.5,
-Spring Cloud 2024.0.2, Config Server, Eureka, Gateway, contrats et applications
-Participant/Rôle. Le code initial reste à la racine, distinct de cette architecture.
-Une compilation du socle a réussi avant son transfert ; la validation dans ce
-nouveau dépôt et les services métier sont encore à réaliser.
+Architecture implémentée dans microservices/ : Maven multi-module Java 17,
+Spring Boot 3.4.5, Spring Cloud 2024.0.2, Config Server, Eureka, Gateway sécurisée,
+répertoire Participant et Rôles Axon/CQRS. Bases MySQL distinctes dans Compose,
+deux instances Participant, client REST résilient, interface française, Swagger,
+Postman, Zipkin, Prometheus et Grafana configurés.
+
+Validation finale : reactor clean verify SUCCESS, 34 tests sans échec/erreur/ignoré.
+Tests HTTP de load balancing sur deux serveurs légers et intégration Spring/Axon
+avec tracking/JPA-H2 réussis. Smoke JAR Config Server/Eureka réussi et processus
+arrêtés. Compose valide. Code initial src/ et pom.xml inchangés ; build Java 8
+initial SUCCESS. Détails et limites : VALIDATION.md.
 
 Docker Engine est indisponible au diagnostic. Aucun conteneur lancé ni nouvelle
 image téléchargée. Aucune preuve de fonctionnement MySQL/Axon/Zipkin n'est annoncée.
@@ -24,3 +30,9 @@ installation de JDK ou Maven. Les dépendances Maven sont téléchargées au bui
 
 Barème fourni : réalisation 9, scénario 1, excellence 3, maîtrise code/cours 5,
 Git/JIRA 2. Total 20. Le barème DevOps de l'autre dépôt ne s'applique pas ici.
+
+Prochaine intervention : démarrer Docker Desktop existant, puis lancement explicite
+de microservices/scripts/Start.ps1 (build/pull d'images et conteneurs locaux).
+Exécuter verify.py, puis scénarios de panne DB/URL et persistance documentés dans
+DEMONSTRATION.md. Ne pas déclarer ces scénarios réussis avant leurs résultats.
+Aucun accès JIRA configuré ; backlog importable fourni, aucun ticket fictif créé.
