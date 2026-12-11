@@ -11,6 +11,8 @@ spring:
       ddl-auto: update
   cloud:
     loadbalancer:
+      retry:
+        enabled: false
       cache:
         enabled: false
 axon:

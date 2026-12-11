@@ -29,6 +29,25 @@ la disponibilité avec une borne de 240 secondes. Le heap Zipkin est limité à 
 
 ## Jira
 
+## Connexion Axon et politique de retry
+
+La première connexion réelle Axon a révélé Guava 14 dans le classpath gRPC.
+Version Guava alignée à 33.4.8-jre dans dependencyManagement ; ajout d'un test qui
+construit et utilise Metadata gRPC. Reactor clean verify réussi : 35 tests.
+Le service a ensuite établi sa connexion réelle à axon-server:8124.
+
+Le premier scénario CQRS a réellement créé un participant, réparti les lectures
+sur les deux instances, enregistré le profil Axon, affecté SERVEUR et lu sa
+projection MySQL. Le retrait a conservé le participant.
+
+Un contrôle des compteurs HTTP a ensuite révélé six tentatives pour une panne,
+au lieu de trois : retry automatique LoadBalancer imbriqué dans Resilience4j.
+spring.cloud.loadbalancer.retry.enabled=false ajouté à la configuration centrale
+Rôle. Le vérificateur exige maintenant exactement trois requêtes HTTP réelles.
+La validation finale doit confirmer ce correctif et les scénarios restants.
+
+## Jira — état de la connexion
+
 L'utilisateur a installé Atlassian et autorisé la création d'un projet Events
 Microservices. L'installation est confirmée par l'annuaire des plugins. Les outils
 Jira ne sont toutefois pas encore exposés dans cette session active ; aucun projet

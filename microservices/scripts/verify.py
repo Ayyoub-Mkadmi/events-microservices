@@ -23,7 +23,7 @@ REPORT = {"timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
 
 
 def request(path, method="GET", body=None, auth=True, timeout=25):
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
     if auth:
         headers["Authorization"] = auth if isinstance(auth, str) else AUTH
     url = path if path.startswith("http") else BASE + path
@@ -66,6 +66,12 @@ def scenario():
     for port in [18888, 18761, 18080, 18081, 18082, 18083]:
         eventually(f"http://localhost:{port}/actuator/health", lambda s, d: s == 200 and d["status"] == "UP", auth=False)
     check("six service endpoints healthy", True)
+    code, registry = request("http://localhost:18761/eureka/apps", auth=False)
+    applications = registry.get("applications", {}).get("application", []) if registry else []
+    counts = {entry["name"]: len(entry.get("instance", [])) for entry in applications}
+    check("Eureka registers both directory instances and business routing services", code == 200
+          and counts.get("PARTICIPANT-SERVICE") == 2 and counts.get("ROLE-SERVICE") == 1
+          and counts.get("GATEWAY") == 1, counts)
     code, _ = request("/api/catalogue/roles", auth=False)
     check("Gateway rejects anonymous API requests", code == 401)
     code, roles = request("/api/catalogue/roles")
@@ -106,11 +112,26 @@ def scenario():
         interservice.add(result["participant"]["instanceId"])
     check("Role service balances participant instances", len(interservice) == 2, sorted(interservice))
     time.sleep(1.1)
+    def unavailable_requests():
+        count = 0
+        for port in [18081, 18082]:
+            with urllib.request.urlopen(f"http://localhost:{port}/actuator/prometheus", timeout=5) as response:
+                exposition = response.read().decode()
+            for line in exposition.splitlines():
+                if line.startswith("http_server_requests_seconds_count{") and 'status="503"' in line and 'uri="/participants/{id}"' in line:
+                    count += float(line.split(" #", 1)[0].rsplit(" ", 1)[1])
+        return count
+    before_attempts = unavailable_requests()
     start = time.monotonic()
     code, failure = request("/api/demo/participants/" + pid + "?fault=unavailable")
     elapsed = time.monotonic() - start
     check("Availability fallback is honest", code == 503 and failure["degraded"] and failure["participant"] is None)
     check("Retries include two 500 ms pauses", elapsed >= 0.95, round(elapsed, 3))
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline and unavailable_requests() < before_attempts + 3:
+        time.sleep(0.1)
+    actual_attempts = unavailable_requests() - before_attempts
+    check("One logical failure makes exactly three real HTTP attempts", actual_attempts == 3, actual_attempts)
     code, result = request("/api/demo/participants/" + pid + "?fault=corrupt")
     check("Corrupt response rejected", code == 503 and result["degraded"])
     # A clean series of logical failures opens the configured 4-call circuit.
