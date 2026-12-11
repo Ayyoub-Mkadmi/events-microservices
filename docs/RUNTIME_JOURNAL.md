@@ -182,3 +182,9 @@ Les dix JAR dans les conteneurs correspondent aux artefacts construits ; UID 100
 Le premier échec navigateur venait du vérificateur qui décodait un 202 sans corps ;
 correctif du vérificateur, puis run complet réussi. Une attente de rafraîchissement
 complète garantit la cohérence des captures de tableaux.
+
+## Livraison sur main
+
+PR #2 fusionnée avec conservation des commits structurés : d64ab198a4fbc2719033dfd9877c2986a748b32d.
+Arbre de la fusion identique à la livraison vérifiée. Reçu : evidence/delivery.json.
+Le dernier commit documentaire consigne la fusion ; aucun JAR n’est modifié.

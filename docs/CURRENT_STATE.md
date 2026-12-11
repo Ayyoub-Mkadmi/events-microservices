@@ -4,7 +4,8 @@ Dépôt : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
 Branche : feat/participant-roles-microservices ; aucune réécriture.
 Base initiale exacte : de7dfdae59987cab76d18946bd8be8cd9cc3e1ff.
-PR initiale fusionnée : #1. PR de l'extension : #2 ; preuves publiées, fusion finale à effectuer.
+PR initiale #1 et extension #2 fusionnées ; main contient la livraison complète.
+Fusion de l’extension : d64ab198a4fbc2719033dfd9877c2986a748b32d.
 
 ## Périmètre élargi et autorisé
 
@@ -42,7 +43,8 @@ publication des preuves/support et lecture finale des statuts. evidence/jira.jso
 Les identifiants sont réels ; ne pas recréer de tickets.
 
 Les SHA des dix JAR exécutés correspondent aux artefacts construits, UID 10001.
-Prochaine action : fusionner PR #2 sans squash ; preuves publiées et Jira clos.
+Livraison terminée : main, preuves, support et Jira sont publiés.
+Reçu de publication : evidence/delivery.json. Aucune action technique en attente.
 Les captures/tests ne doivent pas être annoncés à une date antérieure à leur
 exécution. Le premier échec du vérificateur navigateur concernait le décodage
 d'un 202 sans corps ; la correction n'a pas modifié l'application.

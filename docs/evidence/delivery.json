@@ -1,0 +1,27 @@
+{
+  "pr": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/2",
+  "featureCommit": "771c0779ebefb41572723f232c5be0828b94203e",
+  "mergeCommit": "d64ab198a4fbc2719033dfd9877c2986a748b32d",
+  "mainTreeMatchesDeliveredTree": true,
+  "method": "merge",
+  "historyRewritten": false,
+  "jiraVerifiedDoneItems": 18,
+  "status": "DELIVERED",
+  "applicationDomains": 6,
+  "applicationInstances": 10,
+  "ownedContainers": 20,
+  "validation": {
+    "mavenTests": 64,
+    "lineCoveragePercent": 85.04,
+    "branchCoveragePercent": 67.55,
+    "coreChecks": 42,
+    "originalFailureChecks": 18,
+    "platformChecks": 64,
+    "browserChecks": 27,
+    "postmanRequests": 31,
+    "postmanAssertions": 34,
+    "observabilityChecks": 19,
+    "screenshots": 16,
+    "slides": 28
+  }
+}
