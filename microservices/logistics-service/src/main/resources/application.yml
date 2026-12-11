@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: logistics-service
+  config:
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:18888}"
+  cloud:
+    loadbalancer:
+      retry:
+        enabled: false

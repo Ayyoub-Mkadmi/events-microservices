@@ -2,7 +2,7 @@
   "info": {
     "name": "eventsProject — DS Microservices",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Utiliser les identifiants locaux .env ; ne jamais exporter leurs valeurs. Attendre la projection après une commande 202."
+    "description": "Utiliser les identifiants locaux .env ; ne jamais exporter leurs valeurs. Attendre la projection après une commande 202. Parcours élargi : événements, inscriptions, stock, réservations, avis et statistiques persistées. Les requêtes de nettoyage ne concernent que les identifiants créés par cette exécution."
   },
   "auth": {
     "type": "basic",
@@ -34,6 +34,22 @@
     },
     {
       "key": "participantId",
+      "value": ""
+    },
+    {
+      "key": "eventId",
+      "value": ""
+    },
+    {
+      "key": "resourceId",
+      "value": ""
+    },
+    {
+      "key": "reservationId",
+      "value": ""
+    },
+    {
+      "key": "feedbackId",
       "value": ""
     }
   ],
@@ -318,6 +334,486 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"Statut HTTP 503\", function () { pm.response.to.have.status(503); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Répertoire paginé",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/participants?size=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"R\\u00e9pertoire pagin\\u00e9 \\u2014 HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Journal Axon réel",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/queries/roles/{{participantId}}/history"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Journal Axon r\\u00e9el \\u2014 HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Créer événement Postman",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Validation Postman Agora\", \"startsOn\": \"2027-03-01\", \"endsOn\": \"2027-03-02\", \"capacity\": 5}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cr\\u00e9er \\u00e9v\\u00e9nement Postman \\u2014 HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"eventId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inscription participant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/events/{{eventId}}/registrations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"participantId\": \"{{participantId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Inscription participant \\u2014 HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inscription dupliquée refusée",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/events/{{eventId}}/registrations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"participantId\": \"{{participantId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Inscription dupliqu\\u00e9e refus\\u00e9e \\u2014 HTTP 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Créer matériel Postman",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/logistics/resources",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\": \"Matériel validation Postman\", \"unitPrice\": 2.5, \"stock\": 10}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cr\\u00e9er mat\\u00e9riel Postman \\u2014 HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"resourceId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Réserver matériel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/logistics/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"eventId\": \"{{eventId}}\", \"resourceId\": \"{{resourceId}}\", \"quantity\": 2}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"R\\u00e9server mat\\u00e9riel \\u2014 HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"reservationId\", pm.response.json().id);",
+              "pm.test(\"Coût décimal exact\",function(){pm.expect(pm.response.json().total).to.eql(5);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publier avis participant inscrit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"eventId\": \"{{eventId}}\", \"participantId\": \"{{participantId}}\", \"rating\": 4, \"comment\": \"Parcours Postman vérifié\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Publier avis participant inscrit \\u2014 HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"feedbackId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Avis dupliqué refusé",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"eventId\": \"{{eventId}}\", \"participantId\": \"{{participantId}}\", \"rating\": 5, \"comment\": \"Doublon\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Avis dupliqu\\u00e9 refus\\u00e9 \\u2014 HTTP 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tableau de bord distribué",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/statistics/live"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Tableau de bord distribu\\u00e9 \\u2014 HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Mesures métier réelles\",function(){pm.expect(pm.response.json().registrations).to.be.at.least(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enregistrer relevé durable",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/statistics/snapshots"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Enregistrer relev\\u00e9 durable \\u2014 HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modifier avis",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rating\": 5, \"comment\": \"Parcours complet réussi\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Modifier avis \\u2014 HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Libérer réservation de validation",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/logistics/reservations/{{reservationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Lib\\u00e9rer r\\u00e9servation de validation \\u2014 HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retirer avis de validation",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retirer avis de validation \\u2014 HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retirer inscription de validation",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/events/{{eventId}}/registrations/{{participantId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retirer inscription de validation \\u2014 HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Archiver matériel de validation",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/logistics/resources/{{resourceId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Archiver mat\\u00e9riel de validation \\u2014 HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Annuler événement de validation",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/events/{{eventId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Annuler \\u00e9v\\u00e9nement de validation \\u2014 HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Annulation conservée dans le répertoire",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/events/{{eventId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Annulation conserv\\u00e9e dans le r\\u00e9pertoire \\u2014 HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Annulation logique\",function(){pm.expect(pm.response.json().cancelled).to.eql(true);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Relire le relevé après nettoyage",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/statistics/latest"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Relire le relev\\u00e9 apr\\u00e8s nettoyage \\u2014 HTTP 200\", function () { pm.response.to.have.status(200); });"
             ]
           }
         }

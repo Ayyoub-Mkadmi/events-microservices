@@ -111,5 +111,80 @@
       "actualStatus": "Done"
     }
   ],
-  "epicKey": "KAN-1"
+  "epicKey": "KAN-1",
+  "extensionEpic": "KAN-12",
+  "extensionIssues": [
+    {
+      "key": "KAN-11",
+      "id": "10010",
+      "summary": "Comparer develop et renforcer la démonstration individuelle",
+      "status": "Done",
+      "parent": "KAN-1",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-11",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-12",
+      "id": "10011",
+      "summary": "Application complète de gestion événementielle distribuée",
+      "status": "Done",
+      "parent": null,
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12",
+      "issueType": "Epic"
+    },
+    {
+      "key": "KAN-13",
+      "id": "10012",
+      "summary": "Événements et inscriptions avec capacité protégée",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-13",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-14",
+      "id": "10013",
+      "summary": "Catalogue logistique, stocks et réservations",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-14",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-15",
+      "id": "10014",
+      "summary": "Avis des participants et règles d’éligibilité",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-15",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-16",
+      "id": "10015",
+      "summary": "Statistiques distribuées et snapshots durables",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-16",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-17",
+      "id": "10016",
+      "summary": "Interface française unifiée et parcours complets",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-17",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-18",
+      "id": "10017",
+      "summary": "Validation élargie, monitoring et preuves de soutenance",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
+      "issueType": "Task"
+    }
+  ]
 }

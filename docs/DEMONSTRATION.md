@@ -1,3 +1,40 @@
+# Parcours complet de soutenance — Agora
+
+Durée indicative : huit à douze minutes. L'application est à
+http://localhost:18080. Connectez-vous avec etudiant et le secret local .env.
+Les données « Démo Agora » sont de vraies données, ajoutées sans supprimer
+les enregistrements existants.
+
+1. Tableau de bord : actualiser en direct, expliquer les sources indépendantes,
+   enregistrer un relevé et distinguer son horodatage des mesures actuelles.
+2. Événements : sélectionner le Forum de démonstration, montrer les inscriptions,
+   puis créer un événement de capacité 1 et inscrire un participant. Un doublon
+   ou un second participant doit être refusé par 409.
+3. Participants : rechercher DémoAgora, sélectionner Amal, lire sa projection
+   puis son journal Axon. Modifier son rôle et expliquer le 202 et la cohérence
+   éventuelle. Refaire la même affectation pour montrer l'idempotence.
+4. Logistique : choisir un matériel, observer stock/disponible, réserver une
+   quantité pour l'événement puis essayer de dépasser le stock. Montrer le prix
+   conservé, le total décimal et la libération qui rend le stock disponible.
+5. Avis : sélectionner un participant inscrit, publier une note de 1 à 5,
+   la modifier et expliquer l'unicité du couple événement/participant.
+6. Statistiques : actualiser après ces opérations, enregistrer un nouveau relevé,
+   puis ouvrir Grafana, Prometheus et une trace Zipkin.
+7. Défense : ouvrir EventRepository.lock, LogisticsController.reserve,
+   FeedbackController.create, StatisticsController.collect et RoleAggregate.
+   Expliquer pourquoi REST ne constitue pas une transaction distribuée.
+
+Pour les pannes, utiliser les rapports déjà obtenus et montrer un scénario
+contrôlé avec restauration. Le run exhaustif peut durer plusieurs minutes :
+Verify-All.ps1 -WithPresentation. Il ne supprime aucun volume.
+
+Une annulation ne libère pas les réservations automatiquement. Nettoyer
+explicitement les données créées pendant la soutenance : retirer l'avis,
+libérer la réservation, désinscrire puis annuler l'événement. Conserver le
+journal Axon et les relevés historiques.
+
+Les détails du focus Participant/Rôle suivent.
+
 # Démonstration et pannes
 
 ## Préparation
@@ -7,13 +44,13 @@ démarrage du Docker Desktop existant. La première exécution peut télécharge
 des images publiques. Ne pas réutiliser les ports/bases du projet DevOps.
 Ne jamais coller .env dans une capture ou un commit.
 
-Attendre que les six applications répondent et qu'Eureka affiche les deux instances
+Attendre que les dix applications répondent et qu'Eureka affiche les deux instances
 participant-service. Le cache et l'enregistrement peuvent demander une minute.
 Exécuter ensuite `python microservices/scripts/verify.py` ; le rapport réel est écrit
 dans microservices/.local/acceptance.json et ne contient aucun mot de passe.
 Les 42 contrôles ont réussi sur la pile réelle. Exécuter ensuite verify_failures.py
 pour les 18 contrôles physiques réversibles, run_postman.py pour la collection
-avec le runtime Desktop installé, puis verify_observability.py pour les 11 contrôles
+avec le runtime Desktop installé, puis verify_observability.py pour les 19 contrôles
 Swagger/Grafana/politique effective. Les rapports conservés sont dans evidence/runtime/.
 
 ## Scénario principal

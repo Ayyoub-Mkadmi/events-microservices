@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T17:06:33.948380+00:00",
+  "timestamp": "2026-12-11T22:45:27.609044+00:00",
   "checks": [
     {
       "name": "Live OpenAPI document 18081",
@@ -20,6 +20,7 @@
       "details": [
         "/commands/roles/{id}",
         "/queries/roles/{id}",
+        "/queries/roles/{id}/history",
         "/catalogue/roles"
       ]
     },
@@ -29,11 +30,63 @@
       "details": null
     },
     {
+      "name": "Live OpenAPI document 18084",
+      "passed": true,
+      "details": [
+        "/events",
+        "/events/{id}/registrations"
+      ]
+    },
+    {
+      "name": "Live Swagger UI 18084",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Live OpenAPI document 18085",
+      "passed": true,
+      "details": [
+        "/logistics/resources",
+        "/logistics/reservations"
+      ]
+    },
+    {
+      "name": "Live Swagger UI 18085",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Live OpenAPI document 18086",
+      "passed": true,
+      "details": [
+        "/feedback",
+        "/feedback/{id}"
+      ]
+    },
+    {
+      "name": "Live Swagger UI 18086",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Live OpenAPI document 18087",
+      "passed": true,
+      "details": [
+        "/statistics/live",
+        "/statistics/snapshots"
+      ]
+    },
+    {
+      "name": "Live Swagger UI 18087",
+      "passed": true,
+      "details": null
+    },
+    {
       "name": "Grafana panel has actual data: Disponibilité des services",
       "passed": true,
       "details": {
         "expression": "up",
-        "series": 6
+        "series": 10
       }
     },
     {
@@ -41,7 +94,7 @@
       "passed": true,
       "details": {
         "expression": "sum by (application, instance) (rate(http_server_requests_seconds_count[1m]))",
-        "series": 6
+        "series": 10
       }
     },
     {
@@ -73,18 +126,18 @@
       "passed": true,
       "details": {
         "expression": "sum by (instance) (jvm_memory_used_bytes{area=\"heap\"})",
-        "series": 6
+        "series": 10
       }
     },
     {
       "name": "Effective resilience policy matches assignment",
       "passed": true,
       "details": {
-        "retryAttempts": 3,
-        "configSource": "centralized-events-config",
         "retryingLoadBalancerInterceptors": 0,
         "rateLimitPerSecond": 5,
-        "loadBalancerRetryEnabled": false
+        "loadBalancerRetryEnabled": false,
+        "retryAttempts": 3,
+        "configSource": "centralized-events-config"
       }
     }
   ],

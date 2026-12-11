@@ -1,55 +1,162 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rôles Participant — DS Microservices</title>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agora — Gestion événementielle</title>
 <style>
-:root{font:16px system-ui;color:#e9edf7;background:#101624}body{max-width:1050px;margin:50px auto;padding:0 22px}h1{font-size:2.7rem;letter-spacing:-.05em;margin-bottom:8px}p{color:#acbbd4;line-height:1.6}.tag{color:#73e3c8;font-size:.8rem;letter-spacing:.15em}main{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:#1b2538;border:1px solid #344159;border-radius:16px;padding:24px}h2{font-size:1.2rem;margin-top:0}label{display:block;margin-top:12px;font-size:.85rem}input,select,button{font:inherit;box-sizing:border-box;border-radius:7px;padding:11px;width:100%;margin-top:6px;border:1px solid #506280;background:#121c2d;color:inherit}button{background:#73e3c8;color:#102f2b;font-weight:700;cursor:pointer;border:none}.secondary{background:#344560;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;padding:18px;background:#0c1321;border-radius:9px;min-height:100px}#status{color:#73e3c8}a{color:#73e3c8}.full{grid-column:1/-1}@media(max-width:700px){main{grid-template-columns:1fr}h1{font-size:2rem}}
-</style></head><body>
-<div class="tag">EVENTSPROJECT / SPRING CLOUD + AXON</div>
-<h1>Un participant. Un rôle clair.</h1>
-<p>Répertoire indépendant, commandes métier et projection de lecture. Une commande acceptée peut apparaître après un court délai dans la projection.</p>
-<main>
-<section><h2>1 · Connexion à la Gateway</h2>
-<label for="username">Utilisateur</label><input id="username" value="etudiant" autocomplete="username">
-<label for="password">Mot de passe local (.env)</label><input id="password" type="password" autocomplete="current-password">
-<p>Les identifiants restent dans cette page et ne sont pas enregistrés.</p></section>
-<section><h2>2 · Créer un participant</h2>
-<form id="create"><label for="nom">Nom</label><input id="nom" required maxlength="100">
-<label for="prenom">Prénom</label><input id="prenom" required maxlength="100">
-<button>Créer dans le répertoire</button></form></section>
-<section><h2>3 · Gérer le rôle</h2>
-<label for="participant">Identifiant du participant</label><input id="participant" placeholder="UUID">
-<button id="register" class="secondary">Enregistrer son profil de rôle</button>
-<label for="role">Rôle</label><select id="role"><option>INVITE</option><option>ORGANISATEUR</option><option>SERVEUR</option><option>ANIMATEUR</option></select>
-<button id="assign">Affecter le rôle</button>
-<button id="clear" class="secondary">Retirer le rôle</button></section>
-<section><h2>4 · Lire la projection CQRS</h2>
-<button id="read">Actualiser le rôle</button><p id="status" role="status">En attente d'une action.</p>
-<pre id="output" aria-live="polite">{ }</pre></section>
-<section class="full"><h2>Observer le système</h2>
-<p><a href="http://localhost:18761" target="_blank" rel="noreferrer">Eureka</a> ·
-<a href="http://localhost:18024" target="_blank" rel="noreferrer">Axon Server</a> ·
-<a href="http://localhost:19411" target="_blank" rel="noreferrer">Zipkin</a> ·
-<a href="http://localhost:19091" target="_blank" rel="noreferrer">Prometheus</a> ·
-<a href="http://localhost:13001" target="_blank" rel="noreferrer">Grafana</a> ·
-<a href="http://localhost:18083/swagger-ui/index.html" target="_blank" rel="noreferrer">Swagger rôles</a></p></section>
-</main><script>
-const $=id=>document.getElementById(id);
+:root{font:15px system-ui,-apple-system,sans-serif;color:#e8edf7;background:#0c1220;--panel:#151f32;--line:#2b3a54;--muted:#a1b1ca;--accent:#7ce4c3}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:wait}a{color:var(--accent)}aside{position:fixed;inset:0 auto 0 0;width:246px;background:#10192a;border-right:1px solid var(--line);padding:30px 20px;overflow:auto}.brand{font-size:1.9rem;letter-spacing:-.07em;font-weight:800}.eyebrow{font-size:.7rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}.brand-sub{color:var(--muted);font-size:.85rem;margin:7px 0 32px}nav{display:grid;gap:8px}nav button{text-align:left;color:#bac6da;background:transparent;padding:13px 14px;border-radius:9px}nav button.active{background:#25433f;color:var(--accent)}.login{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}.workspace{margin-left:246px;padding:32px 38px;max-width:1700px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:26px}h1{font-size:2rem;letter-spacing:-.045em;margin:5px 0 8px}h2{font-size:1.1rem;margin:0 0 16px}h3{font-size:1rem}p{color:var(--muted);line-height:1.6}.context{min-width:260px;max-width:360px}.notice{border:1px solid var(--line);background:#142638;border-radius:10px;padding:13px 17px;margin-bottom:24px;color:#c2d8ec}.notice[data-error=true]{border-color:#e88e88;color:#ffbcb6}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px;margin-bottom:20px}.full{grid-column:1/-1}label{display:block;color:#b5c3da;font-size:.82rem;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #3a4d6c;background:#0f1829;color:inherit;border-radius:7px;padding:10px 12px;min-height:40px}textarea{resize:vertical;min-height:85px}.row{display:flex;align-items:end;gap:12px}.row>*{flex:1}.row .compact{flex:0 0 auto}.primary,.secondary,.danger,.small{padding:10px 15px;border-radius:7px;font-weight:650}.primary{background:var(--accent);color:#15352c}.secondary,.small{background:#293b57;color:#e8edf7}.danger{background:#522b37;color:#ffc6ce}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.small{font-size:.78rem;padding:7px 10px}.actions-cell{display:flex;gap:6px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.87rem}th{text-align:left;color:#93a9c8;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em}th,td{border-bottom:1px solid var(--line);padding:13px 10px;vertical-align:top}td{overflow-wrap:anywhere}td:first-child,th:first-child{padding-left:0}.empty{text-align:center;color:var(--muted);padding:30px}.pager{display:flex;gap:12px;align-items:center;margin-top:16px}.pager span{color:var(--muted);font-size:.85rem;flex:1}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}.kpi{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px}.kpi strong{display:block;font-size:2rem;margin:12px 0 3px}.kpi span{color:var(--muted);font-size:.78rem}.bar{height:8px;border-radius:8px;background:#21304a;margin:8px 0 20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}.tag{display:inline-block;border-radius:5px;background:#213b39;color:var(--accent);padding:4px 7px;font-size:.75rem}pre{background:#0a1220;border:1px solid var(--line);border-radius:9px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;font-size:.8rem;line-height:1.6}.muted{color:var(--muted)}small{color:var(--muted)}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.stack{display:grid;gap:10px}
+@media(max-width:1050px){aside{width:210px}.workspace{margin-left:210px;padding:24px}.kpis{grid-template-columns:repeat(2,1fr)}header{align-items:start;flex-direction:column}.context{width:100%;max-width:none}}@media(max-width:740px){aside{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px}nav{display:flex;overflow:auto;gap:4px}nav button{white-space:nowrap}.brand-sub{margin-bottom:14px}.login{margin-top:14px}.login-fields{display:flex;gap:8px;align-items:end}.login-fields>div{flex:1}.workspace{margin:0;padding:20px}.grid{grid-template-columns:1fr}.row{flex-wrap:wrap}.row>*{min-width:120px}.kpi strong{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<aside>
+<div class="eyebrow">Event management / FST</div><div class="brand">agora<span style="color:var(--accent)">.</span></div>
+<div class="brand-sub">Des personnes. Des événements.<br>Une organisation claire.</div>
+<nav aria-label="Navigation principale">
+<button class="active" data-tab="dashboard">01 &nbsp; Tableau de bord</button>
+<button data-tab="events">02 &nbsp; Événements</button>
+<button data-tab="people">03 &nbsp; Participants & rôles</button>
+<button data-tab="logistics">04 &nbsp; Logistique</button>
+<button data-tab="feedback">05 &nbsp; Avis des participants</button>
+<button data-tab="architecture">06 &nbsp; Observer le système</button>
+</nav>
+<form id="login" class="login"><h2>Connexion locale</h2><div class="login-fields">
+<div><label for="username">Utilisateur</label><input id="username" value="etudiant" autocomplete="username" required></div>
+<div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div></div>
+<div class="actions"><button class="primary" id="connect">Se connecter</button><button type="button" class="secondary" id="disconnect">Effacer</button></div>
+<p><small>Les identifiants restent en mémoire dans cette page.</small></p></form>
+</aside>
+<main class="workspace">
+<header><div><div class="eyebrow">Espace d'organisation</div><h1 id="pageTitle">Une vue d'ensemble, en direct.</h1><p id="pageSubtitle">Les chiffres proviennent des services métier indépendants.</p></div>
+<div class="context"><label for="contextEvent">Événement de travail</label><select id="contextEvent"><option value="">Choisir un événement</option></select><small>Utilisé pour les inscriptions, réservations et avis.</small></div></header>
+<div id="globalStatus" class="notice" role="status">Connectez-vous pour consulter et organiser vos événements.</div>
+
+<div id="tab-dashboard" class="tab">
+<div class="row"><p class="muted" id="dashboardSource">Aucune mesure chargée.</p><div class="actions compact"><button class="secondary" id="dashboardRefresh">Actualiser en direct</button><button class="primary" id="dashboardSnapshot">Enregistrer un relevé</button><button class="secondary" id="dashboardLatest">Dernier relevé</button></div></div>
+<div class="kpis">
+<div class="kpi"><span>ÉVÉNEMENTS</span><strong id="kpiEvents">—</strong><small>Événements conservés</small></div>
+<div class="kpi"><span>PARTICIPANTS</span><strong id="kpiPeople">—</strong><small>Répertoire indépendant</small></div>
+<div class="kpi"><span>INSCRIPTIONS</span><strong id="kpiRegistrations">—</strong><small>Inscriptions actuelles</small></div>
+<div class="kpi"><span>COÛT RÉSERVÉ</span><strong id="kpiCost">—</strong><small>Réservations actives</small></div>
+</div>
+<div class="grid"><section class="card"><h2>L'activité en un regard</h2><div id="activityBars"></div><p id="ratingSummary">Les avis et ressources apparaîtront après actualisation.</p></section>
+<section class="card"><h2>Un parcours, du début à la fin</h2><p>Créez un événement, inscrivez ses participants, réservez le matériel, puis recueillez leurs avis.</p><div class="stack"><span class="tag">01 &nbsp; Planifier l'événement</span><span class="tag">02 &nbsp; Constituer l'équipe et les inscriptions</span><span class="tag">03 &nbsp; Réserver sans dépasser les stocks</span><span class="tag">04 &nbsp; Mesurer et conserver un relevé</span></div></section>
+<section class="card full"><h2>Relevés enregistrés</h2><p>Ces mesures restent lisibles même si une source métier est temporairement indisponible. Elles ne sont pas des valeurs en direct.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Événements</th><th>Inscriptions</th><th>Coût réservé</th><th>Note moyenne</th></tr></thead><tbody id="snapshotRows"><tr><td colspan="5" class="empty">Aucun relevé chargé.</td></tr></tbody></table></div></section></div>
+</div>
+
+<div id="tab-events" class="tab" hidden><div class="grid">
+<section class="card"><h2 id="eventFormTitle">Créer un événement</h2><form id="eventForm"><input id="eventEditId" type="hidden">
+<label for="eventTitle">Titre</label><input id="eventTitle" required maxlength="200">
+<div class="row"><div><label for="eventStart">Début</label><input id="eventStart" type="date" required></div><div><label for="eventEnd">Fin</label><input id="eventEnd" type="date" required></div></div>
+<label for="eventCapacity">Capacité</label><input id="eventCapacity" type="number" min="1" max="100000" value="50" required>
+<div class="actions"><button class="primary">Enregistrer l'événement</button><button id="eventReset" type="button" class="secondary">Nouveau</button></div></form></section>
+<section class="card"><h2>Inscrire un participant</h2><p>Choisissez un événement dans le sélecteur en haut de la page. La capacité et les doublons sont contrôlés avant confirmation.</p><form id="registrationForm"><label for="registrationPerson">Participant</label><select id="registrationPerson" required><option value="">Charger le répertoire</option></select><div class="actions"><button class="primary">Confirmer l'inscription</button><button id="reloadRegistrationPeople" type="button" class="secondary">Actualiser le répertoire</button></div></form><p><small>Recherchez et sélectionnez une personne dans l'onglet Participants pour l'ajouter à ce sélecteur.</small></p></section>
+<section class="card full"><div class="row"><h2>Événements</h2><button class="secondary compact" id="reloadEvents">Actualiser</button></div><div class="table-wrap"><table><thead><tr><th>Événement</th><th>Dates</th><th>Inscrits / capacité</th><th>État</th><th>Actions</th></tr></thead><tbody id="eventRows"></tbody></table></div><div class="pager"><button class="small" id="eventsPrev">Précédent</button><span id="eventsPage">—</span><button class="small" id="eventsNext">Suivant</button></div></section>
+<section class="card full"><h2>Inscriptions de l'événement sélectionné</h2><div class="table-wrap"><table><thead><tr><th>Participant</th><th>Inscrit le</th><th>Action</th></tr></thead><tbody id="registrationRows"></tbody></table></div></section>
+</div></div>
+
+<div id="tab-people" class="tab" hidden><div class="grid">
+<section class="card"><h2>Créer un participant</h2><form id="create"><label for="nom">Nom</label><input id="nom" required maxlength="100"><label for="prenom">Prénom</label><input id="prenom" required maxlength="100"><div class="actions"><button class="primary">Créer dans le répertoire</button></div></form></section>
+<section class="card"><h2>Rôle du participant sélectionné</h2><label for="participant">Identifiant</label><input id="participant" placeholder="Sélectionner dans le répertoire"><p id="selectedPerson" class="muted">Aucune personne sélectionnée.</p><label for="role">Rôle</label><select id="role"><option>INVITE</option><option>ORGANISATEUR</option><option>SERVEUR</option><option>ANIMATEUR</option></select><div class="actions"><button id="register" class="secondary">Enregistrer son profil</button><button id="assign" class="primary">Affecter le rôle</button><button id="clear" class="secondary">Retirer</button><button id="read" class="secondary">Lire la projection</button></div><p id="status" role="status">Les commandes et les lectures sont séparées.</p></section>
+<section class="card full"><h2>Répertoire des participants</h2><form id="directorySearch" class="row"><div><label for="directoryQuery">Rechercher par nom ou prénom</label><input id="directoryQuery" maxlength="100" placeholder="Ex. Amal"></div><button class="primary compact">Rechercher</button></form><div class="table-wrap"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Instance</th><th>Action</th></tr></thead><tbody id="directoryRows"></tbody></table></div><div class="pager"><button class="small" id="directoryPrev">Précédent</button><span id="directoryPage">—</span><button class="small" id="directoryNext">Suivant</button></div></section>
+<section class="card full"><div class="row"><h2>Journal réel des rôles — Axon</h2><button class="secondary compact" id="history">Consulter le journal</button></div><p>Les faits conservés dans Axon sont distincts de la projection MySQL courante. Affecter deux fois le même rôle ne crée pas de nouvel événement.</p><div class="table-wrap"><table><thead><tr><th>Séquence</th><th>Événement</th><th>Rôle</th><th>Horodatage</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="actions"><button class="secondary" id="historyMore" hidden>Charger la suite</button></div></section>
+<section class="card full"><h2>Résultat de la dernière opération</h2><pre id="output" aria-live="polite">{ }</pre></section>
+</div></div>
+
+<div id="tab-logistics" class="tab" hidden><div class="grid">
+<section class="card"><h2>Catalogue du matériel</h2><form id="resourceForm"><input id="resourceEditId" type="hidden"><label for="resourceDescription">Description</label><input id="resourceDescription" maxlength="200" required><div class="row"><div><label for="resourcePrice">Prix unitaire</label><input id="resourcePrice" type="number" min="0" step="0.01" required></div><div><label for="resourceStock">Stock total</label><input id="resourceStock" type="number" min="0" max="1000000" required></div></div><div class="actions"><button class="primary">Enregistrer le matériel</button><button id="resourceReset" type="button" class="secondary">Nouveau</button></div></form></section>
+<section class="card"><h2>Réserver pour l'événement</h2><p>Le prix est conservé au moment de la réservation. Une modification du catalogue ne réécrit pas les coûts historiques.</p><form id="reservationForm"><label for="reservationResource">Matériel disponible</label><select id="reservationResource" required><option value="">Charger le catalogue</option></select><label for="reservationQuantity">Quantité</label><input id="reservationQuantity" type="number" min="1" max="1000000" value="1" required><div class="actions"><button class="primary">Confirmer la réservation</button></div></form></section>
+<section class="card full"><div class="row"><h2>Ressources</h2><button id="reloadResources" class="secondary compact">Actualiser</button></div><div class="table-wrap"><table><thead><tr><th>Matériel</th><th>Prix</th><th>Stock</th><th>Disponible</th><th>Actions</th></tr></thead><tbody id="resourceRows"></tbody></table></div><div class="pager"><button class="small" id="resourcesPrev">Précédent</button><span id="resourcesPage">—</span><button class="small" id="resourcesNext">Suivant</button></div></section>
+<section class="card full"><h2>Réservations de l'événement</h2><div class="table-wrap"><table><thead><tr><th>Matériel</th><th>Quantité</th><th>Prix conservé</th><th>Total</th><th>État / action</th></tr></thead><tbody id="reservationRows"></tbody></table></div><p><small>L'annulation d'un événement conserve ses réservations. Libérez-les explicitement pour rendre le stock disponible.</small></p></section>
+</div></div>
+
+<div id="tab-feedback" class="tab" hidden><div class="grid">
+<section class="card"><h2>Publier un avis</h2><form id="feedbackForm"><input id="feedbackEditId" type="hidden"><label for="feedbackPerson">Participant inscrit à l'événement</label><select id="feedbackPerson" required><option value="">Sélectionner un événement</option></select><label for="feedbackRating">Note</label><select id="feedbackRating"><option value="5">5 — Excellent</option><option value="4">4 — Très bien</option><option value="3">3 — Bien</option><option value="2">2 — À améliorer</option><option value="1">1 — Insatisfaisant</option></select><label for="feedbackComment">Commentaire</label><textarea id="feedbackComment" required maxlength="2000"></textarea><div class="actions"><button class="primary">Enregistrer l'avis</button><button id="feedbackReset" type="button" class="secondary">Nouveau</button></div></form></section>
+<section class="card"><h2>Des avis liés à une participation réelle</h2><p>Une inscription existante est nécessaire pour publier. Un participant ne peut publier qu'un avis par événement ; il peut ensuite le modifier ou le retirer.</p><p>Les notes restent comprises entre 1 et 5. Les erreurs de dépendance sont signalées et ne deviennent pas de faux avis enregistrés.</p><button id="reloadFeedback" class="secondary">Actualiser les avis</button></section>
+<section class="card full"><h2>Avis de l'événement sélectionné</h2><div class="table-wrap"><table><thead><tr><th>Participant</th><th>Note</th><th>Commentaire</th><th>Actions</th></tr></thead><tbody id="feedbackRows"></tbody></table></div></section>
+</div></div>
+
+<div id="tab-architecture" class="tab" hidden><div class="grid">
+<section class="card full"><h2>Architecture observable</h2><p>Gateway → services autonomes → bases indépendantes. Le rôle utilise Axon pour les commandes et le journal, et MySQL pour sa projection. Les statistiques collectent les résumés par REST et conservent leurs propres relevés.</p><div class="table-wrap"><table><thead><tr><th>Service</th><th>Responsabilité</th><th>Ouvrir</th></tr></thead><tbody id="serviceRows"></tbody></table></div></section>
+<section class="card"><h2>Résilience et cohérence</h2><p>Les lectures distantes utilisent un timeout, des tentatives bornées et un circuit breaker. Les écritures ne sont pas réessayées automatiquement. Les réservations et inscriptions sont protégées localement contre la surallocation.</p><p>Les échanges REST ne constituent pas une transaction distribuée : une annulation simultanée peut demander une réconciliation explicite.</p></section>
+<section class="card"><h2>Explorer les preuves en direct</h2><div class="stack"><a href="http://localhost:18761" target="_blank" rel="noreferrer">Eureka — instances découvertes</a><a href="http://localhost:18024" target="_blank" rel="noreferrer">Axon Server — journal et connexion</a><a href="http://localhost:19411" target="_blank" rel="noreferrer">Zipkin — traces distribuées</a><a href="http://localhost:19091/targets" target="_blank" rel="noreferrer">Prometheus — cibles collectées</a><a href="http://localhost:13001" target="_blank" rel="noreferrer">Grafana — mesures et résilience</a></div></section>
+</div></div>
+<footer><p><small>Agora / Spring Cloud · REST · Axon CQRS · MySQL · Micrometer — environnement pédagogique local.</small></p></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), people=new Map(), events=new Map(), resources=new Map();
+const pages={directory:0,events:0,resources:0};let activeTab='dashboard',historyAfter=-1;
+const titles={dashboard:["Une vue d'ensemble, en direct.","Les chiffres proviennent des services métier indépendants."],events:["Des événements bien organisés.","Planifier, gérer les capacités et accueillir les participants."],people:["Les bonnes personnes, les bons rôles.","Un répertoire indépendant et des rôles gérés par CQRS."],logistics:["Chaque ressource compte.","Réserver le matériel disponible et conserver les coûts."],feedback:["Écouter les participants.","Des avis vérifiés, liés aux inscriptions."],architecture:["Comprendre ce qui se passe.","Explorer les services, les traces et les mesures réelles."]};
+function notice(text,error=false){$('globalStatus').textContent=text;$('globalStatus').dataset.error=String(error)}
+function guard(fn){return async e=>{if(e)e.preventDefault();const b=e?.currentTarget?.tagName==='BUTTON'?e.currentTarget:e?.submitter;if(b)b.disabled=true;try{await fn(e)}catch(error){notice(error.message,true);$('status').textContent=error.message}finally{if(b)b.disabled=b.dataset.boundary==='true'}}}
 async function api(path,method='GET',body){
- const headers={'Content-Type':'application/json','Authorization':'Basic '+btoa(unescape(encodeURIComponent($('username').value+':'+$('password').value)))};
- $('status').textContent='Requête en cours…';
- try{
-  const r=await fetch('/api'+path,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit'});
-  const text=await r.text();let value;try{value=JSON.parse(text)}catch{value=text||null}
-  $('output').textContent=JSON.stringify({http:r.status,resultat:value},null,2);
-  $('status').textContent=r.status===202?'Commande acceptée : actualisez la projection dans un instant.':r.ok?'Opération réussie.':'Requête refusée ; consultez le résultat.';
-  if(!r.ok)throw new Error('HTTP '+r.status);return value;
- }catch(e){$('status').textContent='Échec : '+e.message;return null}
+ if(!$('password').value)throw Error('Saisissez vos identifiants de connexion.');
+ const token=btoa(unescape(encodeURIComponent($('username').value+':'+$('password').value)));
+ let response;try{response=await fetch('/api'+path,{method,headers:{'Content-Type':'application/json','Authorization':'Basic '+token},body:body===undefined?undefined:JSON.stringify(body),credentials:'omit'})}catch{throw Error('Connexion impossible. Vérifiez la disponibilité de la Gateway.')}
+ const raw=await response.text();let value;try{value=JSON.parse(raw)}catch{value=raw||null}
+ $('output').textContent=JSON.stringify({http:response.status,resultat:value},null,2);
+ if(!response.ok)throw Error(response.status===401?'Identifiants refusés.':('HTTP '+response.status+' — '+(value?.detail||value?.message||'Opération refusée.')));
+ const message=response.status===202?'Commande acceptée. La projection peut apparaître après un court délai.':'Opération réussie.';
+ notice(message);$('status').textContent=message;return value;
 }
-function id(){const value=$('participant').value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)){ $('status').textContent='Saisissez un UUID valide.';return null}return value}
-$('create').onsubmit=async e=>{e.preventDefault();const p=await api('/participants','POST',{nom:$('nom').value,prenom:$('prenom').value});if(p)$('participant').value=p.id};
-$('register').onclick=()=>{const p=id();if(p)api('/commands/roles/'+p,'POST')};
-$('assign').onclick=()=>{const p=id();if(p)api('/commands/roles/'+p,'PUT',{tache:$('role').value})};
-$('clear').onclick=()=>{const p=id();if(p)api('/commands/roles/'+p,'DELETE')};
-$('read').onclick=()=>{const p=id();if(p)api('/queries/roles/'+p)};
-</script></body></html>
+function money(value){return new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)}
+function when(value){return new Date(value).toLocaleString('fr-FR')}
+function button(label,fn,kind='small'){const b=document.createElement('button');b.type='button';b.className=kind;b.textContent=label;b.onclick=guard(fn);return b}
+function rows(id,data,render,columns){const body=$(id);body.replaceChildren();if(!data.length){const tr=body.insertRow(),td=tr.insertCell();td.colSpan=columns;td.className='empty';td.textContent='Aucun élément à afficher.';return}data.forEach(item=>{const tr=body.insertRow();render(item).forEach(value=>{const td=tr.insertCell();if(value instanceof Node)td.append(value);else td.textContent=String(value??'—')})})}
+function actions(...buttons){const box=document.createElement('div');box.className='actions-cell';box.append(...buttons);return box}
+function personName(id){const p=people.get(id);return p?p.prenom+' '+p.nom:id}
+function options(id,data,label,selected){const select=$(id),old=selected??select.value;select.replaceChildren(new Option('Choisir…',''));data.forEach(x=>select.add(new Option(label(x),x.id)));if([...select.options].some(o=>o.value===old))select.value=old}
+function currentEvent(){const id=$('contextEvent').value;if(!id)throw Error('Choisissez d’abord un événement de travail.');return id}
+function participantId(){const id=$('participant').value.trim();if(!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))throw Error('Sélectionnez un participant ou saisissez un UUID valide.');return id}
+function selectPerson(p){people.set(p.id,p);$('participant').value=p.id;$('selectedPerson').textContent=p.prenom+' '+p.nom;options('registrationPerson',[...people.values()],p=>p.prenom+' '+p.nom,p.id);historyAfter=-1;$('historyRows').replaceChildren();$('historyMore').hidden=true;notice('Participant sélectionné : '+p.prenom+' '+p.nom)}
+async function showTab(tab){activeTab=tab;document.querySelectorAll('.tab').forEach(el=>el.hidden=el.id!=='tab-'+tab);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('pageTitle').textContent=titles[tab][0];$('pageSubtitle').textContent=titles[tab][1];if(!$('password').value)return;await loadTab()}
+async function loadTab(){if(activeTab==='dashboard')await loadDashboard();if(activeTab==='events'){await loadEvents(pages.events);await loadPeople(0);if($('contextEvent').value)await loadRegistrations()}if(activeTab==='people')await loadPeople(pages.directory);if(activeTab==='logistics'){await loadResources(pages.resources);if($('contextEvent').value)await loadReservations()}if(activeTab==='feedback'){await loadRegistrations();await loadFeedback()}}
+function pager(name,result){pages[name]=result.page;$(name+'Page').textContent=result.totalElements+' résultat(s) · page '+(result.page+1)+' / '+Math.max(1,result.totalPages);$(name+'Prev').dataset.boundary=String(result.page===0);$(name+'Next').dataset.boundary=String(result.page+1>=result.totalPages);$(name+'Prev').disabled=result.page===0;$(name+'Next').disabled=result.page+1>=result.totalPages}
+async function loadPeople(page=0){const q=$('directoryQuery').value.trim(),data=await api('/participants?'+new URLSearchParams({page,size:10,q}));data.content.forEach(p=>people.set(p.id,p));rows('directoryRows',data.content,p=>[p.nom,p.prenom,p.instanceId,button('Sélectionner',()=>selectPerson(p))],4);pager('directory',data);options('registrationPerson',[...people.values()],p=>p.prenom+' '+p.nom)}
+async function loadEvents(page=0){const data=await api('/events?page='+page+'&size=10');data.content.forEach(e=>events.set(e.id,e));options('contextEvent',[...events.values()],e=>e.title+(e.cancelled?' (annulé)':''));rows('eventRows',data.content,e=>[e.title,e.startsOn+' → '+e.endsOn,e.registrations+' / '+e.capacity,e.cancelled?'Annulé':'Ouvert',actions(button('Choisir',async()=>{$('contextEvent').value=e.id;await contextChanged()}),button('Modifier',()=>editEvent(e)),button('Annuler',async()=>{await api('/events/'+e.id,'DELETE');await loadEvents(pages.events)}))],5);pager('events',data)}
+function editEvent(e){$('eventEditId').value=e.id;$('eventTitle').value=e.title;$('eventStart').value=e.startsOn;$('eventEnd').value=e.endsOn;$('eventCapacity').value=e.capacity;$('eventFormTitle').textContent='Modifier l’événement';$('eventTitle').focus()}
+function resetEvent(){$('eventForm').reset();$('eventEditId').value='';$('eventFormTitle').textContent='Créer un événement'}
+async function loadRegistrations(){if(!$('contextEvent').value){rows('registrationRows',[],()=>[],3);options('feedbackPerson',[],()=> '');return}const id=currentEvent(),data=await api('/events/'+id+'/registrations');rows('registrationRows',data,p=>[personName(p.participantId),when(p.registeredAt),button('Désinscrire',async()=>{await api('/events/'+id+'/registrations/'+p.participantId,'DELETE');await loadRegistrations();await loadEvents(pages.events)})],3);options('feedbackPerson',data.map(p=>({id:p.participantId})),p=>personName(p.id))}
+async function contextChanged(){if(activeTab==='events')await loadRegistrations();if(activeTab==='logistics')await loadReservations();if(activeTab==='feedback'){await loadRegistrations();await loadFeedback()}}
+async function loadHistory(reset=true){const id=participantId();if(reset){historyAfter=-1;$('historyRows').replaceChildren()}const result=await api('/queries/roles/'+id+'/history?after='+historyAfter+'&size=20');const all=reset?[]:[...$('historyRows').rows].map(r=>[...r.cells].map(c=>c.textContent));result.content.forEach(e=>all.push([e.sequence,e.type,e.tache??'—',when(e.timestamp)]));rows('historyRows',all,e=>e,4);historyAfter=result.nextAfter;$('historyMore').hidden=!result.hasMore}
+async function loadResources(page=0){const data=await api('/logistics/resources?page='+page+'&size=10');data.content.forEach(r=>resources.set(r.id,r));options('reservationResource',[...resources.values()].filter(r=>r.active),r=>r.description+' — '+r.available+' disponible(s)');rows('resourceRows',data.content,r=>[r.description,money(r.unitPrice),r.stock,r.available,actions(button('Modifier',()=>{$('resourceEditId').value=r.id;$('resourceDescription').value=r.description;$('resourcePrice').value=r.unitPrice;$('resourceStock').value=r.stock}),button(r.active?'Archiver':'Archivé',async()=>{if(r.active){await api('/logistics/resources/'+r.id,'DELETE');await loadResources(pages.resources)}}))],5);pager('resources',data)}
+async function loadReservations(){if(!$('contextEvent').value){rows('reservationRows',[],()=>[],5);return}const data=await api('/logistics/reservations?eventId='+currentEvent()+'&size=50');rows('reservationRows',data.content,r=>[r.description,r.quantity,money(r.unitPrice),money(r.total),r.cancelled?'Libérée':button('Libérer',async()=>{await api('/logistics/reservations/'+r.id,'DELETE');await loadReservations();await loadResources(pages.resources)})],5)}
+async function loadFeedback(){if(!$('contextEvent').value){rows('feedbackRows',[],()=>[],4);return}const data=await api('/feedback?eventId='+currentEvent()+'&size=50');rows('feedbackRows',data.content,f=>[personName(f.participantId),f.rating+' / 5',f.comment,actions(button('Modifier',()=>{$('feedbackEditId').value=f.id;$('feedbackPerson').value=f.participantId;$('feedbackRating').value=f.rating;$('feedbackComment').value=f.comment}),button('Retirer',async()=>{await api('/feedback/'+f.id,'DELETE');await loadFeedback()}))],4)}
+function renderDashboard(data,label){$('kpiEvents').textContent=data.events;$('kpiPeople').textContent=data.participants;$('kpiRegistrations').textContent=data.registrations;$('kpiCost').textContent=money(data.reservedCost);$('dashboardSource').textContent=label+' · '+when(data.collectedAt);$('ratingSummary').textContent=data.resources+' ressource(s) · '+data.feedback+' avis · note moyenne '+data.averageRating.toFixed(2)+' / 5';const box=$('activityBars');box.replaceChildren();const values=[['Événements',data.events],['Participants',data.participants],['Inscriptions',data.registrations],['Avis',data.feedback]],max=Math.max(1,...values.map(v=>v[1]));values.forEach(([label,value])=>{const text=document.createElement('div');text.textContent=label+' · '+value;const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=(value/max*100)+'%';bar.append(fill);box.append(text,bar)})}
+async function loadSnapshots(){const data=await api('/statistics/snapshots?size=10');rows('snapshotRows',data.content,s=>[when(s.collectedAt),s.events,s.registrations,money(s.reservedCost),s.averageRating.toFixed(2)+' / 5'],5)}
+async function loadDashboard(){renderDashboard(await api('/statistics/live'),'Mesures collectées en direct');await loadSnapshots()}
+$('login').onsubmit=guard(async()=>{await api('/participants/summary');await loadEvents(0);await loadPeople(0);await loadTab();notice('Connecté. Les données affichées proviennent des services métier.')});
+$('disconnect').onclick=()=>{$('password').value='';$('output').textContent='{ }';notice('Identifiants effacés. Aucune session enregistrée.');$('status').textContent='Déconnecté.'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=guard(()=>showTab(b.dataset.tab)));
+$('contextEvent').onchange=guard(contextChanged);
+$('dashboardRefresh').onclick=guard(loadDashboard);
+$('dashboardSnapshot').onclick=guard(async()=>{renderDashboard(await api('/statistics/snapshots','POST'),'Relevé enregistré');await loadSnapshots()});
+$('dashboardLatest').onclick=guard(async()=>{renderDashboard(await api('/statistics/latest'),'Dernier relevé enregistré');await loadSnapshots()});
+$('eventForm').onsubmit=guard(async()=>{if($('eventEnd').value<$('eventStart').value)throw Error('La date de fin doit suivre le début.');const id=$('eventEditId').value,e=await api('/events'+(id?'/'+id:''),id?'PUT':'POST',{title:$('eventTitle').value,startsOn:$('eventStart').value,endsOn:$('eventEnd').value,capacity:Number($('eventCapacity').value)});events.set(e.id,e);await loadEvents(0);$('contextEvent').value=e.id;resetEvent();await loadRegistrations()});
+$('eventReset').onclick=resetEvent;$('reloadEvents').onclick=guard(()=>loadEvents(pages.events));
+$('eventsPrev').onclick=guard(()=>loadEvents(Math.max(0,pages.events-1)));$('eventsNext').onclick=guard(()=>loadEvents(pages.events+1));
+$('registrationForm').onsubmit=guard(async()=>{await api('/events/'+currentEvent()+'/registrations','POST',{participantId:$('registrationPerson').value});await loadRegistrations();await loadEvents(pages.events)});
+$('reloadRegistrationPeople').onclick=guard(()=>loadPeople(0));
+$('directorySearch').onsubmit=guard(()=>loadPeople(0));$('directoryPrev').onclick=guard(()=>loadPeople(Math.max(0,pages.directory-1)));$('directoryNext').onclick=guard(()=>loadPeople(pages.directory+1));
+$('create').onsubmit=guard(async()=>{const p=await api('/participants','POST',{nom:$('nom').value,prenom:$('prenom').value});selectPerson(p);$('directoryQuery').value=p.nom;await loadPeople(0)});
+$('register').onclick=guard(()=>api('/commands/roles/'+participantId(),'POST'));
+$('assign').onclick=guard(()=>api('/commands/roles/'+participantId(),'PUT',{tache:$('role').value}));
+$('clear').onclick=guard(()=>api('/commands/roles/'+participantId(),'DELETE'));
+$('read').onclick=guard(()=>api('/queries/roles/'+participantId()));
+$('history').onclick=guard(()=>loadHistory(true));$('historyMore').onclick=guard(()=>loadHistory(false));
+$('resourceForm').onsubmit=guard(async()=>{const id=$('resourceEditId').value,r=await api('/logistics/resources'+(id?'/'+id:''),id?'PUT':'POST',{description:$('resourceDescription').value,unitPrice:Number($('resourcePrice').value),stock:Number($('resourceStock').value)});resources.set(r.id,r);$('resourceForm').reset();$('resourceEditId').value='';await loadResources(0)});
+$('resourceReset').onclick=()=>{$('resourceForm').reset();$('resourceEditId').value=''};
+$('reloadResources').onclick=guard(()=>loadResources(pages.resources));$('resourcesPrev').onclick=guard(()=>loadResources(Math.max(0,pages.resources-1)));$('resourcesNext').onclick=guard(()=>loadResources(pages.resources+1));
+$('reservationForm').onsubmit=guard(async()=>{await api('/logistics/reservations','POST',{eventId:currentEvent(),resourceId:$('reservationResource').value,quantity:Number($('reservationQuantity').value)});await loadReservations();await loadResources(pages.resources)});
+$('feedbackForm').onsubmit=guard(async()=>{const id=$('feedbackEditId').value,payload={rating:Number($('feedbackRating').value),comment:$('feedbackComment').value};if(!id){payload.eventId=currentEvent();payload.participantId=$('feedbackPerson').value}await api('/feedback'+(id?'/'+id:''),id?'PUT':'POST',payload);$('feedbackForm').reset();$('feedbackEditId').value='';await loadFeedback()});
+$('feedbackReset').onclick=()=>{$('feedbackForm').reset();$('feedbackEditId').value=''};
+$('reloadFeedback').onclick=guard(async()=>{await loadRegistrations();await loadFeedback()});
+const serviceInfo=[['Config Server','Paramètres centralisés',18888],['Eureka','Découverte des instances',18761],['Gateway','Routage et sécurité',18080],['Participant · instance 1','Identités et répertoire',18081],['Participant · instance 2','Équilibrage de charge',18082],['Rôle','Commandes, projection et journal Axon',18083],['Événements','Capacités et inscriptions',18084],['Logistique','Stock et réservations',18085],['Avis','Notes et éligibilité',18086],['Statistiques','Agrégation et relevés',18087]];
+rows('serviceRows',serviceInfo,s=>{const a=document.createElement('a');a.href='http://localhost:'+s[2]+(s[2]>=18081&&s[2]<=18087?'/swagger-ui/index.html':'/actuator/health');a.target='_blank';a.rel='noreferrer';a.textContent=s[2]>=18081&&s[2]<=18087?'Swagger':'État de santé';return[s[0],s[1],a]},3);
+for(const [id,n] of [['eventRows',5],['registrationRows',3],['directoryRows',4],['historyRows',4],['resourceRows',5],['reservationRows',5],['feedbackRows',4]])rows(id,[],()=>[],n);
+const today=new Date().toISOString().slice(0,10);$('eventStart').value=today;$('eventEnd').value=today;
+</script>
+</body>
+</html>

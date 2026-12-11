@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-12-11T22:43:11.461946+00:00",
+  "checks": [
+    {
+      "name": "Unified application loads",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Create participant through browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Created participant is selected by name",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Register Axon role from browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 202
+      }
+    },
+    {
+      "name": "Assign role from browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 202
+      }
+    }
+  ],
+  "screenshots": [],
+  "browserErrors": [],
+  "status": "FAILED",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "historical": true,
+  "classification": "Verifier defect: attempted JSON decoding of a valid empty HTTP 202 response; corrected, final browser run PASSED."
+}

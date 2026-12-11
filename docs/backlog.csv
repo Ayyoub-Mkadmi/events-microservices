@@ -1,10 +1,19 @@
-Key,Summary,Issue Type,Description,Status,Parent,URL
-KAN-2,Architecture Spring Cloud et frontières métier,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-2
-KAN-3,Répertoire Participant et base autonome,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-3
-KAN-4,Rôles Axon CQRS et erreurs distribuées,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-4
-KAN-5,Résilience et trois tentatives réellement mesurées,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-5
-KAN-6,"Pannes physiques, reprise et persistance",Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-6
-KAN-7,Postman et documentation OpenAPI,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7
-KAN-8,"Traces, métriques et dashboard Grafana",Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8
-KAN-9,Soutenance française et défense du code,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9
-KAN-10,Lier Jira aux commits et vérifier la livraison,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10
+Key,Summary,Issue Type,Status,Parent,URL
+KAN-1,DS Microservices — Gestion des rôles des participants,Epic,Done,,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1
+KAN-2,Architecture Spring Cloud et frontières métier,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-2
+KAN-3,Répertoire Participant et base autonome,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-3
+KAN-4,Rôles Axon CQRS et erreurs distribuées,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-4
+KAN-5,Résilience et trois tentatives réellement mesurées,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-5
+KAN-6,"Pannes physiques, reprise et persistance",Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-6
+KAN-7,Postman et documentation OpenAPI,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7
+KAN-8,"Traces, métriques et dashboard Grafana",Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8
+KAN-9,Soutenance française et défense du code,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9
+KAN-10,Lier Jira aux commits et vérifier la livraison,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10
+KAN-11,Comparer develop et renforcer la démonstration individuelle,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-11
+KAN-12,Application complète de gestion événementielle distribuée,Epic,Done,,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12
+KAN-13,Événements et inscriptions avec capacité protégée,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-13
+KAN-14,"Catalogue logistique, stocks et réservations",Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-14
+KAN-15,Avis des participants et règles d’éligibilité,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-15
+KAN-16,Statistiques distribuées et snapshots durables,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-16
+KAN-17,Interface française unifiée et parcours complets,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-17
+KAN-18,"Validation élargie, monitoring et preuves de soutenance",Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18

@@ -1,0 +1,613 @@
+{
+  "timestamp": "2026-12-11T22:39:33.713850+00:00",
+  "status": "PASSED",
+  "testCount": 64,
+  "suites": [
+    {
+      "module": "event-service",
+      "name": "tn.esprit.events.event.EventApiTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "feedback-service",
+      "name": "tn.esprit.events.feedback.FeedbackApiTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "gateway",
+      "name": "tn.esprit.events.gateway.GatewayLoadBalancingTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "gateway",
+      "name": "tn.esprit.events.gateway.GatewaySecurityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "logistics-service",
+      "name": "tn.esprit.events.logistics.LogisticsApiTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "participant-service",
+      "name": "tn.esprit.events.participant.ParticipantApiTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.GrpcClasspathTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.ParticipantClientTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.ParticipantTransportTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.RoleAggregateTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.RoleApiTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.RoleCqrsIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.RoleHistoryApiTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "role-service",
+      "name": "tn.esprit.events.role.RoleProjectionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "service-support",
+      "name": "tn.esprit.events.support.BusinessClientTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "statistics-service",
+      "name": "tn.esprit.events.statistics.StatisticsApiTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "aggregateCounters": {
+    "INSTRUCTION": {
+      "covered": 2670,
+      "missed": 567,
+      "total": 3237,
+      "percent": 82.48
+    },
+    "BRANCH": {
+      "covered": 102,
+      "missed": 49,
+      "total": 151,
+      "percent": 67.55
+    },
+    "LINE": {
+      "covered": 341,
+      "missed": 60,
+      "total": 401,
+      "percent": 85.04
+    },
+    "COMPLEXITY": {
+      "covered": 212,
+      "missed": 88,
+      "total": 300,
+      "percent": 70.67
+    },
+    "METHOD": {
+      "covered": 181,
+      "missed": 42,
+      "total": 223,
+      "percent": 81.17
+    },
+    "CLASS": {
+      "covered": 68,
+      "missed": 6,
+      "total": 74,
+      "percent": 91.89
+    }
+  },
+  "modules": [
+    {
+      "module": "contracts",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 113,
+          "missed": 0,
+          "total": 113,
+          "percent": 100.0
+        },
+        "LINE": {
+          "covered": 6,
+          "missed": 0,
+          "total": 6,
+          "percent": 100.0
+        },
+        "COMPLEXITY": {
+          "covered": 6,
+          "missed": 0,
+          "total": 6,
+          "percent": 100.0
+        },
+        "METHOD": {
+          "covered": 6,
+          "missed": 0,
+          "total": 6,
+          "percent": 100.0
+        },
+        "CLASS": {
+          "covered": 5,
+          "missed": 0,
+          "total": 5,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "config-server",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 0,
+          "missed": 8,
+          "total": 8,
+          "percent": 0.0
+        },
+        "LINE": {
+          "covered": 0,
+          "missed": 2,
+          "total": 2,
+          "percent": 0.0
+        },
+        "COMPLEXITY": {
+          "covered": 0,
+          "missed": 2,
+          "total": 2,
+          "percent": 0.0
+        },
+        "METHOD": {
+          "covered": 0,
+          "missed": 2,
+          "total": 2,
+          "percent": 0.0
+        },
+        "CLASS": {
+          "covered": 0,
+          "missed": 1,
+          "total": 1,
+          "percent": 0.0
+        }
+      }
+    },
+    {
+      "module": "discovery-server",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 0,
+          "missed": 8,
+          "total": 8,
+          "percent": 0.0
+        },
+        "LINE": {
+          "covered": 0,
+          "missed": 2,
+          "total": 2,
+          "percent": 0.0
+        },
+        "COMPLEXITY": {
+          "covered": 0,
+          "missed": 2,
+          "total": 2,
+          "percent": 0.0
+        },
+        "METHOD": {
+          "covered": 0,
+          "missed": 2,
+          "total": 2,
+          "percent": 0.0
+        },
+        "CLASS": {
+          "covered": 0,
+          "missed": 1,
+          "total": 1,
+          "percent": 0.0
+        }
+      }
+    },
+    {
+      "module": "gateway",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 78,
+          "missed": 10,
+          "total": 88,
+          "percent": 88.64
+        },
+        "BRANCH": {
+          "covered": 1,
+          "missed": 1,
+          "total": 2,
+          "percent": 50.0
+        },
+        "LINE": {
+          "covered": 11,
+          "missed": 1,
+          "total": 12,
+          "percent": 91.67
+        },
+        "COMPLEXITY": {
+          "covered": 6,
+          "missed": 2,
+          "total": 8,
+          "percent": 75.0
+        },
+        "METHOD": {
+          "covered": 6,
+          "missed": 1,
+          "total": 7,
+          "percent": 85.71
+        },
+        "CLASS": {
+          "covered": 2,
+          "missed": 0,
+          "total": 2,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "participant-service",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 205,
+          "missed": 28,
+          "total": 233,
+          "percent": 87.98
+        },
+        "BRANCH": {
+          "covered": 10,
+          "missed": 5,
+          "total": 15,
+          "percent": 66.67
+        },
+        "LINE": {
+          "covered": 30,
+          "missed": 5,
+          "total": 35,
+          "percent": 85.71
+        },
+        "COMPLEXITY": {
+          "covered": 19,
+          "missed": 7,
+          "total": 26,
+          "percent": 73.08
+        },
+        "METHOD": {
+          "covered": 15,
+          "missed": 2,
+          "total": 17,
+          "percent": 88.24
+        },
+        "CLASS": {
+          "covered": 5,
+          "missed": 0,
+          "total": 5,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "role-service",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 824,
+          "missed": 217,
+          "total": 1041,
+          "percent": 79.15
+        },
+        "BRANCH": {
+          "covered": 44,
+          "missed": 18,
+          "total": 62,
+          "percent": 70.97
+        },
+        "LINE": {
+          "covered": 125,
+          "missed": 34,
+          "total": 159,
+          "percent": 78.62
+        },
+        "COMPLEXITY": {
+          "covered": 80,
+          "missed": 29,
+          "total": 109,
+          "percent": 73.39
+        },
+        "METHOD": {
+          "covered": 65,
+          "missed": 13,
+          "total": 78,
+          "percent": 83.33
+        },
+        "CLASS": {
+          "covered": 25,
+          "missed": 3,
+          "total": 28,
+          "percent": 89.29
+        }
+      }
+    },
+    {
+      "module": "service-support",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 113,
+          "missed": 33,
+          "total": 146,
+          "percent": 77.4
+        },
+        "BRANCH": {
+          "covered": 2,
+          "missed": 4,
+          "total": 6,
+          "percent": 33.33
+        },
+        "LINE": {
+          "covered": 22,
+          "missed": 5,
+          "total": 27,
+          "percent": 81.48
+        },
+        "COMPLEXITY": {
+          "covered": 10,
+          "missed": 5,
+          "total": 15,
+          "percent": 66.67
+        },
+        "METHOD": {
+          "covered": 10,
+          "missed": 2,
+          "total": 12,
+          "percent": 83.33
+        },
+        "CLASS": {
+          "covered": 4,
+          "missed": 0,
+          "total": 4,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "event-service",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 377,
+          "missed": 60,
+          "total": 437,
+          "percent": 86.27
+        },
+        "BRANCH": {
+          "covered": 17,
+          "missed": 5,
+          "total": 22,
+          "percent": 77.27
+        },
+        "LINE": {
+          "covered": 47,
+          "missed": 2,
+          "total": 49,
+          "percent": 95.92
+        },
+        "COMPLEXITY": {
+          "covered": 31,
+          "missed": 11,
+          "total": 42,
+          "percent": 73.81
+        },
+        "METHOD": {
+          "covered": 25,
+          "missed": 6,
+          "total": 31,
+          "percent": 80.65
+        },
+        "CLASS": {
+          "covered": 7,
+          "missed": 0,
+          "total": 7,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "logistics-service",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 474,
+          "missed": 81,
+          "total": 555,
+          "percent": 85.41
+        },
+        "BRANCH": {
+          "covered": 15,
+          "missed": 7,
+          "total": 22,
+          "percent": 68.18
+        },
+        "LINE": {
+          "covered": 53,
+          "missed": 3,
+          "total": 56,
+          "percent": 94.64
+        },
+        "COMPLEXITY": {
+          "covered": 31,
+          "missed": 12,
+          "total": 43,
+          "percent": 72.09
+        },
+        "METHOD": {
+          "covered": 27,
+          "missed": 5,
+          "total": 32,
+          "percent": 84.38
+        },
+        "CLASS": {
+          "covered": 9,
+          "missed": 0,
+          "total": 9,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "feedback-service",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 281,
+          "missed": 36,
+          "total": 317,
+          "percent": 88.64
+        },
+        "BRANCH": {
+          "covered": 8,
+          "missed": 6,
+          "total": 14,
+          "percent": 57.14
+        },
+        "LINE": {
+          "covered": 28,
+          "missed": 1,
+          "total": 29,
+          "percent": 96.55
+        },
+        "COMPLEXITY": {
+          "covered": 16,
+          "missed": 9,
+          "total": 25,
+          "percent": 64.0
+        },
+        "METHOD": {
+          "covered": 15,
+          "missed": 3,
+          "total": 18,
+          "percent": 83.33
+        },
+        "CLASS": {
+          "covered": 7,
+          "missed": 0,
+          "total": 7,
+          "percent": 100.0
+        }
+      }
+    },
+    {
+      "module": "statistics-service",
+      "counters": {
+        "INSTRUCTION": {
+          "covered": 205,
+          "missed": 86,
+          "total": 291,
+          "percent": 70.45
+        },
+        "BRANCH": {
+          "covered": 5,
+          "missed": 3,
+          "total": 8,
+          "percent": 62.5
+        },
+        "LINE": {
+          "covered": 19,
+          "missed": 5,
+          "total": 24,
+          "percent": 79.17
+        },
+        "COMPLEXITY": {
+          "covered": 13,
+          "missed": 9,
+          "total": 22,
+          "percent": 59.09
+        },
+        "METHOD": {
+          "covered": 12,
+          "missed": 6,
+          "total": 18,
+          "percent": 66.67
+        },
+        "CLASS": {
+          "covered": 4,
+          "missed": 1,
+          "total": 5,
+          "percent": 80.0
+        }
+      }
+    }
+  ],
+  "source": "coverage-report/target/site/jacoco-aggregate/jacoco.xml",
+  "qualityGateApplied": false,
+  "sonarqubeExecuted": false,
+  "frontendCoverageClaimed": false,
+  "frontendValidation": "Separate authentic Edge browser report"
+}

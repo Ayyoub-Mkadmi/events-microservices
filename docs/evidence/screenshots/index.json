@@ -2,64 +2,113 @@
   {
     "page": "interface-cqrs",
     "url": "http://localhost:18080",
-    "queryParticipant": "0b594ca5-70cb-42c4-8abe-ed4a7a132593",
-    "capturedAt": "2026-12-11T17:10:46.376518+00:00",
-    "sha256": "efbb546ae5cca5a4c3354032f225451902867c0e29ff97f53360b627ca0bb20d"
+    "queryParticipant": "a79d23c0-f10c-406e-8c38-fc87e5046413",
+    "capturedAt": "2026-12-11T22:52:43.925202+00:00",
+    "sha256": "5bca15ec67aeaa3d1ac745c5bb497de24a319773fec5c8f8f9650717adcbe266"
   },
   {
     "page": "eureka-instances",
     "url": "http://localhost:18761",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:10:48.748944+00:00",
-    "sha256": "754e7899fdaca4a9ea7ef55b5bebf9e2332dcec702a189588a26000bc8d4ab5a"
+    "capturedAt": "2026-12-11T22:52:46.308032+00:00",
+    "sha256": "19d9fc4cbf7a6da19b8a67824da1004c060eb327d88ca65dcca67af3214a6776"
   },
   {
     "page": "axon-server",
     "url": "http://localhost:18024",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:10:52.598609+00:00",
-    "sha256": "2697895867ec68cb69a60c634152a5832449e2486c6a7850dd949d064059fdca"
+    "capturedAt": "2026-12-11T22:52:48.883380+00:00",
+    "sha256": "a50ff7251de948137c34476d1cd1d0fc4de2d88712c565468ca746e3aac46462"
   },
   {
     "page": "prometheus-targets",
     "url": "http://localhost:19091/targets",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:10:55.176669+00:00",
-    "sha256": "05f48bbb212b3524b4f5e86811a0f60c4c132a9a828de54d0a014aeff04d9640"
+    "capturedAt": "2026-12-11T22:52:51.390206+00:00",
+    "sha256": "584724df8c0d5f96cf0076ca16214c4ae142eb99be70f639af8143d3b0b6bcee"
   },
   {
     "page": "swagger-roles",
     "url": "http://localhost:18083/swagger-ui/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:10:58.511954+00:00",
-    "sha256": "2d1b12482feb36b88be0196381c29b69593edd8f9539cfa9a1f286dec0898b2c"
+    "capturedAt": "2026-12-11T22:52:54.303360+00:00",
+    "sha256": "d1270c5094756c3cd9d2324e3acea924b5405fbee8f4666339bfbb8c0adb26d1"
   },
   {
     "page": "swagger-participants",
     "url": "http://localhost:18081/swagger-ui/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:11:01.272845+00:00",
-    "sha256": "950cbe79b852b5f27cbef05676c50ce3f385564e1cc57f8cbb3a48d03f039a00"
+    "capturedAt": "2026-12-11T22:52:57.230209+00:00",
+    "sha256": "3a89a67fabe897122f11523905a3c22299d7be02b3c55bb8523f8de6f5f52839"
   },
   {
     "page": "zipkin-distributed-trace",
-    "url": "http://localhost:19411/zipkin/traces/6b1c2ea59122e4ec3a7d4e2e1b19b6e8",
+    "url": "http://localhost:19411/zipkin/traces/6b1c7eb0c638dd47aaad8799321a33e6",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:11:05.681208+00:00",
-    "sha256": "43671f01fbddfab77a0f67d92b944513568140e9e37956d9ccfabf2274627c7f"
+    "capturedAt": "2026-12-11T22:53:00.567843+00:00",
+    "sha256": "c74fc84abc0a0536d59a50ab72a449e92d703b3558eae0cda3a59707f44422d9"
   },
   {
     "page": "grafana-dashboard",
     "url": "http://localhost:13001/d/events-roles?orgId=1&from=now-15m&to=now",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:11:09.218092+00:00",
-    "sha256": "f4a1c54c4da708141c2b881468baf1acc6690ebc1d3dac96fbf07bcade301d0d"
+    "capturedAt": "2026-12-11T22:53:04.040005+00:00",
+    "sha256": "e58f4f85a809b1803175d5cce678f6829c08286ce6cc7c3b56c1b0286ffd1ac9"
   },
   {
     "page": "jacoco-role-service",
     "url": "file:///C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices/microservices/role-service/target/site/jacoco/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T17:11:15.613307+00:00",
-    "sha256": "e4367c06f22a6958e1cccd1f6b7c866a6b928a5df816e4d53ef465befbf0e0b6"
+    "capturedAt": "2026-12-11T22:53:10.460856+00:00",
+    "sha256": "9400666c44f1d8947306c50bcd47bf92b27bfeb4c8b85de580a09c78b3fd1028"
+  },
+  {
+    "page": "jacoco-platform",
+    "url": "file:///C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices/microservices/coverage-report/target/site/jacoco-aggregate/index.html",
+    "httpStatus": 200,
+    "capturedAt": "2026-12-11T22:53:12.620574+00:00",
+    "sha256": "370aa8ba361dea1b3b49b0a990eae788e0e1e6a1548d00bd96460f3135d09a53"
+  },
+  {
+    "page": "platform-participants-history",
+    "tab": "people",
+    "url": "http://localhost:18080/",
+    "capturedAt": "2026-12-11T22:52:33.475065+00:00",
+    "sha256": "a1cc28f3ea0a347569c66f13dcbe3dcccb74e9f1cfc2938d54a8e3e7f2e20666"
+  },
+  {
+    "page": "platform-events-registrations",
+    "tab": "events",
+    "url": "http://localhost:18080/",
+    "capturedAt": "2026-12-11T22:52:34.819710+00:00",
+    "sha256": "17c013e0b0a2d0786b4c867f0f40f1c39a73b7dbfb4d010aabaa0bd36e7107ca"
+  },
+  {
+    "page": "platform-logistics-reservations",
+    "tab": "logistics",
+    "url": "http://localhost:18080/",
+    "capturedAt": "2026-12-11T22:52:36.043036+00:00",
+    "sha256": "b51a4928e822c2b030c9fe6ce16e5281907d227f250efeaa3979d41f844d7adb"
+  },
+  {
+    "page": "platform-feedback",
+    "tab": "feedback",
+    "url": "http://localhost:18080/",
+    "capturedAt": "2026-12-11T22:52:37.164395+00:00",
+    "sha256": "506778ce470aa73de987c5dd8aa38c22f62d6f4cb213642b1c299e8640ba832e"
+  },
+  {
+    "page": "platform-dashboard",
+    "tab": "dashboard",
+    "url": "http://localhost:18080/",
+    "capturedAt": "2026-12-11T22:52:38.186165+00:00",
+    "sha256": "7fa3e19e18bf54794773b6e08efb951a22229550a2fbbfc73ac345dc48ad2856"
+  },
+  {
+    "page": "platform-architecture",
+    "tab": "architecture",
+    "url": "http://localhost:18080/",
+    "capturedAt": "2026-12-11T22:52:38.902899+00:00",
+    "sha256": "1e1aafaf63164102d5aba1d29491496cc8d53e52d17adf235d00194f54f07177"
   }
 ]

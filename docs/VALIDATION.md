@@ -1,19 +1,26 @@
 # Vérifications — 11 décembre 2026
 
-## Résultat actuel de la livraison technique
+## Résultat actuel de la livraison complète
 
-38 tests Maven/Spring sans échec, erreur ou test ignoré ; 42 contrôles distribués,
-18 contrôles de panne/persistance, 12 requêtes et 12 assertions Postman Runtime,
-11 contrôles OpenAPI/Swagger/Grafana/politique effective. Douze conteneurs du
-projet restaurés ; JAR des six applications identiques aux artefacts construits,
-UID 10001 ; ports publiés uniquement sur 127.0.0.1.
+64 tests Maven/Spring, sans échec, erreur ou test ignoré. Couverture JaCoCo
+agrégée : 85,04 % lignes / 67,55 % branches sur onze modules, sans exclusions.
+42 contrôles initiaux, 18 pannes/persistance, 64 contrôles de plateforme,
+27 contrôles Edge, 31 requêtes / 34 assertions Postman et 19 contrôles
+OpenAPI/Swagger/Grafana/politique effective : tous réussis.
 
-Rapports actuels : evidence/runtime/. Captures indexées par URL, date et SHA-256 :
-evidence/screenshots/. Le support français de 20 slides et son PDF sont validés
-par presentation/validation.json, sans texte dans les notes orateur.
-Le projet Jira KAN fourni par l'utilisateur est accessible. Epic KAN-1 et neuf
-tâches KAN-2 à KAN-10 créés, reliés et relus dans Jira. Le rapport
-evidence/jira.json conserve les vrais identifiants et statuts vérifiés.
+Vingt conteneurs restaurés ; SHA-256 des dix JAR identiques aux artefacts
+construits, UID 10001 ; ports publiés uniquement sur 127.0.0.1.
+Six comptes SQL isolés, persistance des relevés après recréation du service,
+panne MySQL Avis puis récupération et trace à travers cinq services vérifiés.
+
+Seize captures authentiques indexées par URL/date/SHA-256. Le support français
+contient 28 slides/pages, descriptions visibles et zéro texte de notes orateur.
+Rapports courants : evidence/runtime/ ; présentation : presentation/validation.json.
+Jira : deux epics, seize tâches et dix-huit liens GitHub natifs réels.
+
+Le premier essai du vérificateur Edge a échoué en décodant un 202 sans corps :
+défaut du vérificateur corrigé, pas un échec d'écriture. Le run complet a ensuite
+réussi. Les captures attendent aussi la fin des rafraîchissements d'écran.
 
 Les sections suivantes conservent les étapes historiques du diagnostic.
 

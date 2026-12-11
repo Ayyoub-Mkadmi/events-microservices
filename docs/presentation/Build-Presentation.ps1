@@ -47,7 +47,25 @@ try {
         $slide.FollowMasterBackground=0; $slide.Background.Fill.ForeColor.RGB=$background
         [void](Text $slide 'EVENTSPROJECT / DS MICROSERVICES' 40 20 850 20 12 $accent $true)
         [void](Text $slide $entry.title 40 56 880 62 30 $ink $true)
-        if($entry.type -eq 'diagram') {
+        if($entry.type -eq 'platform') {
+            [void](Box $slide 90 135 300 50); [void](Text $slide 'Config Server' 110 146 260 30 20 $ink $true)
+            [void](Box $slide 570 135 300 50); [void](Text $slide 'Eureka' 590 146 260 30 20 $ink $true)
+            [void](Box $slide 355 225 250 55); [void](Text $slide 'Gateway / API' 375 241 210 30 20 $accent $true)
+            MetadataLink $slide 240 185 420 225; MetadataLink $slide 720 185 540 225
+            Arrow $slide 480 280 480 305
+            $bus=$slide.Shapes.AddLine(105,305,855,305); $bus.Line.ForeColor.RGB=$muted
+            $domains=@(@('Participant x2','participants'),@('Rôles CQRS','roles'),@('Événements','event'),@('Logistique','logistics'),@('Avis','feedback'),@('Statistiques','statistics'))
+            for($i=0;$i -lt $domains.Count;$i++) {
+                $left=40+150*$i; $center=$left+65
+                Arrow $slide $center 305 $center 325
+                [void](Box $slide $left 325 130 60)
+                [void](Text $slide $domains[$i][0] ($left+8) 334 114 44 16 $ink $true)
+                Arrow $slide $center 385 $center 415
+                [void](Box $slide $left 415 130 50)
+                [void](Text $slide ("MySQL`n"+$domains[$i][1]) ($left+8) 420 114 40 14 $muted)
+            }
+            [void](Text $slide $entry.description 40 478 880 26 14 $muted)
+        } elseif($entry.type -eq 'diagram') {
             $nodes=@(
                 @(80,135,300,55,'Config Server'), @(550,135,300,55,'Eureka'),
                 @(80,255,200,65,'Gateway'), @(380,255,200,65,'Rôles CQRS'), @(680,255,200,65,'Participant x2'),

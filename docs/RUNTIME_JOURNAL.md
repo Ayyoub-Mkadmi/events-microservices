@@ -1,5 +1,37 @@
 # Journal de validation réelle — 11 décembre 2026
 
+## Clôture de l'extension
+
+Les preuves complètes et le support de 28 slides sont publiés au commit 75c2f0b.
+La lecture finale Jira confirme dix-huit éléments Done : deux epics et seize
+tâches, avec dix-huit liens GitHub natifs vérifiés. Les corrections finales
+documentaires n'altèrent pas les dix JAR ni les preuves d'exécution.
+
+## Extension demandée après comparaison
+
+Validation conteneur élargie réussie : 42 contrôles initiaux, 18 pannes/persistance
+et 64 contrôles de plateforme. Les deux inscriptions concurrentes sur une place
+donnent 201/409 sur MySQL réel. Réservations, coûts historiques, avis et dashboard
+réussis. Arrêt de feedback-db : HTTP 503 explicite, aucun relevé partiel, relevé
+antérieur lisible ; restauration réussie. Recréation statistics-service : même
+relevé conservé. Six comptes SQL isolés vérifiés par SHOW DATABASES. Une trace
+Zipkin contient les cinq services du fan-out Statistiques. Aucun volume supprimé.
+JaCoCo agrégé sur onze modules : 85,04 % lignes, 67,55 % branches, sans exclusion
+de classes métier ou bootstrap ; 64 tests réussis. SonarQube non exécuté.
+
+Le reactor élargi compile et passe 64 tests Maven/Spring, zéro échec ou erreur.
+Le premier run en comptait 55 ; le second ajoute recherche/pagination,
+historique Axon et contrats du client REST. Les tests de concurrence passent
+sur H2 : capacité événement et stock logistique. La vérification MySQL réelle
+reste à exécuter. Quatre bases Docker dédiées créées, saines, sans altérer les
+volumes précédents. L'interface française couvre six espaces de travail.
+
+Référence inspectée en lecture seule : ouemnaa/event-management-microservices,
+develop à 7eabcf68b3e8573029be88178cd42ee551de6203 ; clones ignorés sous .local.
+L'utilisateur demande un périmètre aussi large : voir EXPANSION_PLAN.md.
+Aucun code tiers exécuté ou importé. KAN-11 ouvert ; KAN-1 rouvert.
+Recherche Participant et historique Axon ajoutés mais pas encore validés.
+
 ## Téléchargement et premier démarrage
 
 Docker Desktop a été démarré par l'utilisateur, puis le lancement de la pile locale
@@ -137,3 +169,16 @@ Le support français actualisé est validé : vingt slides/pages, descriptions
 visibles, aucune note orateur. wait_ready.py confirme de nouveau les six
 applications saines et le routage authentifié. Aucun nouveau test technique
 requis pour cette dernière actualisation documentaire.
+
+## Interface et livraison élargie validées
+
+Parcours Edge : 27 contrôles réussis, aucune erreur JavaScript. Postman Desktop
+Runtime existant : 31 requêtes / 34 assertions réussies. Swagger des six services
+métier et six panneaux Grafana : 19 contrôles réussis. Données universitaires
+réellement ajoutées, sans effacer les données existantes. Seize captures vérifiées
+par leur SHA-256. Support français de 28 slides/pages validé, descriptions
+visibles, aucune note orateur ; schéma global et schéma CQRS relus visuellement.
+Les dix JAR dans les conteneurs correspondent aux artefacts construits ; UID 10001.
+Le premier échec navigateur venait du vérificateur qui décodait un 202 sans corps ;
+correctif du vérificateur, puis run complet réussi. Une attente de rafraîchissement
+complète garantit la cohérence des captures de tableaux.

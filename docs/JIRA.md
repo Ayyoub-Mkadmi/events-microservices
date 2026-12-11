@@ -1,32 +1,36 @@
-# Suivi Jira réel — DS Microservices
+# Suivi Jira réel — Agora
 
-Projet existant KAN, fourni par l’utilisateur : [ouvrir le tableau](https://ayyoubmkadmi3-1781120327650.atlassian.net/jira/software/projects/KAN/list).
-Epic : [KAN-1](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1). Neuf tâches liées, assignées à Ayyoub Mkadmi.
+Projet KAN fourni par l’utilisateur. Deux epics : KAN-1 (socle et comparaison),
+KAN-12 (application complète). Seize tâches, assignées lors de leur création.
 
-Tous les éléments sont Done après vérification des livrables et lecture des
-statuts dans Jira. Chaque élément possède un lien GitHub natif ; les tâches
-contiennent les critères d’acceptation et les liens vers les preuves.
+Chaque élément possède un lien GitHub natif vérifié. Les tâches contiennent
+critères d’acceptation, périmètre et liens vers les preuves. Les statuts sont
+relus dans Jira et conservés dans [jira.json](evidence/jira.json).
 
-| Ticket | Périmètre | Statut |
-| --- | --- | --- |
-| [KAN-2](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-2) | Architecture Spring Cloud et frontières métier | Done |
-| [KAN-3](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-3) | Répertoire Participant et base autonome | Done |
-| [KAN-4](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-4) | Rôles Axon CQRS et erreurs distribuées | Done |
-| [KAN-5](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-5) | Résilience et trois tentatives réellement mesurées | Done |
-| [KAN-6](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-6) | Pannes physiques, reprise et persistance | Done |
-| [KAN-7](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7) | Postman et documentation OpenAPI | Done |
-| [KAN-8](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8) | Traces, métriques et dashboard Grafana | Done |
-| [KAN-9](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9) | Soutenance française et défense du code | Done |
-| [KAN-10](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10) | Lier Jira aux commits et vérifier la livraison | Done |
+| Ticket | Périmètre | Parent | Statut |
+| --- | --- | --- | --- |
+| [KAN-1](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1) | DS Microservices — Gestion des rôles des participants | — | Done |
+| [KAN-2](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-2) | Architecture Spring Cloud et frontières métier | KAN-1 | Done |
+| [KAN-3](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-3) | Répertoire Participant et base autonome | KAN-1 | Done |
+| [KAN-4](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-4) | Rôles Axon CQRS et erreurs distribuées | KAN-1 | Done |
+| [KAN-5](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-5) | Résilience et trois tentatives réellement mesurées | KAN-1 | Done |
+| [KAN-6](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-6) | Pannes physiques, reprise et persistance | KAN-1 | Done |
+| [KAN-7](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7) | Postman et documentation OpenAPI | KAN-1 | Done |
+| [KAN-8](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8) | Traces, métriques et dashboard Grafana | KAN-1 | Done |
+| [KAN-9](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9) | Soutenance française et défense du code | KAN-1 | Done |
+| [KAN-10](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10) | Lier Jira aux commits et vérifier la livraison | KAN-1 | Done |
+| [KAN-11](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-11) | Comparer develop et renforcer la démonstration individuelle | KAN-1 | Done |
+| [KAN-12](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12) | Application complète de gestion événementielle distribuée | — | Done |
+| [KAN-13](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-13) | Événements et inscriptions avec capacité protégée | KAN-12 | Done |
+| [KAN-14](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-14) | Catalogue logistique, stocks et réservations | KAN-12 | Done |
+| [KAN-15](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-15) | Avis des participants et règles d’éligibilité | KAN-12 | Done |
+| [KAN-16](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-16) | Statistiques distribuées et snapshots durables | KAN-12 | Done |
+| [KAN-17](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-17) | Interface française unifiée et parcours complets | KAN-12 | Done |
+| [KAN-18](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18) | Validation élargie, monitoring et preuves de soutenance | KAN-12 | Done |
 
-Preuve structurée : [jira.json](evidence/jira.json).
-La liaison est rétrospective, créée le 11 décembre 2026 : les commits originaux
-sont conservés, aucune date Jira n’est antidatée et aucune durée de travail
-n’est inventée. Les nouveaux commits de livraison référencent KAN-10.
+L’activité initiale est rétrospective et l’extension a été suivie pendant sa
+réalisation. Aucune date antidatée, aucun historique Git réécrit, aucune durée
+de travail inventée. Les nouveaux commits référencent les clés KAN correspondantes.
 
-Le blocage HTTP 404 précédent est résolu ; jira-blocker.json est historique.
-Le projet KAN a été réutilisé, sans créer de projet EVMS ou Atlas supplémentaire.
-
-Validation technique : 38 tests Maven, 42 contrôles HTTP, 18 contrôles de panne,
-12 assertions Postman et 11 contrôles OpenAPI/observabilité. La présentation
-française contient vingt slides, des descriptions visibles et aucune note orateur.
+Les blocages HTTP 404 antérieurs sont historiques et résolus. Le projet KAN
+est réutilisé ; aucun projet Atlas ou EVMS supplémentaire n’a été créé.

@@ -1,88 +1,116 @@
-# eventsProject — DS Microservices
+# Agora — Gestion événementielle en microservices
 
-Architecture Spring Cloud et module **rôles Participant**, issus du commit initial
-`de7dfdae59987cab76d18946bd8be8cd9cc3e1ff` de
-[mhbxii/pipeline_devops_igl5](https://github.com/mhbxii/pipeline_devops_igl5).
-Le code initial `src/` et son `pom.xml` restent inchangés ; le projet distribué
-est dans [microservices/](microservices/).
+Application complète issue du commit initial exact de eventsProject,
+**de7dfdae59987cab76d18946bd8be8cd9cc3e1ff**. Le code initial `src/` et `pom.xml`
+est préservé ; la nouvelle architecture est dans `microservices/`.
 
-**Validé le 11 décembre 2026 sur Docker réel** : 38 tests Maven/Spring, 42 contrôles
-d'acceptation, 18 contrôles de panne/persistance, 12 requêtes et 12 assertions avec
-le Postman Runtime installé, et 11 contrôles Swagger/Grafana/politique effective.
-Les preuves sont dans [docs/evidence/runtime](docs/evidence/runtime/).
+**Six domaines métier** : participants, rôles CQRS, événements/inscriptions,
+logistique/réservations, avis et statistiques persistantes. Une interface
+française unifiée organise le parcours complet. Aucun code tiers importé.
 
-## Démarrer et démontrer
-
-Prérequis : JDK 17+, Maven, Docker Desktop/Compose et Python 3 existants.
-Le script Build.ps1 sélectionne les outils déjà installés sur ce poste ; il ne les installe pas.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Build.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Initialize-Environment.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Start.ps1
-```
-
-Compilation portable : `mvn -f microservices/pom.xml clean verify`.
-Start.ps1 construit les images locales, télécharge si nécessaire les images publiques,
-attend les healthchecks puis le routage réel via la Gateway.
+## Ouvrir l'application
 
 Interface : **http://localhost:18080**. Utilisateur : `etudiant`.
-Mot de passe : clé DEMO_PASSWORD dans `microservices/.env`, généré localement et
-ignoré par Git. Ne pas publier ce fichier. Les ports sont liés à 127.0.0.1.
-
-```powershell
-python microservices/scripts/verify.py
-python microservices/scripts/verify_failures.py
-python microservices/scripts/run_postman.py
-python microservices/scripts/verify_observability.py
-```
-
-La collection peut aussi être importée dans Postman Desktop :
-[events-microservices.postman_collection.json](microservices/postman/events-microservices.postman_collection.json).
-Le runner utilise le runtime de l'installation Postman existante, sans installer Newman.
-Les pannes physiques sont réversibles et ciblent uniquement ce projet Compose.
-
-Pour validation, captures et présentation complètes sur ce poste (Edge, Playwright
-et PowerPoint existants) :
-`powershell -NoProfile -ExecutionPolicy Bypass -File microservices/scripts/Verify-All.ps1 -WithPresentation`.
+Le mot de passe généré reste dans `microservices/.env`, ignoré par Git.
+Les données universitaires de démonstration sont réellement persistées et
+réutilisables. Les scripts préservent les données et secrets existants.
 
 ## Architecture
 
-Config Server centralise les paramètres ; Eureka découvre les services et leurs
-instances ; Gateway authentifie et route. Participant possède sa base MySQL.
-Rôle utilise Axon Server pour les commandes/événements et une autre base MySQL pour
-la projection CQRS. Deux instances Participant sont réellement équilibrées.
+Gateway sécurisée, Config Server, Eureka, six services métier, deux instances
+Participant, six bases MySQL autonomes, Axon Server, Zipkin, Prometheus et Grafana :
+**dix instances applicatives et vingt conteneurs**.
 
-`Tache` reste l'enum INVITE, ORGANISATEUR, SERVEUR, ANIMATEUR. Retry : trois tentatives,
-500 ms de pause. Limiteur : cinq requêtes/seconde. Circuit breaker, fallback explicite,
-timeout, traces Zipkin, métriques Prometheus et dashboard Grafana sont vérifiés.
+| Domaine | Capacités |
+| --- | --- |
+| Participants | Création, recherche nom/prénom, pagination et sélection |
+| Rôles | Enregistrement, affectation, remplacement, retrait, projection et journal Axon |
+| Événements | Dates, capacité, modification, annulation et inscriptions |
+| Logistique | Catalogue, stock, prix décimaux, réservations et libérations |
+| Avis | Inscription obligatoire, note de 1 à 5, unicité et modification |
+| Statistiques | Résumés REST, tableau de bord, relevés durables et historiques |
 
-| Accès local | URL |
+Les inscriptions et stocks sont protégés sous concurrence. Les prix réservés
+restent inchangés après modification du catalogue. Une panne de source ne crée
+pas de relevé statistique partiel ; les anciens relevés restent disponibles.
+
+Voir [l'architecture métier et ses limites](docs/PLATFORM.md),
+[les contrats API](docs/API.md) et [l'architecture technique](docs/ARCHITECTURE.md).
+
+## Exécuter sous Windows
+
+Prérequis : Docker Desktop démarré, JDK 17+ et Maven existants. Les scripts de
+ce poste utilisent son JDK 22 et son Maven déjà installés ; aucune installation
+système ni ressource cloud n'est effectuée.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File microservices/scripts/Build.ps1
+powershell -ExecutionPolicy Bypass -File microservices/scripts/Initialize-Environment.ps1
+powershell -ExecutionPolicy Bypass -File microservices/scripts/Start.ps1
+python microservices/scripts/seed_demo.py
+```
+
+Sur un autre poste avec Java/Maven configurés :
+`mvn -B -ntp -f microservices/pom.xml clean verify`, puis initialiser .env et
+utiliser Docker Compose dans microservices/. Les secrets existants sont préservés
+lorsqu'on ajoute les clés des nouveaux domaines.
+
+## Validation réelle
+
+- **64 tests Maven/Spring**, sans échec, erreur ou test ignoré.
+- JaCoCo agrégé sur onze modules : **85,04 % lignes, 67,55 % branches**,
+  DTO et bootstrap inclus, sans exclusion de code métier.
+- **42 contrôles initiaux**, **18 contrôles de panne/persistance**,
+  **64 contrôles de plateforme** et **27 contrôles Edge** réussis.
+- Postman Runtime : **31 requêtes et 34 assertions** réussies.
+- **19 contrôles OpenAPI, Swagger, Grafana et politique effective**.
+- **16 captures authentiques**, URL/date/SHA-256 dans leur index.
+
+Les vérifications réelles couvrent notamment la concurrence MySQL, les doublons,
+la capacité, le stock et les prix historiques, l'éligibilité des avis, six comptes
+SQL isolés, une base source arrêtée puis restaurée, la persistance des relevés et
+une trace passant par cinq services. Aucun volume n'est supprimé.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File microservices/scripts/Verify-All.ps1 -WithPresentation
+```
+
+Cette commande injecte des pannes réversibles dans les seuls conteneurs du projet,
+crée des données de validation identifiables et conserve les journaux immuables.
+Les rapports courants sont dans [docs/evidence/runtime](docs/evidence/runtime).
+Une analyse SonarQube n'est pas prétendue ; la couverture mesurée et la
+validation navigateur sont des preuves distinctes.
+
+## Adresses locales
+
+| Composant | URL |
 | --- | --- |
 | Interface / Gateway | http://localhost:18080 |
-| Eureka | http://localhost:18761 |
+| Config Server / Eureka | http://localhost:18888 / http://localhost:18761 |
+| Swagger Participant / Rôle | http://localhost:18081/swagger-ui/index.html / http://localhost:18083/swagger-ui/index.html |
+| Swagger Événements / Logistique | http://localhost:18084/swagger-ui/index.html / http://localhost:18085/swagger-ui/index.html |
+| Swagger Avis / Statistiques | http://localhost:18086/swagger-ui/index.html / http://localhost:18087/swagger-ui/index.html |
 | Axon Server | http://localhost:18024 |
-| Swagger Participant / Rôles | http://localhost:18081/swagger-ui/index.html / http://localhost:18083/swagger-ui/index.html |
-| Zipkin | http://localhost:19411 |
-| Prometheus | http://localhost:19091 |
-| Grafana | http://localhost:13001 — utilisateur etudiant, clé GRAFANA_PASSWORD dans .env |
+| Zipkin / Prometheus | http://localhost:19411 / http://localhost:19091 |
+| Grafana | http://localhost:13001 — etudiant, GRAFANA_PASSWORD dans .env |
 
-## Livraison et soutenance
-
-- [Exigences et preuves, ligne par ligne](docs/REQUIREMENTS.md)
-- [Architecture et limites](docs/ARCHITECTURE.md), [contrats API](docs/API.md)
-- [Scénario de démonstration et pannes](docs/DEMONSTRATION.md)
-- [Présentation française PowerPoint](docs/presentation/Events-Microservices-Soutenance.pptx) et [PDF](docs/presentation/Events-Microservices-Soutenance.pdf), descriptions visibles, sans notes orateur
-- [Défense du code](docs/SOUTENANCE.md), [journal de validation](docs/RUNTIME_JOURNAL.md)
-- [Captures réelles](docs/evidence/screenshots/index.json) et [état de reprise](docs/CURRENT_STATE.md)
-
-**Jira est connecté au projet KAN existant** : [epic KAN-1](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1)
-et neuf tâches KAN-2 à KAN-10, liées aux commits et aux preuves.
-Les dix éléments sont **Done**, après vérification. Le [suivi Jira](docs/JIRA.md)
-et les [identifiants et statuts vérifiés](docs/evidence/jira.json) sont versionnés.
-Le suivi est rétrospectif ; les dates Git sont conservées, aucune activité antidatée.
-Aucune note finale n'est garantie.
-
+Tous les ports sont liés à 127.0.0.1. Les ports directs servent au diagnostic.
 Pour arrêter sans perdre les données :
 `docker compose -f microservices/compose.yml stop`.
-Ne pas supprimer les volumes de démonstration.
+
+## Livrables et soutenance
+
+- [Exigences et preuves](docs/REQUIREMENTS.md), [grille d'évaluation](docs/EVALUATION.md)
+- [Parcours de démonstration](docs/DEMONSTRATION.md), [défense du code](docs/SOUTENANCE.md)
+- [Présentation PowerPoint](docs/presentation/Events-Microservices-Soutenance.pptx)
+  et [PDF français](docs/presentation/Events-Microservices-Soutenance.pdf),
+  descriptions visibles, sans notes orateur
+- [Suivi Jira](docs/JIRA.md), [epic initial KAN-1](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1)
+  et [extension KAN-12](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12)
+- [Comparaison documentée](docs/COMPARISON.md), [journal](docs/RUNTIME_JOURNAL.md)
+  et [état de reprise](docs/CURRENT_STATE.md)
+
+Les statuts Jira sont fondés sur les preuves ; aucune activité antidatée ni
+réécriture Git. Le cahier des charges Classroom de l'équipe n'a pas été fourni.
+La maîtrise orale et l'appréciation de l'enseignant restent déterminantes ;
+aucune note n'est garantie.

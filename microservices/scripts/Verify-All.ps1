@@ -1,7 +1,7 @@
 param([switch]$WithPresentation)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path $PSScriptRoot -Parent
-foreach($script in @('verify.py','verify_failures.py','run_postman.py','verify_observability.py','capture_evidence.py','prepare_delivery.py')) {
+foreach($script in @('verify.py','verify_failures.py','verify_platform.py','seed_demo.py','verify_browser.py','run_postman.py','verify_observability.py','capture_evidence.py','summarize_quality.py','prepare_delivery.py')) {
     python (Join-Path $PSScriptRoot $script)
     if($LASTEXITCODE -ne 0) { throw "Validation failed: $script" }
 }

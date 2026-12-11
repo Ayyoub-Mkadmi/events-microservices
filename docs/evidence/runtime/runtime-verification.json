@@ -1,9 +1,23 @@
 {
-  "timestamp": "2026-12-11T21:46:56.454199+00:00",
+  "timestamp": "2026-12-11T22:53:59.235495+00:00",
   "status": "PASSED",
-  "validatedSourceCommit": "132f06f94442b07a0d7b4dfa1d8a996a2658223f",
-  "testCount": 38,
+  "validatedSourceCommit": "a713c4c8db6f19538839cb62ce140cae377358f9",
+  "testCount": 64,
   "testSuites": [
+    {
+      "name": "tn.esprit.events.event.EventApiTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.feedback.FeedbackApiTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
     {
       "name": "tn.esprit.events.gateway.GatewayLoadBalancingTest",
       "tests": 1,
@@ -19,8 +33,15 @@
       "skipped": 0
     },
     {
+      "name": "tn.esprit.events.logistics.LogisticsApiTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
       "name": "tn.esprit.events.participant.ParticipantApiTest",
-      "tests": 4,
+      "tests": 7,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -68,8 +89,29 @@
       "skipped": 0
     },
     {
+      "name": "tn.esprit.events.role.RoleHistoryApiTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
       "name": "tn.esprit.events.role.RoleProjectionTest",
       "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.support.BusinessClientTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "tn.esprit.events.statistics.StatisticsApiTest",
+      "tests": 3,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -94,6 +136,14 @@
       ],
       "volumes": [
         {
+          "Name": "events-microservices_axon-events",
+          "Destination": "/axonserver/events"
+        },
+        {
+          "Name": "ab3d9425e66a980b62c359368543085d9800240a64c1836b5f53a7c8c23eae68",
+          "Destination": "/axonserver/exts"
+        },
+        {
           "Name": "7520c0adf7e38f322b3f555b7bc1d05ce2f7d8c62227edca3ec2468efb2c6343",
           "Destination": "/axonserver/log"
         },
@@ -108,21 +158,13 @@
         {
           "Name": "events-microservices_axon-data",
           "Destination": "/axonserver/data"
-        },
-        {
-          "Name": "events-microservices_axon-events",
-          "Destination": "/axonserver/events"
-        },
-        {
-          "Name": "ab3d9425e66a980b62c359368543085d9800240a64c1836b5f53a7c8c23eae68",
-          "Destination": "/axonserver/exts"
         }
       ]
     },
     {
       "service": "config-server",
-      "containerId": "361ff9782d0e45c533c2d28f0d4653b83fc928d4dd60455c33226e2edba6c873",
-      "imageId": "sha256:e6345480564ac1245015d38321a38f4771f9696c0501b0937cf0191426be4260",
+      "containerId": "0388ae1f2715692ec7646c91e0286a83c2b54813f4da3e9d1b5ea7e22d59bc7a",
+      "imageId": "sha256:9b1e1ba58d769348c714452869e61815d38784dad2905065a8e9f21bae328498",
       "running": true,
       "health": "healthy",
       "publishedPorts": [
@@ -132,14 +174,14 @@
         }
       ],
       "volumes": [],
-      "jarSha256": "349e4bfdcdb13e3fe4021ecbf938e8c80e64fe5cf50ce921230fc5869850daeb",
+      "jarSha256": "30b31633d2fad62a15120c7fe6f784656234304aebefe5eb21f4a6e957461a77",
       "matchesBuiltJar": true,
       "uid": "10001"
     },
     {
       "service": "discovery-server",
-      "containerId": "0fafd34cc3f29275676b8ece4436fb74e88ab65556533fa137f68053e4bade88",
-      "imageId": "sha256:250d6590ecf01c19c4b01daf98ed8f58ee08330f0e9a873cb7289a984881aa6a",
+      "containerId": "0cc97d5edfe9cfd98f066f4c72210aeada9a0add4c27926c72a40aea30774597",
+      "imageId": "sha256:f121447227709528d4d4227b2c24e58d3546d5d27e8aef21065fe63302d9b350",
       "running": true,
       "health": "healthy",
       "publishedPorts": [
@@ -149,14 +191,86 @@
         }
       ],
       "volumes": [],
-      "jarSha256": "a55d15a8eec71f68429b5f48a822d703cffe11d69ace8df94161e6acf26f8f22",
+      "jarSha256": "47a8b6d34cd9f50d43cb2214e087637aea8498ef99e9580189dc58e075bba61f",
+      "matchesBuiltJar": true,
+      "uid": "10001"
+    },
+    {
+      "service": "event-db",
+      "containerId": "57518749d2378f6ed6de74cc38ab31468b99e95d23d8bd7b95c70fcacc388e25",
+      "imageId": "sha256:31eab542387c0b312c5d40c4a465f9df63cc1404d4fb97ca3ba6aed699a53549",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "13318"
+        }
+      ],
+      "volumes": [
+        {
+          "Name": "events-microservices_event-data",
+          "Destination": "/var/lib/mysql"
+        }
+      ]
+    },
+    {
+      "service": "event-service",
+      "containerId": "0643d53ee0917d88d2266895d67baf9531e5c932ef3d64b8cfe1e285248aafd1",
+      "imageId": "sha256:d93a13a1245fa4c3803ab40449e28d75088cad9fb6800b153b55aed9c4638b44",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18084"
+        }
+      ],
+      "volumes": [],
+      "jarSha256": "261d88e38af573b39012b3c907b9e8e46db91651d7eab125f40ac6b06e7c4f23",
+      "matchesBuiltJar": true,
+      "uid": "10001"
+    },
+    {
+      "service": "feedback-db",
+      "containerId": "d5d6072add015cb19943ccb24fd9a4d60f2e823592c38882083ae83f2b8155a6",
+      "imageId": "sha256:31eab542387c0b312c5d40c4a465f9df63cc1404d4fb97ca3ba6aed699a53549",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "13320"
+        }
+      ],
+      "volumes": [
+        {
+          "Name": "events-microservices_feedback-data",
+          "Destination": "/var/lib/mysql"
+        }
+      ]
+    },
+    {
+      "service": "feedback-service",
+      "containerId": "851719b20eb37a9737ac21fc0f47033cf3ab0e4175990985473ac1a2309569a2",
+      "imageId": "sha256:be54d747ae362ec02ff0bcd00e8152617ec9ba4cc66c30183b188efe0b19795a",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18086"
+        }
+      ],
+      "volumes": [],
+      "jarSha256": "c9a5828791260286ae88adfd18bf2e215116b726146bf027c25ba7fda0d8c812",
       "matchesBuiltJar": true,
       "uid": "10001"
     },
     {
       "service": "gateway",
-      "containerId": "98be7ad3f4b46fa910a47ce720cdbd3bba879905bb7549949413078df353966b",
-      "imageId": "sha256:871c28172442cf0ec2c5f77fa441674fd344f1621e8c8369cbbb6ee5f08b79c8",
+      "containerId": "ffe06c9827fe8b8ffbf1261de7c99d0ffa69b5840ded78f3a08d2f061bd9bbe5",
+      "imageId": "sha256:622d3881e886336d200a615a038bdd351204cf9608b4c911183757340ff0dbee",
       "running": true,
       "health": "healthy",
       "publishedPorts": [
@@ -166,7 +280,7 @@
         }
       ],
       "volumes": [],
-      "jarSha256": "448a6fd37d79bb20703053a84f17d9f861c480daa915210ae871f9b913e4ea90",
+      "jarSha256": "df44e4bec1a7ab93d08c851fe0ba519113e19705f27354106543b2a10a0a28c1",
       "matchesBuiltJar": true,
       "uid": "10001"
     },
@@ -190,9 +304,45 @@
       ]
     },
     {
+      "service": "logistics-db",
+      "containerId": "3bdfa9143a012838aefe0ba62704b139bee2d75708b637bc25e266726e281a1b",
+      "imageId": "sha256:31eab542387c0b312c5d40c4a465f9df63cc1404d4fb97ca3ba6aed699a53549",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "13319"
+        }
+      ],
+      "volumes": [
+        {
+          "Name": "events-microservices_logistics-data",
+          "Destination": "/var/lib/mysql"
+        }
+      ]
+    },
+    {
+      "service": "logistics-service",
+      "containerId": "23c8a84883249ec3cb18c23060b71e0d742a7be53e9b98de4cc38035f2a453ae",
+      "imageId": "sha256:8cf483baa8cbca7f5cd3692cd241011982fc327a9bd349b9f24fce24772d5850",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18085"
+        }
+      ],
+      "volumes": [],
+      "jarSha256": "1ec88e29218c3b4f231744c1fcc0b6489eed1e40722741caae7511e7a9f83b24",
+      "matchesBuiltJar": true,
+      "uid": "10001"
+    },
+    {
       "service": "participant-1",
-      "containerId": "ca7e4f17d9f4b611e0c945261e6856440990adb1cb8eabbd5b1e5d037c7552d3",
-      "imageId": "sha256:86dca75a38b13f32fded8110cde41f549c9011368fe1b1f2db3c0dacbeb1c125",
+      "containerId": "ff7d4762195fcf373f3d268378376de0cd8b740cf688e4b9966e7a3c09edac53",
+      "imageId": "sha256:c54bc6f5f38af8541ace7e5dad2c7e88e1685b6c03bc5f2afdf513d59d0ae6bc",
       "running": true,
       "health": "healthy",
       "publishedPorts": [
@@ -202,14 +352,14 @@
         }
       ],
       "volumes": [],
-      "jarSha256": "3544ab18984f87d852a88f1285ba01324e7923e51d3ddec0d676d435ad0b648c",
+      "jarSha256": "4d438c226d6977ba1f431899848e8bad17a7bf670c3879f7c3a2b02db6692dc7",
       "matchesBuiltJar": true,
       "uid": "10001"
     },
     {
       "service": "participant-2",
-      "containerId": "3e478f0a0c661ffafc29663e5b6760665f5dab7c056f98e263652e90b14b7525",
-      "imageId": "sha256:34253e8eb763c25ce7ab626fbaaac3f9792f8100f8a5c589767895356b7b6bc0",
+      "containerId": "d272d38eef1fb98a0adf3b4ee94c19015a23069da50f858824c25161b97e9ce8",
+      "imageId": "sha256:c7b7c20178cdc319e1ae887ae7aa786b1ee42b5e6a318e924fbeb55bcd05c83f",
       "running": true,
       "health": "healthy",
       "publishedPorts": [
@@ -219,7 +369,7 @@
         }
       ],
       "volumes": [],
-      "jarSha256": "3544ab18984f87d852a88f1285ba01324e7923e51d3ddec0d676d435ad0b648c",
+      "jarSha256": "4d438c226d6977ba1f431899848e8bad17a7bf670c3879f7c3a2b02db6692dc7",
       "matchesBuiltJar": true,
       "uid": "10001"
     },
@@ -282,8 +432,8 @@
     },
     {
       "service": "role-service",
-      "containerId": "f47da0d1825eedeb9ea7d36321c63e675fc95a4682b87b42a0b2c3f06a1b07ef",
-      "imageId": "sha256:0a9500932bca02e875c697fd951e251f16b9d6e0f61fc1f11e610733dc82e8a9",
+      "containerId": "c2181d1968da025556ee3a00468b2a078cff7522237c4032c06a208d1095c998",
+      "imageId": "sha256:9eb855b403c6c940ed0109a0f1ecfd8bfc88aecd61e7fe3ac595fca547274235",
       "running": true,
       "health": "healthy",
       "publishedPorts": [
@@ -293,7 +443,43 @@
         }
       ],
       "volumes": [],
-      "jarSha256": "2f96a1398999540206be23cf118cf0cfaf33c5895a0904a37741d9d402061eeb",
+      "jarSha256": "eba68d8dfd6fd6fdfd5a695551f87ef8655bb1c2a1721ec45a3b62d826151d86",
+      "matchesBuiltJar": true,
+      "uid": "10001"
+    },
+    {
+      "service": "statistics-db",
+      "containerId": "e218ea5c5c762083586b7f57dc2700516b1962dc29880f61192f92e6c1fc4dee",
+      "imageId": "sha256:31eab542387c0b312c5d40c4a465f9df63cc1404d4fb97ca3ba6aed699a53549",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "13321"
+        }
+      ],
+      "volumes": [
+        {
+          "Name": "events-microservices_statistics-data",
+          "Destination": "/var/lib/mysql"
+        }
+      ]
+    },
+    {
+      "service": "statistics-service",
+      "containerId": "0910abda5516ac47ac16d265045acf4330c84d6c2d585b8e1ad42d6cdcd9dbd3",
+      "imageId": "sha256:cbd56747d8a53db10636920e9a69b0b02e403fd14b84fe97d9e72fc9f928b1da",
+      "running": true,
+      "health": "healthy",
+      "publishedPorts": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18087"
+        }
+      ],
+      "volumes": [],
+      "jarSha256": "63aa3c245581f4a0d2b513e847c233b21e1a4f3f7b11281d945e930f234a2586",
       "matchesBuiltJar": true,
       "uid": "10001"
     },

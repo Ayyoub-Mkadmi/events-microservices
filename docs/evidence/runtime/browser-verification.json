@@ -1,0 +1,218 @@
+{
+  "timestamp": "2026-12-11T22:52:29.095667+00:00",
+  "checks": [
+    {
+      "name": "Unified application loads",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Create participant through browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Created participant is selected by name",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Register Axon role from browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 202
+      }
+    },
+    {
+      "name": "Assign role from browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 202
+      }
+    },
+    {
+      "name": "Read role projection from browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Inspect real Axon event history",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Browser displays immutable role facts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Create event through browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Register the selected participant",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Browser displays event registration",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Create logistics catalog resource",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Reserve stock through browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Browser displays exact reservation total",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Publish eligible feedback through browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Edit participant feedback through browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "Browser displays updated feedback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Dashboard shows source-derived metrics",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Persist statistics from browser",
+      "passed": true,
+      "details": {
+        "httpStatus": 201
+      }
+    },
+    {
+      "name": "Saved statistics reflect all active reservations",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "All ten application instances are documented",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "Own browser fixture cleanup logistics",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Own browser fixture cleanup feedback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Own browser fixture cleanup events",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Own browser fixture cleanup events",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Own browser fixture cleanup logistics",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "screenshots": [
+    {
+      "page": "platform-participants-history",
+      "tab": "people",
+      "url": "http://localhost:18080/",
+      "capturedAt": "2026-12-11T22:52:33.475065+00:00",
+      "sha256": "a1cc28f3ea0a347569c66f13dcbe3dcccb74e9f1cfc2938d54a8e3e7f2e20666"
+    },
+    {
+      "page": "platform-events-registrations",
+      "tab": "events",
+      "url": "http://localhost:18080/",
+      "capturedAt": "2026-12-11T22:52:34.819710+00:00",
+      "sha256": "17c013e0b0a2d0786b4c867f0f40f1c39a73b7dbfb4d010aabaa0bd36e7107ca"
+    },
+    {
+      "page": "platform-logistics-reservations",
+      "tab": "logistics",
+      "url": "http://localhost:18080/",
+      "capturedAt": "2026-12-11T22:52:36.043036+00:00",
+      "sha256": "b51a4928e822c2b030c9fe6ce16e5281907d227f250efeaa3979d41f844d7adb"
+    },
+    {
+      "page": "platform-feedback",
+      "tab": "feedback",
+      "url": "http://localhost:18080/",
+      "capturedAt": "2026-12-11T22:52:37.164395+00:00",
+      "sha256": "506778ce470aa73de987c5dd8aa38c22f62d6f4cb213642b1c299e8640ba832e"
+    },
+    {
+      "page": "platform-dashboard",
+      "tab": "dashboard",
+      "url": "http://localhost:18080/",
+      "capturedAt": "2026-12-11T22:52:38.186165+00:00",
+      "sha256": "7fa3e19e18bf54794773b6e08efb951a22229550a2fbbfc73ac345dc48ad2856"
+    },
+    {
+      "page": "platform-architecture",
+      "tab": "architecture",
+      "url": "http://localhost:18080/",
+      "capturedAt": "2026-12-11T22:52:38.902899+00:00",
+      "sha256": "1e1aafaf63164102d5aba1d29491496cc8d53e52d17adf235d00194f54f07177"
+    }
+  ],
+  "browserErrors": [],
+  "fixtures": {
+    "participantId": "bb776968-9dfd-4f02-bee0-081349225886",
+    "eventId": "d111d3b2-1b58-4233-ba97-304ac84e5fdf",
+    "resourceId": "5db2aa99-af4c-4f60-ba16-47eb5d77fa25",
+    "reservationId": "61052d49-4a89-4ed1-af96-e81f4d6b0e0d",
+    "feedbackId": "42d9b535-c1dc-4351-a2fe-a395d34b2ea0",
+    "snapshotId": "28d50bf8-8c9e-4be7-8dbe-11690eb62e48"
+  },
+  "status": "PASSED"
+}
