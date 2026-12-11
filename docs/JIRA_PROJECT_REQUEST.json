@@ -1,5 +1,5 @@
 {
-  "status": "CREATED_IN_EXISTING_PROJECT",
+  "status": "COMPLETED_AND_VERIFIED",
   "project": {
     "name": "My Kanban Project",
     "preferredKey": "EVMS",
@@ -104,11 +104,11 @@
     {
       "summary": "Lier Jira aux commits et vérifier la livraison",
       "issueType": "Task",
-      "desiredStatus": "To do",
+      "desiredStatus": "Done",
       "description": "Créer les tickets dans le vrai projet, conserver leurs URL/identifiants, lier les preuves et transitionner seulement les étapes vérifiées. Ne déclarer Done qu'après vérification réelle des tickets.",
       "key": "KAN-10",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10",
-      "actualStatus": "In Progress"
+      "actualStatus": "Done"
     }
   ],
   "epicKey": "KAN-1"

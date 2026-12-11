@@ -78,7 +78,8 @@ timeout, traces Zipkin, métriques Prometheus et dashboard Grafana sont vérifi�
 
 **Jira est connecté au projet KAN existant** : [epic KAN-1](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1)
 et neuf tâches KAN-2 à KAN-10, liées aux commits et aux preuves.
-Les [identifiants et statuts vérifiés](docs/evidence/jira.json) sont versionnés.
+Les dix éléments sont **Done**, après vérification. Le [suivi Jira](docs/JIRA.md)
+et les [identifiants et statuts vérifiés](docs/evidence/jira.json) sont versionnés.
 Le suivi est rétrospectif ; les dates Git sont conservées, aucune activité antidatée.
 Aucune note finale n'est garantie.
 

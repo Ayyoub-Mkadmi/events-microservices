@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-11T21:46:43.168Z",
-  "status": "IN_PROGRESS",
+  "verifiedAt": "2026-12-11T21:51:51.457887+00:00",
+  "status": "PASSED",
   "siteUrl": "https://ayyoubmkadmi3-1781120327650.atlassian.net",
   "projectKey": "KAN",
   "projectName": "My Kanban Project",
@@ -8,7 +8,7 @@
   "epic": {
     "key": "KAN-1",
     "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1",
-    "status": "In Progress"
+    "status": "Done"
   },
   "issues": [
     {
@@ -81,9 +81,129 @@
       "summary": "Lier Jira aux commits et vérifier la livraison",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10",
       "parent": "KAN-1",
-      "status": "In Progress"
+      "status": "Done"
     }
   ],
   "retrospective": true,
-  "backdated": false
+  "backdated": false,
+  "verification": {
+    "issueCount": 10,
+    "taskCount": 9,
+    "allDone": true,
+    "allTasksParentVerified": true,
+    "nativeGitHubLinksVerified": 10,
+    "publishedIntegrationCommit": "c1cb930aa064e5dd168c6c59809c88f0c63867ef"
+  },
+  "nativeGitHubLinks": [
+    {
+      "key": "KAN-1",
+      "links": [
+        {
+          "id": 10000,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/1",
+          "title": "Livraison GitHub — PR 1",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-2",
+      "links": [
+        {
+          "id": 10001,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/73ae641",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-3",
+      "links": [
+        {
+          "id": 10002,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/79bf4a6",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-4",
+      "links": [
+        {
+          "id": 10003,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/4aa8994",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-5",
+      "links": [
+        {
+          "id": 10004,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/2e32909",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-6",
+      "links": [
+        {
+          "id": 10005,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/1192940",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-7",
+      "links": [
+        {
+          "id": 10006,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/334584b",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-8",
+      "links": [
+        {
+          "id": 10007,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/64957c9",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-9",
+      "links": [
+        {
+          "id": 10008,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/blob/feat/participant-roles-microservices/docs/presentation/Events-Microservices-Soutenance.pdf",
+          "title": "Soutenance française — PDF",
+          "relationship": "implemented by"
+        }
+      ]
+    },
+    {
+      "key": "KAN-10",
+      "links": [
+        {
+          "id": 10009,
+          "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/c1cb930",
+          "title": "Implémentation vérifiée — GitHub",
+          "relationship": "implemented by"
+        }
+      ]
+    }
+  ]
 }

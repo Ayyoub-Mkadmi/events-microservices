@@ -7,4 +7,4 @@ KAN-6,"Pannes physiques, reprise et persistance",Task,"Critères, commits et pre
 KAN-7,Postman et documentation OpenAPI,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7
 KAN-8,"Traces, métriques et dashboard Grafana",Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8
 KAN-9,Soutenance française et défense du code,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9
-KAN-10,Lier Jira aux commits et vérifier la livraison,Task,"Critères, commits et preuves dans le ticket Jira",In Progress,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10
+KAN-10,Lier Jira aux commits et vérifier la livraison,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10

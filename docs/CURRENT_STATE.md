@@ -43,8 +43,9 @@ Google, sans changer le daemon, le DNS système ou un miroir partagé.
 Le lien exact fourni par l'utilisateur identifie le projet existant KAN.
 L'accès fonctionne ; le HTTP 404 de la session précédente n'est plus bloquant.
 Epic KAN-1 et neuf tâches KAN-2 à KAN-10 créés avec liens Git et preuves.
-Les huit tâches techniques sont Done ; KAN-10 et l'epic sont en cours pendant
-la publication finale. Le rapport docs/evidence/jira.json fait foi pour les statuts.
+Les neuf tâches et l’epic sont Done, après publication de l’intégration et
+relecture des dix statuts dans Jira. Les dix liens GitHub natifs sont vérifiés.
+Le rapport docs/evidence/jira.json conserve les identifiants et preuves.
 Ne pas recréer ces tickets ou un projet EVMS. Aucun historique antidaté.
 Le fichier jira-blocker.json est conservé comme preuve historique résolue.
 

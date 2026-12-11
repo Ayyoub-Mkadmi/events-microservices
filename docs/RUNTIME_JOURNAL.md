@@ -127,3 +127,13 @@ vérifié avant création. Epic KAN-1 créé en premier, puis neuf tâches KAN-2
 avec parent, assignation, critères et liens vers les commits/preuves. Huit tâches
 techniques Done ; livraison KAN-10 et epic en cours jusqu’à publication finale.
 Les anciennes mentions de blocage sont historiques. Aucun ticket antidaté.
+
+## Jira et livraison finalisés — 11 décembre 2026
+
+Intégration publiée au commit c1cb930, SHA original vérifié. Les dix liens GitHub
+natifs sont relus. KAN-10 puis KAN-1 passent Done ; recherche JQL finale : dix
+éléments, tous Done, neuf tâches ayant KAN-1 comme parent. Preuves dans jira.json.
+Le support français actualisé est validé : vingt slides/pages, descriptions
+visibles, aucune note orateur. wait_ready.py confirme de nouveau les six
+applications saines et le routage authentifié. Aucun nouveau test technique
+requis pour cette dernière actualisation documentaire.
