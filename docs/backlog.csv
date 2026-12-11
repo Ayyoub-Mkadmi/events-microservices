@@ -1,13 +1,10 @@
-Summary,Issue Type,Description,Status
-"Architecture Participant et Rôle","Task","Fork initial et frontières métier documentés","Done"
-"Socle Spring Cloud","Task","Config Server Eureka Gateway sécurisée ; tests locaux réussis","Done"
-"Répertoire Participant","Story","API validée et base indépendante ; tests H2 réussis","Done"
-"Rôles CQRS Axon","Story","Commandes événements aggregate projection et QueryHandler implémentés","Done"
-"Résilience REST","Task","Retry circuit breaker rate limiter et tests des erreurs","Done"
-"Interface de démonstration","Task","Interface française et contrats API","Done"
-"Validation distribuée Docker","Task","42 contrôles d'acceptation et 11 contrôles Swagger Grafana réussis","Done"
-"Scénarios pannes DB et URL","Task","18 contrôles physiques avec récupération réussis ; voir failure-scenarios.json","Done"
-"Preuve de persistance","Task","Service Rôle recréé puis Axon redémarré ; INVITE revision 3 vérifié","Done"
-"Postman Runtime","Task","12 requêtes et 12 assertions nommées réussies avec le runtime Desktop existant","Done"
-"Captures et soutenance","Task","Captures authentiques et support français de 20 slides sans notes validés ; entraînement oral à effectuer par l'étudiant","Done"
-"Suivi JIRA réel","Task","Importer ce backlog dans le projet autorisé et utiliser les vrais identifiants","To Do"
+Key,Summary,Issue Type,Description,Status,Parent,URL
+KAN-2,Architecture Spring Cloud et frontières métier,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-2
+KAN-3,Répertoire Participant et base autonome,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-3
+KAN-4,Rôles Axon CQRS et erreurs distribuées,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-4
+KAN-5,Résilience et trois tentatives réellement mesurées,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-5
+KAN-6,"Pannes physiques, reprise et persistance",Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-6
+KAN-7,Postman et documentation OpenAPI,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-7
+KAN-8,"Traces, métriques et dashboard Grafana",Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-8
+KAN-9,Soutenance française et défense du code,Task,"Critères, commits et preuves dans le ticket Jira",Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9
+KAN-10,Lier Jira aux commits et vérifier la livraison,Task,"Critères, commits et preuves dans le ticket Jira",In Progress,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10

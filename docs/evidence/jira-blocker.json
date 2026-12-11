@@ -8,5 +8,8 @@
   "toolsAvailable": true,
   "jiraProjectCreationOperationAvailable": false,
   "projectCreated": false,
-  "issuesCreated": false
+  "issuesCreated": false,
+  "historical": true,
+  "resolved": true,
+  "resolution": "Exact user project URL supplied; KAN accessible, epic KAN-1 and tasks KAN-2 through KAN-10 created."
 }

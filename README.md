@@ -1,6 +1,3 @@
-> Actualisation Jira, 11 décembre 2026 : Les outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira. Aucun projet ou ticket créé. Réactiver le site et créer le projet logiciel EVMS dans Jira permettra de remplir le backlog préparé.
-> Les mentions antérieures d’outils absents décrivent la session précédente.
-
 # eventsProject — DS Microservices
 
 Architecture Spring Cloud et module **rôles Participant**, issus du commit initial
@@ -79,11 +76,11 @@ timeout, traces Zipkin, métriques Prometheus et dashboard Grafana sont vérifi�
 - [Défense du code](docs/SOUTENANCE.md), [journal de validation](docs/RUNTIME_JOURNAL.md)
 - [Captures réelles](docs/evidence/screenshots/index.json) et [état de reprise](docs/CURRENT_STATE.md)
 
-**Jira reste une étape externe non exécutée** : l'utilisateur a autorisé la création
-du projet et la connexion possède les scopes lecture/écriture, mais ses outils ne
-sont pas exposés dans cette session. Aucun ticket fictif n'est présenté.
-Le [backlog](docs/backlog.csv) et la [demande de projet](docs/JIRA_PROJECT_REQUEST.json)
-sont prêts pour cette création. Aucune note finale n'est garantie.
+**Jira est connecté au projet KAN existant** : [epic KAN-1](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-1)
+et neuf tâches KAN-2 à KAN-10, liées aux commits et aux preuves.
+Les [identifiants et statuts vérifiés](docs/evidence/jira.json) sont versionnés.
+Le suivi est rétrospectif ; les dates Git sont conservées, aucune activité antidatée.
+Aucune note finale n'est garantie.
 
 Pour arrêter sans perdre les données :
 `docker compose -f microservices/compose.yml stop`.

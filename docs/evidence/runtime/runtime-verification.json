@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-11T17:16:52.205763+00:00",
+  "timestamp": "2026-12-11T21:46:56.454199+00:00",
   "status": "PASSED",
-  "validatedSourceCommit": "64957c916d6d4a73ed67125bc70b77120ac9b176",
+  "validatedSourceCommit": "132f06f94442b07a0d7b4dfa1d8a996a2658223f",
   "testCount": 38,
   "testSuites": [
     {
@@ -102,16 +102,16 @@
           "Destination": "/axonserver/plugins"
         },
         {
+          "Name": "events-microservices_axon-config",
+          "Destination": "/axonserver/config"
+        },
+        {
           "Name": "events-microservices_axon-data",
           "Destination": "/axonserver/data"
         },
         {
           "Name": "events-microservices_axon-events",
           "Destination": "/axonserver/events"
-        },
-        {
-          "Name": "events-microservices_axon-config",
-          "Destination": "/axonserver/config"
         },
         {
           "Name": "ab3d9425e66a980b62c359368543085d9800240a64c1836b5f53a7c8c23eae68",

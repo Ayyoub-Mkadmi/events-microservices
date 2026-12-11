@@ -1,6 +1,3 @@
-> Actualisation Jira, 11 décembre 2026 : Les outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira. Aucun projet ou ticket créé. Réactiver le site et créer le projet logiciel EVMS dans Jira permettra de remplir le backlog préparé.
-> Les mentions antérieures d’outils absents décrivent la session précédente.
-
 # Soutenance — contenu visible des diapositives
 
 Support actuel : presentation/Events-Microservices-Soutenance.pptx et PDF,
@@ -142,6 +139,8 @@ Start.ps1 attend les healthchecks puis une réponse authentifiée via la Gateway
 Le test d'instance restante constate le service rendu sans promettre un délai
 d'éviction précis dans tous les caches.
 
-**Que reste-t-il réellement pour Jira ?** L'accès lecture/écriture est autorisé et
-confirmé, mais les outils ne sont pas chargés dans cette session. Aucune activité
-Jira ne doit être inventée ; la demande du projet et les tickets sont préparés.
+**Comment démontrer Jira ?** Ouvrir l'epic KAN-1 et les tâches KAN-2 à KAN-10
+dans le projet KAN. Chaque tâche contient ses critères d'acceptation et les liens
+vers les commits et preuves. Comparer avec evidence/jira.json. Ce suivi a été
+créé rétrospectivement après validation ; les dates Git d'origine sont conservées.
+Le statut Done signifie un travail vérifié, pas une note attribuée par l'enseignant.

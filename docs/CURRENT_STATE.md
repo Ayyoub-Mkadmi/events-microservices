@@ -1,6 +1,3 @@
-> Actualisation Jira, 11 décembre 2026 : Les outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira. Aucun projet ou ticket créé. Réactiver le site et créer le projet logiciel EVMS dans Jira permettra de remplir le backlog préparé.
-> Les mentions antérieures d’outils absents décrivent la session précédente.
-
 # État de reprise — 11 décembre 2026
 
 Dépôt personnel : https://github.com/Ayyoub-Mkadmi/events-microservices
@@ -41,23 +38,15 @@ Les mesures Python utilisent 127.0.0.1 pour éviter le repli IPv6 lent de localh
 Les pulls Docker ont nécessité un téléchargement vérifié depuis le cache public
 Google, sans changer le daemon, le DNS système ou un miroir partagé.
 
-## Jira — travail restant, déjà autorisé
+## Jira — connexion et tickets réels
 
-L'utilisateur a installé Atlassian, autorisé l'accès à son compte puis explicitement
-demandé : créer soi-même un projet Events Microservices et gérer le reste.
-L'installation et les scopes Jira lecture/écriture sont confirmés.
-La session active ne dispose toutefois d'aucun outil Atlassian/Jira dans ALL_TOOLS.
-Ce n'est pas un manque d'autorisation utilisateur et il ne faut pas la redemander.
-Aucun projet, ticket ou statut Jira n'est annoncé créé.
-
-À la prochaine session disposant de ces outils :
-1. Lire les ressources Atlassian accessibles et identifier le site Jira personnel.
-2. Rechercher un éventuel projet Events Microservices avant toute création.
-3. Créer un projet logiciel/board simple si absent ; proposition de clé EVMS, à vérifier.
-4. Créer les tickets de docs/JIRA_PROJECT_REQUEST.json, joindre les vrais commits/preuves,
-   puis transitionner uniquement le travail vérifié. Ne pas antidater ou réécrire Git.
-5. Sauver les vrais URL/identifiants dans docs/evidence/jira.json, mettre à jour la
-   dernière slide, README, REQUIREMENTS, CURRENT_STATE et la PR ; committer/pousser.
+Le lien exact fourni par l'utilisateur identifie le projet existant KAN.
+L'accès fonctionne ; le HTTP 404 de la session précédente n'est plus bloquant.
+Epic KAN-1 et neuf tâches KAN-2 à KAN-10 créés avec liens Git et preuves.
+Les huit tâches techniques sont Done ; KAN-10 et l'epic sont en cours pendant
+la publication finale. Le rapport docs/evidence/jira.json fait foi pour les statuts.
+Ne pas recréer ces tickets ou un projet EVMS. Aucun historique antidaté.
+Le fichier jira-blocker.json est conservé comme preuve historique résolue.
 
 Le cahier des charges Classroom n'a pas été fourni. Le domaine retenu vient du
 code initial et du périmètre Participant/Tache confirmé ; ne pas prétendre avoir

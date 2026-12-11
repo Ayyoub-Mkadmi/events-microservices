@@ -1,6 +1,3 @@
-> Actualisation Jira, 11 décembre 2026 : Les outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira. Aucun projet ou ticket créé. Réactiver le site et créer le projet logiciel EVMS dans Jira permettra de remplir le backlog préparé.
-> Les mentions antérieures d’outils absents décrivent la session précédente.
-
 # Grille DS Microservices et preuves
 
 Les deux PDF fournis sont les références du devoir. Ils ne sont pas inclus ici :
@@ -13,7 +10,7 @@ Le cahier des charges d'équipe cité sur Classroom n'est pas disponible.
 | Scénario | 1 | 42 contrôles d'acceptation et 18 contrôles de panne/persistance réussis |
 | Excellence | 3 | Interface française, tests, traces, dashboard, idempotence et documentation ; appréciation de l'évaluateur |
 | Maîtrise code et cours | 5 | SOUTENANCE.md et défense fichier par fichier ; dépend de la maîtrise de l'étudiant |
-| Git/JIRA | 2 | Fork authentique, branche et commits structurés ; Jira autorisé mais outils absents de la session |
+| Git/JIRA | 2 | Fork authentique, branche et commits structurés ; epic KAN-1 et neuf tâches Jira liées aux commits/preuves (evidence/jira.json) |
 | Total | 20 | Aucune note garantie |
 
 ## Énoncé, correspondances

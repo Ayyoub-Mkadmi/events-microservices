@@ -11,8 +11,9 @@ UID 10001 ; ports publiés uniquement sur 127.0.0.1.
 Rapports actuels : evidence/runtime/. Captures indexées par URL, date et SHA-256 :
 evidence/screenshots/. Le support français de 20 slides et son PDF sont validés
 par presentation/validation.json, sans texte dans les notes orateur.
-La création du projet Jira reste bloquée par l'absence des outils dans cette
-session malgré la connexion lecture/écriture confirmée et l'autorisation donnée.
+Le projet Jira KAN fourni par l'utilisateur est accessible. Epic KAN-1 et neuf
+tâches KAN-2 à KAN-10 créés, reliés et relus dans Jira. Le rapport
+evidence/jira.json conserve les vrais identifiants et statuts vérifiés.
 
 Les sections suivantes conservent les étapes historiques du diagnostic.
 

@@ -85,7 +85,7 @@
     "description": "Pourquoi deux bases ? Pour séparer la propriété des données.\nPourquoi une projection ? Pour découpler lecture et commande.\nPourquoi 202 ? Pour expliciter la cohérence éventuelle.\nPourquoi pas de retry sur une écriture distante ? Pour éviter les doublons.\n\nLaboratoire local : Basic Auth, aucun TLS ni haute disponibilité prétendus. Les sources et les limites sont documentées en français."
   },
   {
-    "title": "Git : une traçabilité réelle",
-    "description": "Commits structures et preuves versionnees.\n\nOutils Atlassian disponibles ; site Jira HTTP 404 : Site temporarily unavailable. Le connecteur ne cree pas de projet Jira.\n\nAucun ticket invente. Reactiver le site et creer le projet logiciel EVMS dans Jira."
+    "title": "Git et Jira : une traçabilité réelle",
+    "description": "Commits séparés par responsabilité, branche issue du commit initial.\n\nProjet Jira : https://ayyoubmkadmi3-1781120327650.atlassian.net/jira/software/projects/KAN/list\nTickets réels reliés aux commits et aux vérifications.\n\nLes statuts reflètent les résultats effectivement obtenus."
   }
 ]

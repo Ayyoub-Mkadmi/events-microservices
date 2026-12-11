@@ -1,6 +1,3 @@
-> Actualisation Jira, 11 décembre 2026 : Les outils Atlassian sont disponibles. Le site Jira retourne HTTP 404 : Site temporarily unavailable. Le connecteur ne propose pas la création de projets Jira. Aucun projet ou ticket créé. Réactiver le site et créer le projet logiciel EVMS dans Jira permettra de remplir le backlog préparé.
-> Les mentions antérieures d’outils absents décrivent la session précédente.
-
 # Correspondance des exigences et des preuves
 
 Sources : Énoncé DS Microservices (3 pages) et grille (1 page), fournis localement.
@@ -36,7 +33,7 @@ pas le projet DevOps historique.
 | Scénario | création, profil, affectation, remplacement, retrait, reprise | DEMONSTRATION.md, interface, scripts |
 | Excellence | interface française, tests, preuves, idempotence, traçabilité, JAR identiques et UID 10001 | captures, runtime-verification.json ; appréciation de l'évaluateur |
 | Git | fork initial, branche, commits structurés | historique réel et PR |
-| Jira | connexion lecture/écriture confirmée ; création autorisée | **Non exécuté : outils absents de la session** ; demande et backlog prêts |
+| Jira | projet KAN, epic KAN-1 et tâches KAN-2 à KAN-10 | liens commits/preuves et statuts vérifiés dans evidence/jira.json |
 | Maîtrise code/cours | défense française et support visible | SOUTENANCE.md et présentation ; dépend de la maîtrise de l'étudiant |
 
 Les fichiers JSON cités sont dans evidence/runtime/. Les durées et répartitions de

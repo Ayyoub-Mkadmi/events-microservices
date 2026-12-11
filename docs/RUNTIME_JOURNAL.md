@@ -119,3 +119,11 @@ Compose --wait et wait_ready.py réussis : six applications saines et routage
 Gateway authentifié prêt. Aucun volume supprimé. Présentation
 actualisée : vingt pages, descriptions visibles, aucune note orateur, validation
 PDF/PPTX réussie. Jira reste bloqué selon evidence/jira-blocker.json.
+
+## Jira KAN réellement accessible et peuplé — 11 décembre 2026
+
+Le lien fourni par l’utilisateur permet les appels Jira. Projet KAN existant vide
+vérifié avant création. Epic KAN-1 créé en premier, puis neuf tâches KAN-2 à KAN-10
+avec parent, assignation, critères et liens vers les commits/preuves. Huit tâches
+techniques Done ; livraison KAN-10 et epic en cours jusqu’à publication finale.
+Les anciennes mentions de blocage sont historiques. Aucun ticket antidaté.
