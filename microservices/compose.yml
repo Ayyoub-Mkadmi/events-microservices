@@ -2,6 +2,12 @@ name: events-microservices
 x-app: &app
   restart: unless-stopped
   networks: [events]
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$$HEALTH_PORT/actuator/health >/dev/null"]
+    interval: 5s
+    timeout: 3s
+    retries: 30
+    start_period: 30s
   environment: &common-env
     JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
     CONFIG_SERVER_URL: http://config-server:18888
@@ -9,9 +15,9 @@ x-app: &app
     ZIPKIN_ENDPOINT: http://zipkin:9411/api/v2/spans
   depends_on:
     config-server:
-      condition: service_started
+      condition: service_healthy
     discovery-server:
-      condition: service_started
+      condition: service_healthy
 services:
   config-server:
     <<: *app
@@ -21,6 +27,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
       CONFIG_REPOSITORY: file:/config-repository
+      HEALTH_PORT: "18888"
       DEMO_PASSWORD: ${DEMO_PASSWORD:?Generate .env first}
       DEMO_USERNAME: ${DEMO_USERNAME:-etudiant}
       PARTICIPANT_DB_PASSWORD: ${PARTICIPANT_DB_PASSWORD:?Generate .env first}
@@ -34,6 +41,9 @@ services:
       context: .
       args: {MODULE: discovery-server}
     ports: ["127.0.0.1:18761:18761"]
+    environment:
+      <<: *common-env
+      HEALTH_PORT: "18761"
     depends_on: {}
   gateway:
     <<: *app
@@ -45,6 +55,7 @@ services:
       <<: *common-env
       DEMO_PASSWORD: ${DEMO_PASSWORD}
       DEMO_USERNAME: ${DEMO_USERNAME:-etudiant}
+      HEALTH_PORT: "18080"
   participant-db:
     image: mysql:8.0.42
     networks: [events]
@@ -85,11 +96,12 @@ services:
       PARTICIPANT_DB_URL: jdbc:mysql://participant-db:3306/participants
       PARTICIPANT_DB_PASSWORD: ${PARTICIPANT_DB_PASSWORD}
       INSTANCE_ID: participant-1
+      HEALTH_PORT: "18081"
       DEMO_FAULTS_ENABLED: "true"
     ports: ["127.0.0.1:18081:18081"]
     depends_on:
-      config-server: {condition: service_started}
-      discovery-server: {condition: service_started}
+      config-server: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
       participant-db: {condition: service_healthy}
   participant-2:
     <<: *app
@@ -100,8 +112,8 @@ services:
       <<: *participant-env
       INSTANCE_ID: participant-2
     depends_on:
-      config-server: {condition: service_started}
-      discovery-server: {condition: service_started}
+      config-server: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
       participant-db: {condition: service_healthy}
     ports: ["127.0.0.1:18082:18081"]
   role-service:
@@ -115,12 +127,13 @@ services:
       ROLE_DB_URL: jdbc:mysql://role-db:3306/roles
       ROLE_DB_PASSWORD: ${ROLE_DB_PASSWORD}
       AXON_SERVER: axon-server:8124
+      HEALTH_PORT: "18083"
       PARTICIPANT_BASE_URL: ${PARTICIPANT_BASE_URL:-http://participant-service}
       DEMO_FAULTS_ENABLED: "true"
     ports: ["127.0.0.1:18083:18083"]
     depends_on:
-      config-server: {condition: service_started}
-      discovery-server: {condition: service_started}
+      config-server: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
       role-db: {condition: service_healthy}
       axon-server: {condition: service_started}
   axon-server:
@@ -139,6 +152,8 @@ services:
   zipkin:
     image: openzipkin/zipkin:3.5.1
     networks: [events]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
     ports: ["127.0.0.1:19411:9411"]
   prometheus:
     image: prom/prometheus:v3.3.0
