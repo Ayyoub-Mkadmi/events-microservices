@@ -10,6 +10,8 @@ import org.springframework.http.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.*;
 import java.time.Duration;
+import java.net.http.HttpClient;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import io.github.resilience4j.retry.RetryRegistry;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
@@ -58,6 +60,10 @@ public class ParticipantClient {
 @Configuration
 class ParticipantHttpConfiguration {
  @Bean @LoadBalanced RestTemplate participantRestTemplate(RestTemplateBuilder builder) {
-  return builder.connectTimeout(Duration.ofSeconds(1)).readTimeout(Duration.ofSeconds(5)).build();
+  // Apache HttpClient's default 503 retry would double Resilience4j's attempts.
+  HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(1)).build();
+  JdkClientHttpRequestFactory requests=new JdkClientHttpRequestFactory(client);
+  requests.setReadTimeout(Duration.ofSeconds(5));
+  return builder.requestFactory(() -> requests).build();
  }
 }

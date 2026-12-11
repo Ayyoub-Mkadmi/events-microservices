@@ -44,6 +44,13 @@ spring.cloud.loadbalancer.retry.enabled=false ajouté à la configuration centra
 Rôle. Le vérificateur exige maintenant exactement trois requêtes HTTP réelles.
 La validation finale doit confirmer ce correctif et les scénarios restants.
 
+Le contrôle effectif a confirmé zéro RetryLoadBalancerInterceptor, mais toujours
+six requêtes : le transport Apache HttpClient sélectionné automatiquement répétait
+lui-même chaque réponse 503. Le client utilise désormais explicitement
+JdkClientHttpRequestFactory, sans retry de statut HTTP implicite. Un nouveau test
+contre un vrai serveur HTTP 503 exige exactement trois appels ; Maven ciblé réussi.
+Les hypothèses précédentes ne sont pas utilisées comme preuve du résultat final.
+
 La configuration de retry est également fixée au bootstrap local pour que la
 condition d'auto-configuration Cloud soit déterministe. /actuator/info expose
 uniquement les paramètres non sensibles effectivement chargés et le nombre
