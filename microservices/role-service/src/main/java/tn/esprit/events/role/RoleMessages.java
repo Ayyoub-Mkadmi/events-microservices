@@ -15,4 +15,5 @@ public final class RoleMessages {
  public record RoleCleared(UUID participantId) { }
  public record FindRole(UUID participantId) { }
  public record RoleView(UUID participantId,Tache tache,long revision) { }
+ public record CommandFailure(String code) { }
 }

@@ -27,8 +27,6 @@ Ajout de healthchecks applicatifs et dépendances service_healthy : la pile atte
 désormais les services de configuration/découverte et les bases. Start.ps1 attend
 la disponibilité avec une borne de 240 secondes. Le heap Zipkin est limité à 256 Mio.
 
-## Jira
-
 ## Connexion Axon et politique de retry
 
 La première connexion réelle Axon a révélé Guava 14 dans le classpath gRPC.
@@ -45,6 +43,20 @@ au lieu de trois : retry automatique LoadBalancer imbriqué dans Resilience4j.
 spring.cloud.loadbalancer.retry.enabled=false ajouté à la configuration centrale
 Rôle. Le vérificateur exige maintenant exactement trois requêtes HTTP réelles.
 La validation finale doit confirmer ce correctif et les scénarios restants.
+
+La configuration de retry est également fixée au bootstrap local pour que la
+condition d'auto-configuration Cloud soit déterministe. /actuator/info expose
+uniquement les paramètres non sensibles effectivement chargés et le nombre
+d'intercepteurs de retry LoadBalancer. Les mesures du vérificateur utilisent
+127.0.0.1 : le repli IPv6 de localhost ajoutait deux secondes sous Windows.
+
+Deux erreurs métier traversant Axon Server arrivaient comme CommandExecutionException
+et retournaient 500. Ajout de détails typés CommandFailure et d'un intercepteur
+enregistré au démarrage Axon ; l'absence de profil est transportée comme
+ROLE_NOT_FOUND. RegisterRole utilise CREATE_IF_MISSING et rejette un profil
+existant comme ROLE_EXISTS avant toute séquence d'événement invalide.
+Tests de fixture et de contrat ajoutés ; vérification Maven ciblée Rôle/contrats
+réussie après les 35 tests du reactor complet.
 
 ## Jira — état de la connexion
 

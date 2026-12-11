@@ -66,4 +66,11 @@ class RoleApiTest {
   mvc.perform(put("/commands/roles/"+UUID.randomUUID()).contentType("application/json")
     .content("{\"tache\":\"SERVEUR\"}")).andExpect(status().isNotFound());
  }
+ @Test void serializedBusinessCodeSurvivesRemoteCommandFailure() throws Exception {
+  when(commands.send(any())).thenReturn(CompletableFuture.failedFuture(
+    new org.axonframework.commandhandling.CommandExecutionException("private server details",null,
+      new CommandFailure("ROLE_EXISTS"))));
+  mvc.perform(post("/commands/roles/"+UUID.randomUUID())).andExpect(status().isConflict())
+    .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("private server"))));
+ }
 }

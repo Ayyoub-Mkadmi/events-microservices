@@ -14,6 +14,10 @@ class RoleAggregateTest {
   fixture.givenNoPriorActivity().when(new RegisterRole(id)).expectSuccessfulHandlerExecution()
     .expectEvents(new RoleRegistered(id));
  }
+ @Test void duplicateProfileIsRejectedBeforeAppendingAnInvalidSequence() {
+  fixture.given(new RoleRegistered(id)).when(new RegisterRole(id))
+    .expectException(org.axonframework.commandhandling.CommandExecutionException.class).expectNoEvents();
+ }
  @Test void assignmentUsesExistingEnum() {
   fixture.given(new RoleRegistered(id)).when(new AssignRole(id,Tache.SERVEUR))
     .expectSuccessfulHandlerExecution().expectEvents(new RoleAssigned(id,Tache.SERVEUR));

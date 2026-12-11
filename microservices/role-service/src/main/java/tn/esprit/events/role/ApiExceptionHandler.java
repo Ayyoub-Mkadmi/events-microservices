@@ -5,6 +5,8 @@ import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.axonframework.modelling.command.AggregateNotFoundException;
 import org.axonframework.modelling.command.AggregateStreamCreationException;
+import org.axonframework.commandhandling.CommandExecutionException;
+import tn.esprit.events.role.RoleMessages.CommandFailure;
 import io.github.resilience4j.ratelimiter.RequestNotPermitted;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import org.slf4j.Logger;
@@ -13,6 +15,15 @@ import org.slf4j.LoggerFactory;
 @RestControllerAdvice
 public class ApiExceptionHandler {
  private static final Logger log=LoggerFactory.getLogger(ApiExceptionHandler.class);
+ @ExceptionHandler(CommandExecutionException.class)
+ ResponseEntity<ProblemDetail> commandFailure(CommandExecutionException error) {
+  Object details=error.getDetails().orElse(null);
+  if (details instanceof CommandFailure failure) {
+   if ("ROLE_NOT_FOUND".equals(failure.code())) return problem(404,"Profil de rôle absent");
+   if ("ROLE_EXISTS".equals(failure.code())) return problem(409,"Profil de rôle déjà enregistré");
+  }
+  return problem(503,"Résultat de commande non confirmé ; relire la projection avant de réessayer");
+ }
  @ExceptionHandler(CommandOutcomeUnknownException.class)
  ResponseEntity<ProblemDetail> uncertain(CommandOutcomeUnknownException e) {
   return problem(504,"Résultat de commande non confirmé ; relire la projection avant de réessayer");

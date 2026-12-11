@@ -4,6 +4,9 @@ import java.util.UUID;
 import org.axonframework.spring.stereotype.Aggregate;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.commandhandling.CommandHandler;
+import org.axonframework.commandhandling.CommandExecutionException;
+import org.axonframework.modelling.command.CreationPolicy;
+import org.axonframework.modelling.command.AggregateCreationPolicy;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import static org.axonframework.modelling.command.AggregateLifecycle.apply;
 import static tn.esprit.events.role.RoleMessages.*;
@@ -14,8 +17,11 @@ public class RoleAggregate {
  @AggregateIdentifier private UUID participantId;
  private Tache role;
  protected RoleAggregate() { }
- @CommandHandler public RoleAggregate(RegisterRole command) {
+ @CommandHandler
+ @CreationPolicy(AggregateCreationPolicy.CREATE_IF_MISSING)
+ public void handle(RegisterRole command) {
   if (command.participantId()==null) throw new IllegalArgumentException("Participant required");
+  if (participantId!=null) throw new CommandExecutionException("Role profile exists",null,new CommandFailure("ROLE_EXISTS"));
   apply(new RoleRegistered(command.participantId()));
  }
  @CommandHandler public void handle(AssignRole command) {
