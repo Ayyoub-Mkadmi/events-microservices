@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: participant-service
+  cloud:
+    config:
+      enabled: false
+eureka:
+  client:
+    enabled: false
+management:
+  tracing:
+    enabled: false
