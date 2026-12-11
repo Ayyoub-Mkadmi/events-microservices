@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-12-11T17:06:33.948380+00:00",
+  "checks": [
+    {
+      "name": "Live OpenAPI document 18081",
+      "passed": true,
+      "details": [
+        "/participants",
+        "/participants/{id}"
+      ]
+    },
+    {
+      "name": "Live Swagger UI 18081",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Live OpenAPI document 18083",
+      "passed": true,
+      "details": [
+        "/commands/roles/{id}",
+        "/queries/roles/{id}",
+        "/catalogue/roles"
+      ]
+    },
+    {
+      "name": "Live Swagger UI 18083",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Grafana panel has actual data: Disponibilité des services",
+      "passed": true,
+      "details": {
+        "expression": "up",
+        "series": 6
+      }
+    },
+    {
+      "name": "Grafana panel has actual data: Débit HTTP",
+      "passed": true,
+      "details": {
+        "expression": "sum by (application, instance) (rate(http_server_requests_seconds_count[1m]))",
+        "series": 6
+      }
+    },
+    {
+      "name": "Grafana panel has actual data: Erreurs HTTP",
+      "passed": true,
+      "details": {
+        "expression": "sum by (status, instance) (rate(http_server_requests_seconds_count{status=~\"5..|429\"}[1m]))",
+        "series": 6
+      }
+    },
+    {
+      "name": "Grafana panel has actual data: Circuit breaker (état)",
+      "passed": true,
+      "details": {
+        "expression": "resilience4j_circuitbreaker_state{name=\"participants\"}",
+        "series": 6
+      }
+    },
+    {
+      "name": "Grafana panel has actual data: Retry",
+      "passed": true,
+      "details": {
+        "expression": "resilience4j_retry_calls_total{name=\"participants\"}",
+        "series": 4
+      }
+    },
+    {
+      "name": "Grafana panel has actual data: Mémoire JVM",
+      "passed": true,
+      "details": {
+        "expression": "sum by (instance) (jvm_memory_used_bytes{area=\"heap\"})",
+        "series": 6
+      }
+    },
+    {
+      "name": "Effective resilience policy matches assignment",
+      "passed": true,
+      "details": {
+        "retryAttempts": 3,
+        "configSource": "centralized-events-config",
+        "retryingLoadBalancerInterceptors": 0,
+        "rateLimitPerSecond": 5,
+        "loadBalancerRetryEnabled": false
+      }
+    }
+  ],
+  "status": "PASSED"
+}
