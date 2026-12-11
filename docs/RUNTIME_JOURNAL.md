@@ -105,3 +105,17 @@ Preuve : evidence/runtime/failure-scenarios.json. Aucun volume supprimé.
 
 Atlassian tools are available. Jira returns HTTP 404: Site temporarily unavailable. The connector exposes no Jira project creation operation. No project or issues have been created. Reactivate Jira and create the software project EVMS in its interface; the prepared backlog can then be populated.
 Evidence: evidence/jira-blocker.json.
+
+## Publication et reprise locale - 11 décembre 2026
+
+Les commits originaux, jusqu’à 08ca3b7, sont publiés sur la branche
+feat/participant-roles-microservices du fork personnel. Le transport Git HTTP
+expirait ; publication des objets Git via API avec contrôle des SHA identiques
+et mise à jour sans force. PR 1 actualisée et sortie du mode brouillon :
+https://github.com/Ayyoub-Mkadmi/events-microservices/pull/1
+
+Docker Desktop redémarré : douze conteneurs en cours d’exécution.
+Compose --wait et wait_ready.py réussis : six applications saines et routage
+Gateway authentifié prêt. Aucun volume supprimé. Présentation
+actualisée : vingt pages, descriptions visibles, aucune note orateur, validation
+PDF/PPTX réussie. Jira reste bloqué selon evidence/jira-blocker.json.
