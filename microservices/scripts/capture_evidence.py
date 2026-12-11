@@ -44,6 +44,7 @@ def main():
             raise RuntimeError("Interface unavailable")
         page.locator("#username").fill(api.ENV.get("DEMO_USERNAME", "etudiant"))
         page.locator("#password").fill(api.ENV["DEMO_PASSWORD"])
+        page.locator('[data-tab="people"]').click()
         page.locator("#participant").fill(pid)
         page.locator("#read").click()
         expect(page.locator("#output")).to_contain_text("INVITE", timeout=15000)
@@ -90,7 +91,16 @@ def main():
         grafana.screenshot(path=str(OUTPUT / "grafana-dashboard.png"), full_page=True)
         coverage = ROOT / "microservices" / "role-service" / "target" / "site" / "jacoco" / "index.html"
         capture("jacoco-role-service", coverage.resolve().as_uri())
+        aggregate = ROOT / "microservices/coverage-report/target/site/jacoco-aggregate/index.html"
+        capture("jacoco-platform", aggregate.resolve().as_uri())
         browser.close()
+    platform = json.loads((api.ROOT / ".local/browser-verification.json").read_text(encoding="utf-8"))
+    if platform.get("status") != "PASSED":
+        raise RuntimeError("Complete real platform browser verification before publishing captures")
+    for shot in platform["screenshots"]:
+        if hashlib.sha256((OUTPUT / (shot["page"] + ".png")).read_bytes()).hexdigest() != shot["sha256"]:
+            raise RuntimeError("Platform screenshot changed after browser verification")
+        results.append(shot)
     for result in results:
         result["sha256"] = hashlib.sha256((OUTPUT / (result["page"] + ".png")).read_bytes()).hexdigest()
     (OUTPUT / "index.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

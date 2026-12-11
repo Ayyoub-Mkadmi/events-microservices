@@ -27,6 +27,7 @@ def main():
             with page.expect_response(lambda r: r.request.method==method and r.url.split("?")[0].endswith("/api"+path),timeout=60000) as pending:
                 page.locator(selector).click()
             res=pending.value;check(name,res.status==expected,{"httpStatus":res.status})
+            expect(page.locator(selector)).to_be_enabled(timeout=60000)
             raw=res.text()
             return json.loads(raw) if raw.strip() else None
         page.locator('[data-tab="people"]').click()
@@ -97,7 +98,8 @@ def main():
         snapshot=action("Persist statistics from browser","#dashboardSnapshot","/statistics/snapshots")
         fixture["snapshotId"]=snapshot["id"]
         expect(page.locator("#dashboardSource")).to_contain_text("Relevé enregistré")
-        expect(page.locator("#snapshotRows")).to_contain_text("8,50",timeout=10000) if snapshot["reservedCost"]==8.5 else None
+        formatted=page.evaluate("v => new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)",snapshot["reservedCost"])
+        expect(page.locator("#snapshotRows")).to_contain_text(formatted,timeout=10000)
         check("Saved statistics reflect all active reservations",snapshot["reservedCost"]>=8.5)
         shot("platform-dashboard","dashboard")
         page.locator('[data-tab="architecture"]').click()
