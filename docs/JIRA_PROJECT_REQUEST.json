@@ -1,5 +1,5 @@
 {
-  "status": "EXPANDED_DELIVERY_IN_PROGRESS",
+  "status": "COMPLETED_AND_VERIFIED",
   "project": {
     "name": "My Kanban Project",
     "preferredKey": "EVMS",
@@ -127,7 +127,7 @@
       "key": "KAN-12",
       "id": "10011",
       "summary": "Application complète de gestion événementielle distribuée",
-      "status": "In Progress",
+      "status": "Done",
       "parent": null,
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12",
       "issueType": "Epic"
@@ -181,7 +181,7 @@
       "key": "KAN-18",
       "id": "10017",
       "summary": "Validation élargie, monitoring et preuves de soutenance",
-      "status": "In Progress",
+      "status": "Done",
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
       "issueType": "Task"

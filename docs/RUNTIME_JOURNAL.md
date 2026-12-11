@@ -1,5 +1,12 @@
 # Journal de validation réelle — 11 décembre 2026
 
+## Clôture de l'extension
+
+Les preuves complètes et le support de 28 slides sont publiés au commit 75c2f0b.
+La lecture finale Jira confirme dix-huit éléments Done : deux epics et seize
+tâches, avec dix-huit liens GitHub natifs vérifiés. Les corrections finales
+documentaires n'altèrent pas les dix JAR ni les preuves d'exécution.
+
 ## Extension demandée après comparaison
 
 Validation conteneur élargie réussie : 42 contrôles initiaux, 18 pannes/persistance

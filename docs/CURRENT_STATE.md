@@ -4,7 +4,7 @@ Dépôt : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
 Branche : feat/participant-roles-microservices ; aucune réécriture.
 Base initiale exacte : de7dfdae59987cab76d18946bd8be8cd9cc3e1ff.
-PR initiale fusionnée : #1. PR de l'extension : #2, publication finale en cours.
+PR initiale fusionnée : #1. PR de l'extension : #2 ; preuves publiées, fusion finale à effectuer.
 
 ## Périmètre élargi et autorisé
 
@@ -37,12 +37,12 @@ et pom.xml reste inchangé ; aucune copie de code tiers.
 ## Traçabilité et clôture
 
 KAN-1 suit le socle initial et KAN-11 la comparaison/historique. KAN-12 suit
-l'extension, avec KAN-13 à KAN-18. KAN-18 et KAN-12 restent en cours jusqu'à
-publication des preuves et support. evidence/jira.json fait foi.
+l'extension, avec KAN-13 à KAN-18. Les dix-huit éléments sont Done, après
+publication des preuves/support et lecture finale des statuts. evidence/jira.json fait foi.
 Les identifiants sont réels ; ne pas recréer de tickets.
 
 Les SHA des dix JAR exécutés correspondent aux artefacts construits, UID 10001.
-Prochaines actions : publier les preuves, clore Jira puis fusionner PR #2 sans squash.
+Prochaine action : fusionner PR #2 sans squash ; preuves publiées et Jira clos.
 Les captures/tests ne doivent pas être annoncés à une date antérieure à leur
 exécution. Le premier échec du vérificateur navigateur concernait le décodage
 d'un 202 sans corps ; la correction n'a pas modifié l'application.

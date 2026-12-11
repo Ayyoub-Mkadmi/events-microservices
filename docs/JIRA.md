@@ -20,13 +20,13 @@ relus dans Jira et conservés dans [jira.json](evidence/jira.json).
 | [KAN-9](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9) | Soutenance française et défense du code | KAN-1 | Done |
 | [KAN-10](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10) | Lier Jira aux commits et vérifier la livraison | KAN-1 | Done |
 | [KAN-11](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-11) | Comparer develop et renforcer la démonstration individuelle | KAN-1 | Done |
-| [KAN-12](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12) | Application complète de gestion événementielle distribuée | — | In Progress |
+| [KAN-12](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12) | Application complète de gestion événementielle distribuée | — | Done |
 | [KAN-13](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-13) | Événements et inscriptions avec capacité protégée | KAN-12 | Done |
 | [KAN-14](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-14) | Catalogue logistique, stocks et réservations | KAN-12 | Done |
 | [KAN-15](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-15) | Avis des participants et règles d’éligibilité | KAN-12 | Done |
 | [KAN-16](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-16) | Statistiques distribuées et snapshots durables | KAN-12 | Done |
 | [KAN-17](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-17) | Interface française unifiée et parcours complets | KAN-12 | Done |
-| [KAN-18](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18) | Validation élargie, monitoring et preuves de soutenance | KAN-12 | In Progress |
+| [KAN-18](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18) | Validation élargie, monitoring et preuves de soutenance | KAN-12 | Done |
 
 L’activité initiale est rétrospective et l’extension a été suivie pendant sa
 réalisation. Aucune date antidatée, aucun historique Git réécrit, aucune durée

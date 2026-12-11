@@ -8,12 +8,12 @@ pas le projet DevOps historique.
 | --- | --- | --- |
 | Config Server | config-server et config-repository versionné | acceptance.json : configuration servie ; observability.json : politique chargée |
 | Eureka | discovery-server | acceptance.json : Gateway, Rôle et deux instances Participant UP ; capture Eureka |
-| Services métiers autonomes | participant-service et role-service | runtime-verification.json : processus/JAR distincts |
+| Services métiers autonomes | Participant, Rôle, Événements, Logistique, Avis et Statistiques | runtime-verification.json : dix processus/JAR, six bases |
 | Gateway : routage et sécurité | routes lb://, Basic Auth local | acceptance.json : 401 anonyme, cycle HTTP authentifié ; tests Gateway |
 | MySQL indépendant par service | six conteneurs, comptes et volumes | failure-scenarios.json : SHOW DATABASES et panne isolée |
 | Communication synchrone REST | RestTemplate instrumenté, transport JDK | acceptance.json : échanges et identifiants des instances |
-| Postman | collection v2.1 et runtime Desktop existant | postman-run.json : 12 requêtes et 12 assertions |
-| Swagger | OpenAPI Springdoc des deux services | observability.json : documents et UI HTTP 200 ; captures |
+| Postman | collection v2.1 et runtime Desktop existant | postman-run.json : 31 requêtes et 34 assertions |
+| Swagger | OpenAPI Springdoc des six services métier | observability.json : documents et UI HTTP 200 ; captures |
 | Zipkin | Micrometer Tracing / Brave et serveur Zipkin | acceptance.json : même trace dans Rôle et Participant ; capture avec traceId |
 | Retry : 3 tentatives / 500 ms | Resilience4j ; aucun retry de statut implicite | acceptance.json : compteur réel = 3, délai 1,156 s pour deux pauses lors du run |
 | Limiteur : 5 requêtes/s | RateLimiter par instance Rôle | acceptance.json : rafale, 5 succès / 7 refus 429 |

@@ -18,7 +18,7 @@ Le cahier des charges d'équipe cité sur Classroom n'est pas disponible.
 Config Server : config-server et config-repository. Eureka : discovery-server.
 API Gateway : gateway. Base indépendante : six services MySQL dans compose.yml.
 Communication : RestTemplate @LoadBalanced. Axon : aggregate, commandes, événements,
-tracking projection et @QueryHandler ; Axon Server prévu en conteneur persistant.
+tracking projection et @QueryHandler ; Axon Server vérifié en conteneur persistant.
 Résilience : configuration centralisée 3 tentatives / 500 ms, 5 appels par seconde,
 circuit breaker et fallback. Timeout lecture : 5 secondes. Zipkin/Micrometer/
 Prometheus/Grafana : dépendances, configuration et vérificateur HTTP.
