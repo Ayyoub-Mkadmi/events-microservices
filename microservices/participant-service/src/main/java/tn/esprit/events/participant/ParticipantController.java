@@ -5,13 +5,17 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.net.URI;
 import java.util.Map;
+import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 import tn.esprit.events.contracts.ParticipantView;
+import tn.esprit.events.contracts.PlatformSummary;
 
 @RestController
 @RequestMapping("/participants")
@@ -26,6 +30,20 @@ public class ParticipantController {
  }
  public record CreateParticipant(@NotBlank @Size(max=100) String nom,
                                  @NotBlank @Size(max=100) String prenom) { }
+ public record ParticipantPage(List<ParticipantView> content, int page, int size,
+                               long totalElements, int totalPages) { }
+ @GetMapping
+ public ParticipantPage list(@RequestParam(defaultValue="") String q,
+     @RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="10") int size) {
+  if (page<0 || size<1 || size>50 || q.length()>100) {
+   throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Pagination ou recherche invalide");
+  }
+  String search=q.strip();
+  var rows=repository.findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(search,search,
+      PageRequest.of(page,size,Sort.by("nom","prenom","id")));
+  return new ParticipantPage(rows.getContent().stream().map(this::view).toList(),page,size,
+      rows.getTotalElements(),rows.getTotalPages());
+ }
  @PostMapping
  public ResponseEntity<ParticipantView> create(@Valid @RequestBody CreateParticipant request) {
   Participant p=repository.save(new Participant(UUID.randomUUID(),request.nom().trim(),request.prenom().trim()));
@@ -48,6 +66,8 @@ public class ParticipantController {
  }
  @GetMapping("/instance")
  public Map<String,String> instance() { return Map.of("instanceId",instanceId); }
+ @GetMapping("/summary")
+ public PlatformSummary summary() { return PlatformSummary.participants(repository.count()); }
  private ParticipantView view(Participant p) {
   return new ParticipantView(p.getId(),p.getNom(),p.getPrenom(),instanceId);
  }

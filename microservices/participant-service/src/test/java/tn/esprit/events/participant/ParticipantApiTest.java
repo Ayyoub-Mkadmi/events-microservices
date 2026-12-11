@@ -21,6 +21,26 @@ class ParticipantApiTest {
  @Autowired MockMvc mvc;
  @Autowired ObjectMapper mapper;
  @Autowired ParticipantRepository repository;
+ @org.junit.jupiter.api.BeforeEach void clean() { repository.deleteAll(); }
+ @Test void searchesNamesAndPagesWithoutLeakingWildcardMatches() throws Exception {
+  repository.save(new Participant(java.util.UUID.randomUUID(),"Alpha","Amal"));
+  repository.save(new Participant(java.util.UUID.randomUUID(),"Beta","Amal"));
+  repository.save(new Participant(java.util.UUID.randomUUID(),"Gamma","Nour"));
+  mvc.perform(get("/participants?q=amal&size=1&page=0")).andExpect(status().isOk())
+    .andExpect(jsonPath("$.totalElements").value(2)).andExpect(jsonPath("$.content[0].nom").value("Alpha"));
+  mvc.perform(get("/participants?q=amal&size=1&page=1")).andExpect(jsonPath("$.content[0].nom").value("Beta"));
+  mvc.perform(get("/participants?q=%25")).andExpect(jsonPath("$.totalElements").value(0));
+ }
+ @Test void rejectsUnboundedDirectoryRequests() throws Exception {
+  mvc.perform(get("/participants?size=51")).andExpect(status().isBadRequest());
+  mvc.perform(get("/participants?page=-1")).andExpect(status().isBadRequest());
+  mvc.perform(get("/participants").param("q","x".repeat(101))).andExpect(status().isBadRequest());
+ }
+ @Test void summaryCountsOwnedParticipants() throws Exception {
+  repository.save(new Participant(java.util.UUID.randomUUID(),"Ben Ali","Amal"));
+  mvc.perform(get("/participants/summary")).andExpect(status().isOk())
+    .andExpect(jsonPath("$.participants").value(1));
+ }
  @Test void createsAndReadsFromDatabase() throws Exception {
   String json=mvc.perform(post("/participants").contentType("application/json")
     .content("{\"nom\":\"Ben Ali\",\"prenom\":\"Amal\"}"))

@@ -47,6 +47,14 @@ class RoleCqrsIntegrationTest {
    RoleView view=queries.query(new FindRole(id),RoleView.class).get();
    assertThat(view.tache()).isNull(); assertThat(view.revision()).isEqualTo(2);
   });
+  mvc.perform(get("/queries/roles/"+id+"/history"))
+    .andExpect(status().isOk()).andExpect(jsonPath("$.content.length()").value(3))
+    .andExpect(jsonPath("$.content[0].type").value("RoleRegistered"))
+    .andExpect(jsonPath("$.content[1].tache").value("SERVEUR"))
+    .andExpect(jsonPath("$.content[2].type").value("RoleCleared"));
+  mvc.perform(get("/queries/roles/"+id+"/history?after=0&size=1"))
+    .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].sequence").value(1))
+    .andExpect(jsonPath("$.hasMore").value(true)).andExpect(jsonPath("$.nextAfter").value(1));
  }
  @Test void missingAggregateIsReportedAs404() throws Exception {
   mvc.perform(put("/commands/roles/"+UUID.randomUUID()).contentType("application/json")
