@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: events-services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - gateway:18080
+          - participant-1:18081
+          - participant-2:18081
+          - role-service:18083
+          - config-server:18888
+          - discovery-server:18761

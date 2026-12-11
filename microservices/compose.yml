@@ -1,0 +1,170 @@
+name: events-microservices
+x-app: &app
+  restart: unless-stopped
+  networks: [events]
+  environment: &common-env
+    JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
+    CONFIG_SERVER_URL: http://config-server:18888
+    EUREKA_URL: http://discovery-server:18761/eureka/
+    ZIPKIN_ENDPOINT: http://zipkin:9411/api/v2/spans
+  depends_on:
+    config-server:
+      condition: service_started
+    discovery-server:
+      condition: service_started
+services:
+  config-server:
+    <<: *app
+    build:
+      context: .
+      args: {MODULE: config-server}
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m
+      CONFIG_REPOSITORY: file:/config-repository
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Generate .env first}
+      DEMO_USERNAME: ${DEMO_USERNAME:-etudiant}
+      PARTICIPANT_DB_PASSWORD: ${PARTICIPANT_DB_PASSWORD:?Generate .env first}
+      ROLE_DB_PASSWORD: ${ROLE_DB_PASSWORD:?Generate .env first}
+    volumes: ["./config-repository:/config-repository:ro"]
+    ports: ["127.0.0.1:18888:18888"]
+    depends_on: {}
+  discovery-server:
+    <<: *app
+    build:
+      context: .
+      args: {MODULE: discovery-server}
+    ports: ["127.0.0.1:18761:18761"]
+    depends_on: {}
+  gateway:
+    <<: *app
+    build:
+      context: .
+      args: {MODULE: gateway}
+    ports: ["127.0.0.1:18080:18080"]
+    environment:
+      <<: *common-env
+      DEMO_PASSWORD: ${DEMO_PASSWORD}
+      DEMO_USERNAME: ${DEMO_USERNAME:-etudiant}
+  participant-db:
+    image: mysql:8.0.42
+    networks: [events]
+    environment:
+      MYSQL_DATABASE: participants
+      MYSQL_USER: participants
+      MYSQL_PASSWORD: ${PARTICIPANT_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${PARTICIPANT_DB_ROOT_PASSWORD}
+    volumes: ["participants-data:/var/lib/mysql"]
+    ports: ["127.0.0.1:13316:3306"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u$$MYSQL_USER -D participants -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  role-db:
+    image: mysql:8.0.42
+    networks: [events]
+    environment:
+      MYSQL_DATABASE: roles
+      MYSQL_USER: roles
+      MYSQL_PASSWORD: ${ROLE_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${ROLE_DB_ROOT_PASSWORD}
+    volumes: ["roles-data:/var/lib/mysql"]
+    ports: ["127.0.0.1:13317:3306"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u$$MYSQL_USER -D roles -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  participant-1:
+    <<: *app
+    build:
+      context: .
+      args: {MODULE: participant-service}
+    environment: &participant-env
+      <<: *common-env
+      PARTICIPANT_DB_URL: jdbc:mysql://participant-db:3306/participants
+      PARTICIPANT_DB_PASSWORD: ${PARTICIPANT_DB_PASSWORD}
+      INSTANCE_ID: participant-1
+      DEMO_FAULTS_ENABLED: "true"
+    ports: ["127.0.0.1:18081:18081"]
+    depends_on:
+      config-server: {condition: service_started}
+      discovery-server: {condition: service_started}
+      participant-db: {condition: service_healthy}
+  participant-2:
+    <<: *app
+    build:
+      context: .
+      args: {MODULE: participant-service}
+    environment:
+      <<: *participant-env
+      INSTANCE_ID: participant-2
+    depends_on:
+      config-server: {condition: service_started}
+      discovery-server: {condition: service_started}
+      participant-db: {condition: service_healthy}
+    ports: ["127.0.0.1:18082:18081"]
+  role-service:
+    <<: *app
+    build:
+      context: .
+      args: {MODULE: role-service}
+    environment:
+      <<: *common-env
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx384m
+      ROLE_DB_URL: jdbc:mysql://role-db:3306/roles
+      ROLE_DB_PASSWORD: ${ROLE_DB_PASSWORD}
+      AXON_SERVER: axon-server:8124
+      PARTICIPANT_BASE_URL: ${PARTICIPANT_BASE_URL:-http://participant-service}
+      DEMO_FAULTS_ENABLED: "true"
+    ports: ["127.0.0.1:18083:18083"]
+    depends_on:
+      config-server: {condition: service_started}
+      discovery-server: {condition: service_started}
+      role-db: {condition: service_healthy}
+      axon-server: {condition: service_started}
+  axon-server:
+    image: axoniq/axonserver:2024.2.4
+    networks: [events]
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      AXONIQ_AXONSERVER_NAME: events-axon
+      AXONIQ_AXONSERVER_HOSTNAME: axon-server
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx512m
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+      - axon-config:/axonserver/config
+    ports: ["127.0.0.1:18024:8024","127.0.0.1:18124:8124"]
+  zipkin:
+    image: openzipkin/zipkin:3.5.1
+    networks: [events]
+    ports: ["127.0.0.1:19411:9411"]
+  prometheus:
+    image: prom/prometheus:v3.3.0
+    networks: [events]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:19091:9090"]
+  grafana:
+    image: grafana/grafana:11.6.1
+    networks: [events]
+    environment:
+      GF_SECURITY_ADMIN_USER: etudiant
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:13001:3000"]
+networks:
+  events: {}
+volumes:
+  participants-data: {}
+  roles-data: {}
+  axon-data: {}
+  axon-events: {}
+  axon-config: {}
+  prometheus-data: {}
+  grafana-data: {}
