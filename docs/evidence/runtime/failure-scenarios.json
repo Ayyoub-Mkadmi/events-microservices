@@ -1,0 +1,111 @@
+{
+  "timestamp": "2026-12-11T16:59:26.710398+00:00",
+  "checks": [
+    {
+      "name": "participant-db account has isolated business database",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "role-db account has isolated business database",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Failure scenario participant created",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Failure scenario aggregate created",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Initial assignment accepted",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Real MySQL outage triggers honest fallback",
+      "passed": true,
+      "details": {
+        "elapsedSeconds": 16.016
+      }
+    },
+    {
+      "name": "MySQL outage blocks dependent command",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Independent role database remains readable without participant DB",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "JDBC dependency recovers without data loss",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Incorrect service URL triggers network fallback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Correct service URL restores synchronous calls",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Role and projection revision survive service recreation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Event-sourced aggregate accepts command after recreation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Both business-service instances offline trigger fallback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Business service outage recovers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Discovery removes stopped instance and surviving instance serves calls",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Axon event journal survives server restart and accepts subsequent command",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Projection agrees with persistent Axon event history",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "databaseVisibility": {
+    "participant-db": [
+      "information_schema",
+      "participants",
+      "performance_schema"
+    ],
+    "role-db": [
+      "information_schema",
+      "performance_schema",
+      "roles"
+    ]
+  },
+  "participantId": "0b594ca5-70cb-42c4-8abe-ed4a7a132593",
+  "status": "PASSED"
+}

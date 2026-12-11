@@ -87,3 +87,16 @@ ou ticket n'est annoncé créé à ce jalon. L'autorisation reste acquise.
 La connexion Primary dispose bien de scopes Jira lecture/écriture ; aucune nouvelle
 autorisation de compte n'est nécessaire. Le blocage porte sur les outils absents
 de la session, pas sur un refus ou un mot de passe manquant.
+
+## Pannes physiques et persistance réussies
+
+18 contrôles réussis, avec restauration systématique des services : comptes SQL
+isolés, arrêt MySQL Participant, commandes bloquées, projection Rôle toujours
+lisible, restauration JDBC, URL interservice inexistante puis corrigée, rôle et
+revision conservés à la recréation du service, nouvelle commande sur l'aggregate
+reconstitué, arrêt des deux instances Participant, récupération, service rendu par
+l'instance restante pendant l'arrêt de l'autre, puis redémarrage Axon Server.
+Le journal a survécu et une commande suivante a produit INVITE, revision 3.
+Le test d'instance restante observe le service rendu ; il ne mesure pas un délai
+garanti d'éviction dans les caches Eureka. Les caches sont explicitement documentés.
+Preuve : evidence/runtime/failure-scenarios.json. Aucun volume supprimé.
