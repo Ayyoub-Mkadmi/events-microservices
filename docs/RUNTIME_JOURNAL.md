@@ -222,3 +222,13 @@ Après publication du support validé de 32 slides au commit e30ad63, KAN-20
 puis KAN-12 sont passés Done. La recherche Jira complète confirme vingt éléments
 Done et vingt liens GitHub natifs. Capture finale de la liste revue sans popup
 ni carte de profil ; ajout au support final de 33 slides en cours.
+
+## 12 décembre 2026 — excellence livrée
+
+PR #3 fusionnée sans réécriture : e2c64f8a39451f7a41af93f76bf459f2c52edee9.
+Arbre main identique à la livraison vérifiée. Support 33 slides/pages validé,
+vingt captures authentiques, vingt éléments Jira Done et vingt liens natifs.
+Sonar gate strict OK, zéro constat ouvert et zéro avertissement. Application
+restaurée, dix instances saines ; Sonar arrêté dans son mode dédié, volumes
+conservés. Les identifiants restent hors Git ; code initial préservé.
+Reçu final : evidence/delivery.json.

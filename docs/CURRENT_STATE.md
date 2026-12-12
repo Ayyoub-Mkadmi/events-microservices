@@ -1,15 +1,16 @@
-# État de reprise — Agora, 11 décembre 2026
+# État de reprise — Agora, 12 décembre 2026
 
 Excellence validée le 12 décembre 2026 : SonarQube, captures Jira authentiques,
 présentation française et régressions applicatives. Les vingt éléments Jira sont
 Done après publication des preuves ; les vingt liens GitHub natifs sont vérifiés.
-PR #3 : publication de la capture de clôture et fusion finale en cours.
+PR #3 fusionnée : e2c64f8a39451f7a41af93f76bf459f2c52edee9.
+Support final de 33 slides/pages et vingt captures publié sur main.
 
 Dépôt : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
 Branche : feat/participant-roles-microservices ; aucune réécriture.
 Base initiale exacte : de7dfdae59987cab76d18946bd8be8cd9cc3e1ff.
-PR initiale #1 et extension #2 fusionnées ; main contient la livraison complète.
+PR initiale #1, extension #2 et excellence #3 fusionnées ; main contient la livraison complète.
 Fusion de l’extension : d64ab198a4fbc2719033dfd9877c2986a748b32d.
 
 ## Périmètre élargi et autorisé
@@ -50,8 +51,8 @@ publication des preuves/support et lecture finale des statuts. evidence/jira.jso
 Les identifiants sont réels ; ne pas recréer de tickets.
 
 Les SHA des dix JAR exécutés correspondent aux artefacts construits, UID 10001.
-Livraison applicative initiale sur main ; excellence publiée sur la branche, fusion #3 en cours.
-Reçu de publication : evidence/delivery.json. Dernière action : publier le support avec la capture de clôture puis fusionner #3.
+Livraison complète et excellence sur main ; preuves, support et Jira publiés.
+Reçu de publication : evidence/delivery.json. Aucune tâche technique restante dans le périmètre livré.
 Les captures/tests ne doivent pas être annoncés à une date antérieure à leur
 exécution. Le premier échec du vérificateur navigateur concernait le décodage
 d'un 202 sans corps ; la correction n'a pas modifié l'application.

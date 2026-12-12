@@ -1,11 +1,11 @@
 {
-  "pr": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/2",
-  "featureCommit": "771c0779ebefb41572723f232c5be0828b94203e",
-  "mergeCommit": "d64ab198a4fbc2719033dfd9877c2986a748b32d",
+  "pr": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/3",
+  "featureCommit": "918ce008292880ff7e857c5ba0edecea0187d0ca",
+  "mergeCommit": "e2c64f8a39451f7a41af93f76bf459f2c52edee9",
   "mainTreeMatchesDeliveredTree": true,
   "method": "merge",
   "historyRewritten": false,
-  "jiraVerifiedDoneItems": 18,
+  "jiraVerifiedDoneItems": 20,
   "status": "DELIVERED",
   "applicationDomains": 6,
   "applicationInstances": 10,
@@ -21,7 +21,23 @@
     "postmanRequests": 31,
     "postmanAssertions": 34,
     "observabilityChecks": 19,
-    "screenshots": 16,
-    "slides": 28
-  }
+    "screenshots": 20,
+    "slides": 33,
+    "sonarGate": "OK",
+    "sonarOpenFindings": 0,
+    "sonarAnalysisWarnings": 0,
+    "sonarCombinedCoveragePercent": 80.3
+  },
+  "previousPlatformDelivery": {
+    "pr": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/2",
+    "featureCommit": "771c0779ebefb41572723f232c5be0828b94203e",
+    "mergeCommit": "d64ab198a4fbc2719033dfd9877c2986a748b32d"
+  },
+  "timestamp": "2026-12-12T06:22:51.196333+00:00",
+  "sonarSourceCommit": "2ab46e89cffbd50a20adb8906b2dd961d7ead61f",
+  "sonarGate": "OK",
+  "sonarOpenFindings": 0,
+  "sonarWarnings": 0,
+  "screenshots": 20,
+  "slides": 33
 }
