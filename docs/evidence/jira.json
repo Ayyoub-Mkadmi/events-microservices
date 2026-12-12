@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12T06:14:43.674536+00:00",
-  "status": "IN_PROGRESS",
+  "verifiedAt": "2026-12-12T06:18:36.707079+00:00",
+  "status": "PASSED",
   "siteUrl": "https://ayyoubmkadmi3-1781120327650.atlassian.net",
   "projectKey": "KAN",
   "projectName": "My Kanban Project",
@@ -163,7 +163,7 @@
       "key": "KAN-19",
       "id": "10018",
       "summary": "Excellence : analyse SonarQube réelle et corrections vérifiées",
-      "status": "In Progress",
+      "status": "Done",
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19",
       "issueType": "Task"
@@ -172,7 +172,7 @@
       "key": "KAN-20",
       "id": "10019",
       "summary": "Preuves Jira et Sonar intégrées à la présentation française",
-      "status": "In Progress",
+      "status": "Done",
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20",
       "issueType": "Task"
@@ -184,7 +184,7 @@
     "issueCount": 20,
     "taskCount": 18,
     "epicCount": 2,
-    "allDone": false,
+    "allDone": true,
     "allTasksParentVerified": true,
     "nativeGitHubLinksVerified": 20,
     "platformSourceCommit": "a713c4c"
@@ -415,7 +415,7 @@
       "key": "KAN-12",
       "id": "10011",
       "summary": "Application complète de gestion événementielle distribuée",
-      "status": "In Progress",
+      "status": "Done",
       "parent": null,
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12",
       "issueType": "Epic"

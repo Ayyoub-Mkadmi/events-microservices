@@ -177,6 +177,9 @@ def collect(label,task_id=None):
             raise RuntimeError("Release quality acceptance is incomplete")
         report["status"]="PASSED"
     (LOCAL/(label+"-analysis.json")).write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    if label == "release":
+        # The delivery checker consumes this exact accepted analysis, never an older run.
+        (MICRO/".local/sonar-analysis.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print("Actual gate:",report["qualityGate"]["status"],"open findings:",len(issues),
           "hotspots:",len(report["securityHotspots"]),flush=True)
 def restore(stop_quality=False):

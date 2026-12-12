@@ -147,3 +147,30 @@ dans le projet KAN. Chaque tâche contient ses critères d'acceptation et les li
 vers les commits et preuves. Comparer avec evidence/jira.json. Ce suivi a été
 créé rétrospectivement après validation ; les dates Git d'origine sont conservées.
 Le statut Done signifie un travail vérifié, pas une note attribuée par l'enseignant.
+
+
+## Défendre l'excellence et les preuves
+
+**Que prouve le gate Sonar ?** L'analyse Java du commit 2ab46e8 et ses empreintes
+produisent zéro constat ouvert et un gate global strict OK. Il ne garantit pas
+l'absence de tout défaut ; l'édition Community limite l'analyse de sécurité.
+
+**Pourquoi 80,3 % et 85,04 % ?** Sonar combine lignes et conditions de branchement.
+JaCoCo 85,04 % mesure les lignes seules ; Sonar les arrondit à 85,0 %, et les
+branches à 67,5 %. Il ne faut pas comparer ces pourcentages comme la même métrique.
+
+**Pourquoi conserver un gate en échec ?** Il prouve l'itération : 18 constats,
+puis un chemin URI restant, puis zéro. Le chemin est injecté depuis la configuration
+centralisée au lieu d'être masqué. Aucune règle ni source métier n'est exclue.
+
+**Comment montrer Sonar en direct ?** Exécuter quality_sonar.py start : les vingt
+services applicatifs sont mis en pause ; Sonar et PostgreSQL démarrent sur leurs
+propres volumes. Montrer le dashboard local 19000, puis restore --stop-quality
+et wait_ready.py pour revenir à l'application. Ce sont deux modes de démonstration
+adaptés au budget mémoire, pas vingt-deux services simultanés.
+
+**Comment prouver la clôture Jira ?** Les deux epics et dix-huit tâches de KAN
+sont Done après vérification et publication. Les captures Opera sont authentiques ;
+la lecture API complète et vingt liens GitHub natifs sont conservés dans
+[evidence/jira.json](evidence/jira.json). L'extension et l'excellence ont leurs
+propres tickets, commits et dates réelles ; la partie initiale est rétrospective.

@@ -1,6 +1,6 @@
 # Vérifications — 11 décembre 2026
 
-## Résultat actuel de la livraison complète
+## Résultat actuel de la livraison complète — 12 décembre 2026
 
 64 tests Maven/Spring, sans échec, erreur ou test ignoré. Couverture JaCoCo
 agrégée : 85,04 % lignes / 67,55 % branches sur onze modules, sans exclusions.
@@ -13,14 +13,19 @@ construits, UID 10001 ; ports publiés uniquement sur 127.0.0.1.
 Six comptes SQL isolés, persistance des relevés après recréation du service,
 panne MySQL Avis puis récupération et trace à travers cinq services vérifiés.
 
-Seize captures authentiques indexées par URL/date/SHA-256. Le support français
-contient 28 slides/pages, descriptions visibles et zéro texte de notes orateur.
+Vingt captures authentiques indexées par URL/date/SHA-256. Le support français
+contient 33 slides/pages, descriptions visibles et zéro texte de notes orateur.
 Rapports courants : evidence/runtime/ ; présentation : presentation/validation.json.
-Jira : deux epics, seize tâches et dix-huit liens GitHub natifs réels.
+Jira : deux epics, dix-huit tâches et vingt liens GitHub natifs réels.
 
 Le premier essai du vérificateur Edge a échoué en décodant un 202 sans corps :
 défaut du vérificateur corrigé, pas un échec d'écriture. Le run complet a ensuite
 réussi. Les captures attendent aussi la fin des rafraîchissements d'écran.
+
+SonarQube réel : gate strict OK, zéro constat ouvert et zéro avertissement.
+Couverture combinée 80,3 %, lignes 85,0 %, branches 67,5 %.
+Les empreintes des sources sont vérifiées avant génération du support.
+Voir EXCELLENCE.md et evidence/sonar/release.json.
 
 Les sections suivantes conservent les étapes historiques du diagnostic.
 

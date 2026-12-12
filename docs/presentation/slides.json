@@ -140,6 +140,11 @@
     "description": "Capture authentique de KAN-18 dans Opera : statut Done, epic parent et lien GitHub natif.\n\nLes identifiants et les dates proviennent du projet réel KAN.\n\nLes preuves de clôture finale sont conservées dans docs/evidence/jira.json."
   },
   {
+    "title": "Jira : vérification de la clôture",
+    "image": "docs/evidence/screenshots/jira-final-board.png",
+    "description": "Vue réelle du projet KAN après validation et publication.\n\nVingt éléments : deux epics et dix-huit tâches, tous Done.\n\nLa lecture API paginée et les liens GitHub complètent la capture visible."
+  },
+  {
     "title": "Rejouer la démonstration sur cette machine",
     "description": "Mode application : vingt conteneurs, interface sur localhost:18080.\n\nMode qualité séparé : SonarQube et PostgreSQL dédiés sur localhost:19000 ; les services applicatifs sont temporairement arrêtés puis restaurés sans effacer leurs volumes.\n\nCette séparation respecte les 7,38 Gio disponibles dans Docker. Sonar Community analyse le Java ; les parcours frontend sont vérifiés dans Edge."
   }

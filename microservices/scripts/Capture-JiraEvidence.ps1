@@ -1,4 +1,4 @@
-param([string]$PageUrl='', [string]$OutputName='jira-board', [switch]$ExistingJiraTab, [switch]$ScrollToBottom)
+param([string]$PageUrl='', [string]$OutputName='jira-board', [switch]$ExistingJiraTab, [switch]$ScrollToBottom, [switch]$DismissReviewedSearchTour)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -57,6 +57,7 @@ if($jiraPageTitle.ToString() -notmatch 'Jira|Kanban|KAN-\d+') {
 }
 [Windows.Forms.SendKeys]::SendWait('{F11}')
 try {
+ Start-Sleep -Seconds 6
  [void][JiraEvidenceWindow]::SetCursorPos(1000,110)
  [JiraEvidenceWindow]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
  [JiraEvidenceWindow]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
@@ -67,10 +68,22 @@ try {
   $jiraInvoke=$null
   if($jiraTour.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern,[ref]$jiraInvoke)) { $jiraInvoke.Invoke() }
  }
+ if($DismissReviewedSearchTour) {
+  # Explicit operator option for the Got it button visually reviewed at 1920x1080.
+  if($PageUrl -notmatch '/issues/' -or [Windows.Forms.Screen]::PrimaryScreen.Bounds.Width -ne 1920) { throw 'Reviewed tour coordinates do not match this page/display.' }
+  [void][JiraEvidenceWindow]::SetCursorPos(1568,498)
+  [JiraEvidenceWindow]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+  [JiraEvidenceWindow]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+  Start-Sleep -Seconds 2
+ }
  if($ScrollToBottom) {
   [void][JiraEvidenceWindow]::SetCursorPos(1200,800)
   [JiraEvidenceWindow]::mouse_event(2048,0,0,4294966336,[UIntPtr]::Zero)
  }
+ # Leave the pointer on empty header space so assignee hover cards stay closed.
+ [void][JiraEvidenceWindow]::SetCursorPos(1000,110)
+ [JiraEvidenceWindow]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+ [JiraEvidenceWindow]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
  Start-Sleep -Seconds 5
  if([JiraEvidenceWindow]::GetForegroundWindow() -ne $jiraWindow){throw 'Browser focus lost before capture.'}
  $jiraBounds=New-Object JiraEvidenceWindow+Rect

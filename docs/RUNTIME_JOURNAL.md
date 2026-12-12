@@ -215,3 +215,10 @@ zéro avertissement. 80,3 % de couverture combinée ; baseline et itération en
 échec conservées. Régression API 42, Edge 27, Postman 31/34 et observabilité 19
 réussie après les corrections. Captures authentiques Sonar global et Jira KAN-18
 Done avec lien GitHub revues visuellement. Support final en cours de publication.
+
+## 12 décembre 2026 — clôture Jira réelle
+
+Après publication du support validé de 32 slides au commit e30ad63, KAN-20
+puis KAN-12 sont passés Done. La recherche Jira complète confirme vingt éléments
+Done et vingt liens GitHub natifs. Capture finale de la liste revue sans popup
+ni carte de profil ; ajout au support final de 33 slides en cours.

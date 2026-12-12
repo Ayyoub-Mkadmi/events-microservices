@@ -1,11 +1,9 @@
 # État de reprise — Agora, 11 décembre 2026
 
-Excellence supplémentaire en cours, demandée explicitement le 12 décembre :
-SonarQube et captures Jira réelles dans la présentation. Voir EXCELLENCE.md.
-KAN-19 et KAN-20 sont In Progress ; KAN-12 est rouvert pendant ce travail.
-Sonar est validé ; API 42, Edge 27, Postman 31/34 et observabilité 19 repassés
-après correction. Captures Sonar global et ticket Jira Done revues visuellement.
-Intégration et publication du support final en cours.
+Excellence validée le 12 décembre 2026 : SonarQube, captures Jira authentiques,
+présentation française et régressions applicatives. Les vingt éléments Jira sont
+Done après publication des preuves ; les vingt liens GitHub natifs sont vérifiés.
+PR #3 : publication de la capture de clôture et fusion finale en cours.
 
 Dépôt : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
@@ -36,10 +34,10 @@ et pom.xml reste inchangé ; aucune copie de code tiers.
 - Vingt conteneurs, dix instances applicatives et six bases autonomes.
 - Données universitaires réelles : six participants, trois événements, neuf
   inscriptions, quatre ressources, six réservations et quatre avis de démonstration.
-- Seize captures authentiques avec URL, date et SHA-256.
+- Vingt captures authentiques avec URL, date et SHA-256.
 - Interface française complète : http://localhost:18080 ; utilisateur etudiant.
   Secrets uniquement dans microservices/.env ignoré.
-- Présentation élargie validée : 28 slides/pages, descriptions visibles, aucune note orateur.
+- Présentation élargie validée : 33 slides/pages, descriptions visibles, aucune note orateur.
 - SonarQube réel : gate strict OK, zéro constat ouvert, zéro avertissement.
   Couverture combinée 80,3 %, lignes 85,0 %, branches 67,5 % ; preuve du commit 2ab46e8.
   Mode qualité séparé pour respecter le budget mémoire Docker. Voir EXCELLENCE.md.
@@ -47,13 +45,13 @@ et pom.xml reste inchangé ; aucune copie de code tiers.
 ## Traçabilité et clôture
 
 KAN-1 suit le socle initial et KAN-11 la comparaison/historique. KAN-12 suit
-l'extension, avec KAN-13 à KAN-18. Les dix-huit éléments sont Done, après
+l'extension, avec KAN-13 à KAN-20. Les vingt éléments sont Done, après
 publication des preuves/support et lecture finale des statuts. evidence/jira.json fait foi.
 Les identifiants sont réels ; ne pas recréer de tickets.
 
 Les SHA des dix JAR exécutés correspondent aux artefacts construits, UID 10001.
-Livraison terminée : main, preuves, support et Jira sont publiés.
-Reçu de publication : evidence/delivery.json. Aucune action technique en attente.
+Livraison applicative initiale sur main ; excellence publiée sur la branche, fusion #3 en cours.
+Reçu de publication : evidence/delivery.json. Dernière action : publier le support avec la capture de clôture puis fusionner #3.
 Les captures/tests ne doivent pas être annoncés à une date antérieure à leur
 exécution. Le premier échec du vérificateur navigateur concernait le décodage
 d'un 202 sans corps ; la correction n'a pas modifié l'application.

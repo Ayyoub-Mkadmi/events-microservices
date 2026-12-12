@@ -10,12 +10,12 @@ KAN-8,"Traces, métriques et dashboard Grafana",Task,Done,KAN-1,https://ayyoubmk
 KAN-9,Soutenance française et défense du code,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-9
 KAN-10,Lier Jira aux commits et vérifier la livraison,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-10
 KAN-11,Comparer develop et renforcer la démonstration individuelle,Task,Done,KAN-1,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-11
-KAN-12,Application complète de gestion événementielle distribuée,Epic,In Progress,,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12
+KAN-12,Application complète de gestion événementielle distribuée,Epic,Done,,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12
 KAN-13,Événements et inscriptions avec capacité protégée,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-13
 KAN-14,"Catalogue logistique, stocks et réservations",Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-14
 KAN-15,Avis des participants et règles d’éligibilité,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-15
 KAN-16,Statistiques distribuées et snapshots durables,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-16
 KAN-17,Interface française unifiée et parcours complets,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-17
 KAN-18,"Validation élargie, monitoring et preuves de soutenance",Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18
-KAN-19,Excellence : analyse SonarQube réelle et corrections vérifiées,Task,In Progress,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19
-KAN-20,Preuves Jira et Sonar intégrées à la présentation française,Task,In Progress,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20
+KAN-19,Excellence : analyse SonarQube réelle et corrections vérifiées,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19
+KAN-20,Preuves Jira et Sonar intégrées à la présentation française,Task,Done,KAN-12,https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20
