@@ -1,5 +1,10 @@
 # État de reprise — Agora, 11 décembre 2026
 
+Excellence supplémentaire en cours, demandée explicitement le 12 décembre :
+SonarQube et captures Jira réelles dans la présentation. Voir EXCELLENCE.md.
+KAN-19 et KAN-20 sont In Progress ; KAN-12 est rouvert pendant ce travail.
+Les chiffres de livraison ci-dessous restent les résultats déjà vérifiés.
+
 Dépôt : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
 Branche : feat/participant-roles-microservices ; aucune réécriture.

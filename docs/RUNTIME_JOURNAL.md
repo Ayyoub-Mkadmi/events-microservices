@@ -1,5 +1,24 @@
 # Journal de validation réelle — 11 décembre 2026
 
+## Excellence demandée le 12 décembre
+
+Premier démarrage qualité : le moteur Docker a retourné HTTP 500 avant tout
+résultat d'analyse. Aucun succès Sonar n'est annoncé. Reprise de Docker Desktop
+et restauration de la pile applicative à vérifier, puis analyse séparée avec
+application temporairement arrêtée pour réduire la contention. Toutes les
+données restent dans leurs volumes ; aucun seuil de qualité modifié.
+
+SonarQube n'était pas installé. L'utilisateur demande explicitement SonarQube,
+Jira et frontend avec preuves ; préparation d'une instance locale isolée.
+Image officielle community identifiée par manifest linux/amd64
+3716d75ab09e213b7147a5cf672e6a47e754aa9d10bcd4f30c6a6af24c1687ac.
+Le pull Docker a rencontré un timeout TLS ; téléchargement vérifié en reprise
+via miroir public, sans modification du daemon ou du DNS partagé.
+Capture Jira authentique obtenue dans Opera signé, vérifiée visuellement ;
+vue de travail avant clôture, à refaire une fois les tâches terminées.
+Une capture de mauvais onglet a été immédiatement rejetée et supprimée.
+Aucune capture non vérifiée n'est publiée comme preuve Jira.
+
 ## Clôture de l'extension
 
 Les preuves complètes et le support de 28 slides sont publiés au commit 75c2f0b.
