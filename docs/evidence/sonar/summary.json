@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-12T06:07:25.829865+00:00",
+  "status": "PASSED",
+  "sourceCommit": "2ab46e89cffbd50a20adb8906b2dd961d7ead61f",
+  "sourceJavaSha256": "70466d4b4d67a1c4b8c4ee2c7e502098df1a9fcd805f53efc882fce919de3ed8",
+  "baselineOpenFindings": 18,
+  "intermediateStrictGate": "ERROR: one remaining S1075 finding",
+  "finalOpenFindings": 0,
+  "finalGate": "OK",
+  "analysisWarnings": 0,
+  "scope": "Java application and test sources in the eleven Maven code modules; frontend validated separately in Edge",
+  "combinedCoverage": 80.3,
+  "lineCoverage": 85.0,
+  "branchCoverage": 67.5,
+  "defaultGateModified": false,
+  "rulesDisabled": false,
+  "issuesAcceptedOrSuppressed": false,
+  "qualityMode": "Separate local quality mode; stop quality containers before restoring the twenty-container application on this Docker memory budget"
+}

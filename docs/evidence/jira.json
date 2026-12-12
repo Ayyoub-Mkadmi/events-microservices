@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-11T22:57:35.872796+00:00",
+  "verifiedAt": "2026-12-12T06:18:36.707079+00:00",
   "status": "PASSED",
   "siteUrl": "https://ayyoubmkadmi3-1781120327650.atlassian.net",
   "projectKey": "KAN",
@@ -158,17 +158,35 @@
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
       "issueType": "Task"
+    },
+    {
+      "key": "KAN-19",
+      "id": "10018",
+      "summary": "Excellence : analyse SonarQube réelle et corrections vérifiées",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-20",
+      "id": "10019",
+      "summary": "Preuves Jira et Sonar intégrées à la présentation française",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20",
+      "issueType": "Task"
     }
   ],
   "retrospective": true,
   "backdated": false,
   "verification": {
-    "issueCount": 18,
-    "taskCount": 16,
+    "issueCount": 20,
+    "taskCount": 18,
     "epicCount": 2,
     "allDone": true,
     "allTasksParentVerified": true,
-    "nativeGitHubLinksVerified": 18,
+    "nativeGitHubLinksVerified": 20,
     "platformSourceCommit": "a713c4c"
   },
   "nativeGitHubLinks": [
@@ -369,6 +387,18 @@
           "relationship": "implemented by"
         }
       ]
+    },
+    {
+      "key": "KAN-19",
+      "id": "10018",
+      "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/2ab46e89cffbd50a20adb8906b2dd961d7ead61f",
+      "verified": true
+    },
+    {
+      "key": "KAN-20",
+      "id": "10019",
+      "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/3",
+      "verified": true
     }
   ],
   "epics": [

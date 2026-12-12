@@ -27,7 +27,7 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def main(image, blob_host="registry-1.docker.io"):
+def main(image, blob_host="registry-1.docker.io", manifest_digest=None):
     repository, tag = image.rsplit(":", 1)
     repository = repository if "/" in repository else "library/" + repository
     cache = ROOT / ".local" / "image-cache" / repository.replace("/", "_") / tag
@@ -55,7 +55,9 @@ def main(image, blob_host="registry-1.docker.io"):
         raw = read_url(req)
         return json.loads(raw), "sha256:" + hashlib.sha256(raw).hexdigest()
 
-    manifest, source_digest = metadata(tag)
+    manifest, source_digest = metadata(manifest_digest or tag)
+    if manifest_digest and source_digest != manifest_digest:
+        raise RuntimeError("Requested immutable manifest digest mismatch")
     if "manifests" in manifest:
         candidates = [entry for entry in manifest["manifests"]
                       if entry.get("platform", {}).get("os") == "linux"
@@ -174,5 +176,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("image", help="Public Docker Hub image:tag")
     parser.add_argument("--blob-host", choices=["registry-1.docker.io", "mirror.gcr.io"], default="registry-1.docker.io")
+    parser.add_argument("--manifest-digest", help="Optional immutable manifest reference instead of the moving tag")
     args = parser.parse_args()
-    main(args.image, args.blob_host)
+    main(args.image, args.blob_host, args.manifest_digest)

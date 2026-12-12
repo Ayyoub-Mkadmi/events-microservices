@@ -1,0 +1,44 @@
+[
+  {
+    "page": "sonar-release",
+    "url": "http://127.0.0.1:19000/summary/overall?id=agora-microservices",
+    "capturedAt": "2026-12-12T06:12:53.304728+00:00",
+    "sha256": "b737a15eb1898fed0ff92e1fbb442d13659e8e9b1f78fbd4cfcc470744f82216",
+    "analysisId": "a3814eef-37b6-4e43-b062-e514570be38e",
+    "qualityGate": "OK",
+    "authenticBrowserCapture": true,
+    "reviewStatus": "VISUALLY_REVIEWED"
+  },
+  {
+    "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
+    "authenticBrowserCapture": true,
+    "windowTitle": "[KAN-18] Validation élargie, monitoring et preuves de soutenance - Jira - Opera",
+    "reviewStatus": "VISUALLY_REVIEWED",
+    "capturedAt": "2026-12-12T06:10:52.1705453Z",
+    "page": "jira-linked-done",
+    "sha256": "a6692a2c6b2ef12cd90a94ff6da84d56fa1debdb56fd7ea3a56a5b0571e7564e",
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "page": "sonar-baseline",
+    "url": "http://127.0.0.1:19000/summary/overall?id=agora-microservices",
+    "capturedAt": "2026-12-12T00:01:16.297320+00:00",
+    "sha256": "3e6408df8d7d055b6b76f3f653105533d3f73c2e989f4a54eac39290807b9711",
+    "analysisId": "63268f8a-4b1e-4c49-816a-bf1b06bc7911",
+    "qualityGate": "OK",
+    "authenticBrowserCapture": true,
+    "reviewStatus": "VISUALLY_REVIEWED"
+  },
+  {
+    "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/issues/?jql=project%20%3D%20KAN%20ORDER%20BY%20key%20ASC",
+    "authenticBrowserCapture": true,
+    "windowTitle": "Work item search - Jira - Opera",
+    "reviewStatus": "VISUALLY_REVIEWED",
+    "capturedAt": "2026-12-12T06:20:19.7118537Z",
+    "page": "jira-final-board",
+    "sha256": "78ac5dcc30bf5850a706ff3e3c89aeeba1bb3c3103f134e4dda422af77c86974",
+    "width": 1920,
+    "height": 1080
+  }
+]

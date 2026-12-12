@@ -49,7 +49,7 @@ def main():
                 assert x0>=-2 and y0>=-2 and x1<=page.rect.width+2 and y1<=page.rect.height+2,"PDF text outside page"
     previews=ROOT.parents[1]/".local/presentation-preview"
     previews.mkdir(parents=True,exist_ok=True)
-    for index in [0,2,6,12,16,19]:
+    for index in sorted(set([0,2,6,12,16,19] + list(range(28,len(document))))):
         if index<len(document):
             document[index].get_pixmap(matrix=fitz.Matrix(1.2,1.2)).save(previews/(f"slide-{index+1:02}.png"))
     report={"timestamp":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"PASSED",

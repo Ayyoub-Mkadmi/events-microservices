@@ -57,7 +57,7 @@ public class ParticipantController {
     case "unavailable" -> throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Demonstration fault");
     case "slow" -> Thread.sleep(6000);
     case "corrupt" -> { return new ParticipantView(null,"","",instanceId); }
-    case "none" -> { }
+    case "none" -> { /* Normal request: deliberately inject no demonstration fault. */ }
     default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Unknown demonstration fault");
    }
   }

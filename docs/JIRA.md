@@ -1,7 +1,7 @@
 # Suivi Jira réel — Agora
 
 Projet KAN fourni par l’utilisateur. Deux epics : KAN-1 (socle et comparaison),
-KAN-12 (application complète). Seize tâches, assignées lors de leur création.
+KAN-12 (application complète). Dix-huit tâches, assignées lors de leur création.
 
 Chaque élément possède un lien GitHub natif vérifié. Les tâches contiennent
 critères d’acceptation, périmètre et liens vers les preuves. Les statuts sont
@@ -27,6 +27,8 @@ relus dans Jira et conservés dans [jira.json](evidence/jira.json).
 | [KAN-16](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-16) | Statistiques distribuées et snapshots durables | KAN-12 | Done |
 | [KAN-17](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-17) | Interface française unifiée et parcours complets | KAN-12 | Done |
 | [KAN-18](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18) | Validation élargie, monitoring et preuves de soutenance | KAN-12 | Done |
+| [KAN-19](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19) | Excellence : analyse SonarQube réelle et corrections vérifiées | KAN-12 | Done |
+| [KAN-20](https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20) | Preuves Jira et Sonar intégrées à la présentation française | KAN-12 | Done |
 
 L’activité initiale est rétrospective et l’extension a été suivie pendant sa
 réalisation. Aucune date antidatée, aucun historique Git réécrit, aucune durée

@@ -59,6 +59,7 @@ resilience4j:
         limit-refresh-period: 1s
         timeout-duration: 0
 demo:
+  role-query-path: /api/queries/roles/
   participant-base-url: ${PARTICIPANT_BASE_URL:http://participant-service}
   faults:
     enabled: ${DEMO_FAULTS_ENABLED:false}

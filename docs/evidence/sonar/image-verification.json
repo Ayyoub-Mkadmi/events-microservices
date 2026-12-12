@@ -1,0 +1,9 @@
+{
+  "image": "sonarqube:community",
+  "platform": "linux/amd64",
+  "manifestDigest": "sha256:3716d75ab09e213b7147a5cf672e6a47e754aa9d10bcd4f30c6a6af24c1687ac",
+  "configDigest": "sha256:ebcb4b08d5a30296a47134ad6ed5850faa5ee4d3a1c8b30c82a3cc6d6c574629",
+  "loadedImageId": "sha256:a17e738dd854191b55c9ed5d7cf0f2f8ba40daeaec1ba8017da37aab17fe412d",
+  "verifiedLayers": 8,
+  "loaded": true
+}

@@ -48,3 +48,9 @@ Participant/Rôle : PLATFORM.md décrit les règles et limites. Le rapport
 evidence/runtime/platform-acceptance.json vérifie 64 points réels, et
 browser-verification.json 27 points Edge. La comparaison de référence est
 documentée dans COMPARISON.md, sans import de code tiers.
+
+## Excellence complémentaire vérifiée
+
+SonarQube réel : gate global strict OK, zéro constat et zéro avertissement.
+Captures Jira/Sonar authentiques intégrées au support français ; vingt éléments
+Jira Done. Voir EXCELLENCE.md, evidence/sonar et evidence/jira.json.

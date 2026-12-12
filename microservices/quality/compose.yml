@@ -1,0 +1,38 @@
+name: agora-quality
+services:
+  database:
+    image: postgres@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+    environment:
+      POSTGRES_DB: sonar
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:?Initialize quality environment first}
+    volumes: [quality-database:/var/lib/postgresql/data]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sonar -d sonar"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  sonarqube:
+    image: ${SONAR_IMAGE:?Set the verified local immutable image ID first}
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://database:5432/sonar
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD}
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_WEB_JAVAOPTS: -Xms128m -Xmx512m
+      SONAR_CE_JAVAOPTS: -Xms128m -Xmx512m
+      SONAR_SEARCH_JAVAOPTS: -Xms512m -Xmx512m
+    ports: ["127.0.0.1:19000:9000"]
+    volumes:
+      - quality-data:/opt/sonarqube/data
+      - quality-extensions:/opt/sonarqube/extensions
+      - quality-logs:/opt/sonarqube/logs
+    mem_limit: 2300m
+    depends_on:
+      database: {condition: service_healthy}
+volumes:
+  quality-database: {}
+  quality-data: {}
+  quality-extensions: {}
+  quality-logs: {}

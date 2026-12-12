@@ -185,6 +185,24 @@
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
       "issueType": "Task"
+    },
+    {
+      "key": "KAN-19",
+      "id": "10018",
+      "summary": "Excellence : analyse SonarQube réelle et corrections vérifiées",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-20",
+      "id": "10019",
+      "summary": "Preuves Jira et Sonar intégrées à la présentation française",
+      "status": "Done",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20",
+      "issueType": "Task"
     }
   ]
 }
