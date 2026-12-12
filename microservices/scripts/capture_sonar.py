@@ -25,6 +25,11 @@ def main(label):
         page.goto(quality.HOST+"/dashboard?id="+quality.PROJECT,wait_until="domcontentloaded",timeout=60000)
         expect(page.get_by_text("Agora Microservices",exact=False).first).to_be_visible(timeout=30000)
         page.wait_for_timeout(5000)
+        overall=page.get_by_text("Overall Code",exact=True)
+        if overall.count():
+            overall.first.click()
+            expect(page.get_by_text("Maintainability",exact=True).first).to_be_visible(timeout=15000)
+            page.wait_for_timeout(1500)
         if page.locator('input[type="password"]').count():
             raise RuntimeError("Authenticated dashboard not reached")
         name="sonar-"+label

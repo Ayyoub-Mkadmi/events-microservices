@@ -1,0 +1,192 @@
+{
+  "timestamp": "2026-12-12T06:00:50.089536+00:00",
+  "status": "PASSED",
+  "label": "release",
+  "projectKey": "agora-microservices",
+  "projectUrl": "http://127.0.0.1:19000/dashboard?id=agora-microservices",
+  "serverVersion": "26.12.0.136340",
+  "computeTask": {
+    "id": "285ecf04-de65-4e7e-9bac-973adaecf45b",
+    "status": "SUCCESS",
+    "analysisId": "a3814eef-37b6-4e43-b062-e514570be38e",
+    "submittedAt": "2026-12-12T05:59:00+0000",
+    "executedAt": "2026-12-12T05:59:05+0000",
+    "warningCount": 0,
+    "warnings": []
+  },
+  "provenance": {
+    "sourceCommit": "2ab46e89cffbd50a20adb8906b2dd961d7ead61f",
+    "analysisJavaSourcesSha256": "70466d4b4d67a1c4b8c4ee2c7e502098df1a9fcd805f53efc882fce919de3ed8",
+    "javaSourceFiles": 69,
+    "coverageReportSha256": "d580b6351c6d479157701ef25dc344ac619f145374005caf53ead9b3661409c1"
+  },
+  "qualityGate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "errorThreshold": "80",
+        "actualValue": "100.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "coverage",
+        "comparator": "LT",
+        "errorThreshold": "80",
+        "actualValue": "80.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "duplicated_lines_density",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "bugs",
+        "comparator": "GT",
+        "errorThreshold": "0",
+        "actualValue": "0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "code_smells",
+        "comparator": "GT",
+        "errorThreshold": "0",
+        "actualValue": "0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_violations",
+        "comparator": "GT",
+        "errorThreshold": "0",
+        "actualValue": "0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "vulnerabilities",
+        "comparator": "GT",
+        "errorThreshold": "0",
+        "actualValue": "0"
+      }
+    ],
+    "ignoredConditions": false,
+    "period": {
+      "mode": "PREVIOUS_VERSION",
+      "date": "2026-12-11T23:56:31+0000"
+    },
+    "caycStatus": "over-compliant"
+  },
+  "measures": [
+    {
+      "metric": "coverage",
+      "value": "80.3",
+      "bestValue": false
+    },
+    {
+      "metric": "bugs",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "reliability_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "duplicated_lines_density",
+      "value": "0.0",
+      "bestValue": true
+    },
+    {
+      "metric": "code_smells",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "branch_coverage",
+      "value": "67.5",
+      "bestValue": false
+    },
+    {
+      "metric": "security_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "ncloc",
+      "value": "1281"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "line_coverage",
+      "value": "85.0",
+      "bestValue": false
+    },
+    {
+      "metric": "security_hotspots",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "sqale_rating",
+      "value": "1.0",
+      "bestValue": true
+    }
+  ],
+  "openIssues": [],
+  "securityHotspots": [],
+  "gatePolicy": {
+    "name": "Agora Excellence",
+    "conditions": [
+      {
+        "metric": "bugs",
+        "op": "GT",
+        "error": "0"
+      },
+      {
+        "metric": "vulnerabilities",
+        "op": "GT",
+        "error": "0"
+      },
+      {
+        "metric": "code_smells",
+        "op": "GT",
+        "error": "0"
+      },
+      {
+        "metric": "security_hotspots_reviewed",
+        "op": "LT",
+        "error": "100"
+      },
+      {
+        "metric": "coverage",
+        "op": "LT",
+        "error": "80"
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "op": "GT",
+        "error": "3"
+      }
+    ],
+    "defaultGateModified": false,
+    "scope": "Overall code, not only new code"
+  },
+  "sourceExclusionsAdded": false,
+  "analysisScope": "Java application and test sources in the eleven Maven code modules; frontend validated separately in Edge"
+}

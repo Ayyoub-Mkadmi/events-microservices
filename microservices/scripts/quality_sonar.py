@@ -55,7 +55,7 @@ def api(path,method="GET",payload=None,secret=None,allow_error=False):
         raise RuntimeError("Sonar API returned HTTP "+str(error.code)+" for "+path.split("?")[0]) from None
 def compose(*args,application=False):
     path=MICRO/("compose.yml" if application else "quality/compose.yml")
-    result=subprocess.run(["docker","compose","-f",str(path),*args],capture_output=True,text=True,timeout=240)
+    result=subprocess.run(["docker","compose","-f",str(path),*args],capture_output=True,text=True,timeout=360)
     if result.returncode:raise RuntimeError("Owned Compose operation failed: "+args[0])
     return result.stdout
 def start(all_application=False):
@@ -147,7 +147,7 @@ def collect(label,task_id=None):
     receipt=json.loads((LOCAL/(label+"-task.json")).read_text())
     if task_id is None:task_id=receipt["ceTaskId"]
     for _ in range(120):
-        task=api("/api/ce/task?"+urllib.parse.urlencode({"id":task_id}))["task"]
+        task=api("/api/ce/task?"+urllib.parse.urlencode({"id":task_id,"additionalFields":"warnings"}))["task"]
         if task["status"] in ["SUCCESS","FAILED","CANCELED"]:break
         time.sleep(2)
     if task["status"]!="SUCCESS":raise RuntimeError("Compute task did not succeed")
@@ -164,12 +164,18 @@ def collect(label,task_id=None):
     report={"timestamp":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"ANALYZED",
        "label":label,"projectKey":PROJECT,"projectUrl":HOST+"/dashboard?id="+PROJECT,
        "serverVersion":json.loads((LOCAL/"server-status.json").read_text()).get("version"),
-       "computeTask":{k:task.get(k) for k in ["id","status","analysisId","submittedAt","executedAt"]},
+       "computeTask":{k:task.get(k) for k in ["id","status","analysisId","submittedAt","executedAt","warningCount","warnings"]},
        "provenance":{k:receipt.get(k) for k in ["sourceCommit","analysisJavaSourcesSha256","javaSourceFiles","coverageReportSha256"]},
        "qualityGate":gate["projectStatus"],"measures":measures["component"]["measures"],
        "openIssues":issues,"securityHotspots":hotspots.get("hotspots",[]),
        "gatePolicy":json.loads((LOCAL/"gate-policy.json").read_text()) if (LOCAL/"gate-policy.json").exists() else {"name":"Sonar way","defaultGateModified":False},
        "sourceExclusionsAdded":False,"analysisScope":"Java application and test sources in the eleven Maven code modules; frontend validated separately in Edge"}
+    if label=="release":
+        metrics={m["metric"]:float(m["value"]) for m in report["measures"] if "value" in m}
+        if (report["qualityGate"]["status"]!="OK" or issues or report["securityHotspots"]
+            or task.get("warningCount",0) or metrics.get("coverage",0)<80):
+            raise RuntimeError("Release quality acceptance is incomplete")
+        report["status"]="PASSED"
     (LOCAL/(label+"-analysis.json")).write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print("Actual gate:",report["qualityGate"]["status"],"open findings:",len(issues),
           "hotspots:",len(report["securityHotspots"]),flush=True)
@@ -178,13 +184,13 @@ def restore(stop_quality=False):
     p=LOCAL/"application-pause.json"
     if p.exists():
         state=json.loads(p.read_text());services=state["pausedServices"]
-        if services:compose("start",*services,application=True)
+        if services:compose("up","-d","--no-build","--pull","never","--wait","--wait-timeout","300",*services,application=True)
         state["restored"]=True;p.write_text(json.dumps(state,indent=2))
     print("Owned application services restored; no volumes removed",flush=True)
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("action",choices=["start","initialize","gate","scan","collect","restore"])
     parser.add_argument("--label",default="baseline");parser.add_argument("--stop-quality",action="store_true")
-    parser.add_argument("--pause-application",action="store_true",help="Run the scan with the complete owned application paused to fit a small Docker VM")
+    parser.add_argument("--pause-application",action="store_true",default=True,help="Run quality with the owned application paused to fit the Docker memory budget (default)")
     args=parser.parse_args()
     if args.action=="start":start(args.pause_application)
     elif args.action=="initialize":initialize()

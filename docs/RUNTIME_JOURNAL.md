@@ -207,3 +207,11 @@ complète garantit la cohérence des captures de tableaux.
 PR #2 fusionnée avec conservation des commits structurés : d64ab198a4fbc2719033dfd9877c2986a748b32d.
 Arbre de la fusion identique à la livraison vérifiée. Reçu : evidence/delivery.json.
 Le dernier commit documentaire consigne la fusion ; aucun JAR n’est modifié.
+
+## 12 décembre 2026 — excellence : preuve de qualité obtenue
+
+Analyse du commit 2ab46e8 : tâche SUCCESS, gate strict OK, zéro constat ouvert,
+zéro avertissement. 80,3 % de couverture combinée ; baseline et itération en
+échec conservées. Régression API 42, Edge 27, Postman 31/34 et observabilité 19
+réussie après les corrections. Captures authentiques Sonar global et Jira KAN-18
+Done avec lien GitHub revues visuellement. Support final en cours de publication.

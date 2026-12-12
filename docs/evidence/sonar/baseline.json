@@ -1,0 +1,267 @@
+{
+  "timestamp": "2026-12-11T23:59:31.681546+00:00",
+  "status": "ANALYZED",
+  "label": "baseline",
+  "projectKey": "agora-microservices",
+  "projectUrl": "http://127.0.0.1:19000/dashboard?id=agora-microservices",
+  "serverVersion": "26.12.0.136340",
+  "computeTask": {
+    "id": "b3034fc2-af09-4aec-ad88-4d3248dc96ff",
+    "status": "SUCCESS",
+    "analysisId": "63268f8a-4b1e-4c49-816a-bf1b06bc7911",
+    "submittedAt": "2026-12-11T23:56:52+0000",
+    "executedAt": "2026-12-11T23:56:58+0000"
+  },
+  "qualityGate": {
+    "status": "OK",
+    "conditions": [],
+    "ignoredConditions": false,
+    "caycStatus": "compliant"
+  },
+  "measures": [
+    {
+      "metric": "coverage",
+      "value": "80.3",
+      "bestValue": false
+    },
+    {
+      "metric": "bugs",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "reliability_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "duplicated_lines_density",
+      "value": "0.0",
+      "bestValue": true
+    },
+    {
+      "metric": "code_smells",
+      "value": "18",
+      "bestValue": false
+    },
+    {
+      "metric": "branch_coverage",
+      "value": "67.5",
+      "bestValue": false
+    },
+    {
+      "metric": "security_rating",
+      "value": "1.0",
+      "bestValue": true
+    },
+    {
+      "metric": "ncloc",
+      "value": "1278"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "line_coverage",
+      "value": "85.0",
+      "bestValue": false
+    },
+    {
+      "metric": "security_hotspots",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "sqale_rating",
+      "value": "1.0",
+      "bestValue": true
+    }
+  ],
+  "openIssues": [
+    {
+      "key": "73960ef8-f56b-4ba5-8fe9-d18f13749b53",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:feedback-service/src/test/java/tn/esprit/events/feedback/FeedbackApiTest.java",
+      "line": 15,
+      "message": "Remove this unused import 'org.mockito.ArgumentMatchers'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "9cc550e5-225f-4f9c-ae72-4712cb3c1afa",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:logistics-service/src/test/java/tn/esprit/events/logistics/LogisticsApiTest.java",
+      "line": 15,
+      "message": "Remove this unused import 'org.mockito.ArgumentMatchers'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "f97299c1-e732-48b6-8a8e-57f5bddc1abc",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:statistics-service/src/test/java/tn/esprit/events/statistics/StatisticsApiTest.java",
+      "line": 9,
+      "message": "Remove this unused import 'java.util'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "d6a1bfc2-7f24-4ae5-8d1f-9f4d64f040f8",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:statistics-service/src/test/java/tn/esprit/events/statistics/StatisticsApiTest.java",
+      "line": 10,
+      "message": "Remove this unused import 'java.time.LocalDate'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "e6b13cca-b0df-44f7-9afe-e2358c64b178",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:statistics-service/src/test/java/tn/esprit/events/statistics/StatisticsApiTest.java",
+      "line": 15,
+      "message": "Remove this unused import 'org.mockito.ArgumentMatchers'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "54188978-3d9c-4118-bed1-b608f8df48cf",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:event-service/src/test/java/tn/esprit/events/event/EventApiTest.java",
+      "line": 10,
+      "message": "Remove this unused import 'java.time.LocalDate'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "9ec17322-4740-47da-a3d8-6c808ad0077a",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:event-service/src/test/java/tn/esprit/events/event/EventApiTest.java",
+      "line": 15,
+      "message": "Remove this unused import 'org.mockito.ArgumentMatchers'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "dc26e77b-5b4f-43db-8737-50653fe64fbd",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:role-service/src/test/java/tn/esprit/events/role/RoleHistoryApiTest.java",
+      "line": 10,
+      "message": "Remove this unused import 'org.mockito.ArgumentMatchers'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "893c9667-37af-4671-9218-f9306d0d8c37",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:service-support/src/main/java/tn/esprit/events/support/BusinessErrors.java",
+      "line": 2,
+      "message": "Remove this unused import 'java.util.Map'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "7a80b527-9fdd-4da3-9a15-0393d2618bf2",
+      "rule": "java:S5778",
+      "severity": "MAJOR",
+      "component": "agora-microservices:service-support/src/test/java/tn/esprit/events/support/BusinessClientTest.java",
+      "line": 23,
+      "message": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "304797cc-f9e3-4d1a-ae78-c9816b90c9c4",
+      "rule": "java:S5778",
+      "severity": "MAJOR",
+      "component": "agora-microservices:role-service/src/test/java/tn/esprit/events/role/ParticipantTransportTest.java",
+      "line": 30,
+      "message": "Refactor the code of the lambda to have only one invocation possibly throwing a runtime exception.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "2996ae55-af76-4bb4-b068-b34ebd1e12f3",
+      "rule": "java:S6068",
+      "severity": "MINOR",
+      "component": "agora-microservices:role-service/src/test/java/tn/esprit/events/role/RoleApiTest.java",
+      "line": 61,
+      "message": "Remove this useless \"eq(...)\" invocation; pass the values directly.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "00447d4d-063a-4025-ba93-4cd29cb73059",
+      "rule": "java:S108",
+      "severity": "MAJOR",
+      "component": "agora-microservices:participant-service/src/main/java/tn/esprit/events/participant/ParticipantController.java",
+      "line": 60,
+      "message": "Remove this block of code, fill it in, or add a comment explaining why it is empty.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "9550239b-68f5-438b-be5d-c8411bf42a64",
+      "rule": "java:S1192",
+      "severity": "CRITICAL",
+      "component": "agora-microservices:role-service/src/main/java/tn/esprit/events/role/ParticipantClient.java",
+      "line": 33,
+      "message": "Define a constant instead of duplicating this literal \"participants\" 3 times.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "d825c7aa-7892-4855-9b0b-8ae790bac5fb",
+      "rule": "java:S1192",
+      "severity": "CRITICAL",
+      "component": "agora-microservices:role-service/src/main/java/tn/esprit/events/role/RoleController.java",
+      "line": 31,
+      "message": "Define a constant instead of duplicating this literal \"/api/queries/roles/\" 3 times.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "03fea2e7-88b3-4985-a1df-93170849e613",
+      "rule": "java:S112",
+      "severity": "MAJOR",
+      "component": "agora-microservices:role-service/src/main/java/tn/esprit/events/role/RoleController.java",
+      "line": 46,
+      "message": "Replace generic exceptions with specific library exceptions or a custom exception.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "7fcaa882-8f86-4227-902c-7d2fcd3e297c",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:role-service/src/test/java/tn/esprit/events/role/ParticipantClientTest.java",
+      "line": 5,
+      "message": "Remove this unused import 'java.util.concurrent.atomic.AtomicInteger'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    },
+    {
+      "key": "3afdcdee-6120-465c-83b7-0c560f995f1b",
+      "rule": "java:S1128",
+      "severity": "MINOR",
+      "component": "agora-microservices:role-service/src/test/java/tn/esprit/events/role/RoleApiTest.java",
+      "line": 13,
+      "message": "Remove this unused import 'org.mockito.ArgumentMatchers'.",
+      "type": "CODE_SMELL",
+      "status": "OPEN"
+    }
+  ],
+  "securityHotspots": [],
+  "gateRulesChanged": false,
+  "sourceExclusionsAdded": false
+}
