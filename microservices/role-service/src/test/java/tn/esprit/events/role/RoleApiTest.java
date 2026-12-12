@@ -10,7 +10,6 @@ import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.queryhandling.QueryGateway;
 import java.util.concurrent.CompletableFuture;
 import static org.mockito.Mockito.*;
-import static org.mockito.ArgumentMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static tn.esprit.events.role.RoleMessages.*;
@@ -58,7 +57,7 @@ class RoleApiTest {
   when(commands.send(any())).thenReturn(CompletableFuture.completedFuture(null));
   mvc.perform(put("/commands/roles/"+id).contentType("application/json").content("{\"tache\":\"SERVEUR\"}"))
     .andExpect(status().isAccepted()).andExpect(header().string("Location","/api/queries/roles/"+id));
-  verify(commands).send(eq(new AssignRole(id,Tache.SERVEUR)));
+  verify(commands).send(new AssignRole(id,Tache.SERVEUR));
  }
  @Test void commandFailureCannotBecomeAnAcceptedResponse() throws Exception {
   when(commands.send(any())).thenReturn(CompletableFuture.failedFuture(

@@ -27,7 +27,8 @@ class ParticipantTransportTest {
      .retryExceptions(ParticipantUnavailableException.class).build());
    var client=new ParticipantClient(http,"http://127.0.0.1:"+server.getAddress().getPort(),retry,
      CircuitBreakerRegistry.ofDefaults(),RateLimiterRegistry.ofDefaults());
-   assertThatThrownBy(() -> client.require(UUID.randomUUID())).isInstanceOf(ParticipantUnavailableException.class);
+   UUID participantId=UUID.randomUUID();
+   assertThatThrownBy(() -> client.require(participantId)).isInstanceOf(ParticipantUnavailableException.class);
    assertThat(calls.get()).isEqualTo(3);
   } finally { server.stop(0); }
  }

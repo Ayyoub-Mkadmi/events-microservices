@@ -20,14 +20,16 @@ class BusinessClientTest {
  @Test void exactlyThreeAttemptsForUnavailableGet() {
   var http=new RestTemplate();var server=MockRestServiceServer.bindTo(http).build();
   for(int i=0;i<3;i++)server.expect(requestTo("http://event-service/events/summary")).andRespond(withServerError());
-  assertThatThrownBy(()->client(http).get("event-service","/events/summary",PlatformSummary.class))
+  var subject=client(http);
+  assertThatThrownBy(()->subject.get("event-service","/events/summary",PlatformSummary.class))
       .isInstanceOf(BusinessUnavailableException.class);
   server.verify();
  }
  @Test void missingResourceIsNotRetried() {
   var http=new RestTemplate();var server=MockRestServiceServer.bindTo(http).build();
   server.expect(requestTo("http://event-service/events/missing")).andRespond(withResourceNotFound());
-  assertThatThrownBy(()->client(http).get("event-service","/events/missing",PlatformSummary.class))
+  var subject=client(http);
+  assertThatThrownBy(()->subject.get("event-service","/events/missing",PlatformSummary.class))
       .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
   server.verify();
  }

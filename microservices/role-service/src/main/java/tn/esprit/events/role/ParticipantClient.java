@@ -23,6 +23,7 @@ import tn.esprit.events.contracts.ParticipantView;
 
 @Component
 public class ParticipantClient {
+ private static final String PARTICIPANTS_POLICY="participants";
  private final RestTemplate http;
  private final String baseUrl;
  private final Retry retry;
@@ -30,8 +31,8 @@ public class ParticipantClient {
  private final RateLimiter limiter;
  public ParticipantClient(RestTemplate http, @Value("${demo.participant-base-url:http://participant-service}") String baseUrl,
       RetryRegistry retries, CircuitBreakerRegistry breakers, RateLimiterRegistry limiters) {
-  this.http=http; this.baseUrl=baseUrl; this.retry=retries.retry("participants");
-  this.breaker=breakers.circuitBreaker("participants"); this.limiter=limiters.rateLimiter("participants");
+  this.http=http; this.baseUrl=baseUrl; this.retry=retries.retry(PARTICIPANTS_POLICY);
+  this.breaker=breakers.circuitBreaker(PARTICIPANTS_POLICY); this.limiter=limiters.rateLimiter(PARTICIPANTS_POLICY);
  }
  public ParticipantView require(UUID id) { return require(id,"none"); }
  public ParticipantView require(UUID id,String fault) {
