@@ -1,5 +1,5 @@
 {
-  "status": "COMPLETED_AND_VERIFIED",
+  "status": "EXPANDED_DELIVERY_IN_PROGRESS",
   "project": {
     "name": "My Kanban Project",
     "preferredKey": "EVMS",
@@ -127,7 +127,7 @@
       "key": "KAN-12",
       "id": "10011",
       "summary": "Application complète de gestion événementielle distribuée",
-      "status": "Done",
+      "status": "In Progress",
       "parent": null,
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12",
       "issueType": "Epic"
@@ -184,6 +184,24 @@
       "status": "Done",
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-19",
+      "id": "10018",
+      "summary": "Excellence : analyse SonarQube réelle et corrections vérifiées",
+      "status": "In Progress",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-20",
+      "id": "10019",
+      "summary": "Preuves Jira et Sonar intégrées à la présentation française",
+      "status": "In Progress",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20",
       "issueType": "Task"
     }
   ]

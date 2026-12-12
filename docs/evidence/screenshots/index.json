@@ -3,112 +3,133 @@
     "page": "interface-cqrs",
     "url": "http://localhost:18080",
     "queryParticipant": "a79d23c0-f10c-406e-8c38-fc87e5046413",
-    "capturedAt": "2026-12-11T22:52:43.925202+00:00",
-    "sha256": "5bca15ec67aeaa3d1ac745c5bb497de24a319773fec5c8f8f9650717adcbe266"
+    "capturedAt": "2026-12-12T06:15:01.290023+00:00",
+    "sha256": "9d72ca9378acb3791bf9d1235d3afbe5f7b71c7c9e164119fe9054cec2166544"
   },
   {
     "page": "eureka-instances",
     "url": "http://localhost:18761",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:52:46.308032+00:00",
-    "sha256": "19d9fc4cbf7a6da19b8a67824da1004c060eb327d88ca65dcca67af3214a6776"
+    "capturedAt": "2026-12-12T06:15:04.566068+00:00",
+    "sha256": "93d19727afa2d896bf197f5df7580abe3f7184097ffbdab69484e3becbcb2e39"
   },
   {
     "page": "axon-server",
     "url": "http://localhost:18024",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:52:48.883380+00:00",
-    "sha256": "a50ff7251de948137c34476d1cd1d0fc4de2d88712c565468ca746e3aac46462"
+    "capturedAt": "2026-12-12T06:15:07.357884+00:00",
+    "sha256": "a0acef1a6c1fa6b18ede3978e8786fd29c6421e106ab5b16bc6ee47047f18f97"
   },
   {
     "page": "prometheus-targets",
     "url": "http://localhost:19091/targets",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:52:51.390206+00:00",
-    "sha256": "584724df8c0d5f96cf0076ca16214c4ae142eb99be70f639af8143d3b0b6bcee"
+    "capturedAt": "2026-12-12T06:15:09.954713+00:00",
+    "sha256": "39c9f3d2c9cb4245512047a474cf082b1a3feb59161f4aca30ce12c9b3773bc6"
   },
   {
     "page": "swagger-roles",
     "url": "http://localhost:18083/swagger-ui/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:52:54.303360+00:00",
+    "capturedAt": "2026-12-12T06:15:13.314417+00:00",
     "sha256": "d1270c5094756c3cd9d2324e3acea924b5405fbee8f4666339bfbb8c0adb26d1"
   },
   {
     "page": "swagger-participants",
     "url": "http://localhost:18081/swagger-ui/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:52:57.230209+00:00",
-    "sha256": "3a89a67fabe897122f11523905a3c22299d7be02b3c55bb8523f8de6f5f52839"
+    "capturedAt": "2026-12-12T06:15:16.233160+00:00",
+    "sha256": "2ca23c4a037da66cbaf266fb635ee887dacd479ab37f3c51ea5f298f135d4f42"
   },
   {
     "page": "zipkin-distributed-trace",
-    "url": "http://localhost:19411/zipkin/traces/6b1c7eb0c638dd47aaad8799321a33e6",
+    "url": "http://localhost:19411/zipkin/traces/6b1ce67487fc78d1e6586088bb274de2",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:53:00.567843+00:00",
-    "sha256": "c74fc84abc0a0536d59a50ab72a449e92d703b3558eae0cda3a59707f44422d9"
+    "capturedAt": "2026-12-12T06:15:21.553544+00:00",
+    "sha256": "da14d380363ddb864cff4e0bdc7a7f7692e704851ebcb412bcaa865cf63069cf"
   },
   {
     "page": "grafana-dashboard",
     "url": "http://localhost:13001/d/events-roles?orgId=1&from=now-15m&to=now",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:53:04.040005+00:00",
-    "sha256": "e58f4f85a809b1803175d5cce678f6829c08286ce6cc7c3b56c1b0286ffd1ac9"
+    "capturedAt": "2026-12-12T06:15:24.766806+00:00",
+    "sha256": "1d1c145ae99953731f83a706214c6d088b4d82c910f38805d141af1071fa6c42"
   },
   {
     "page": "jacoco-role-service",
     "url": "file:///C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices/microservices/role-service/target/site/jacoco/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:53:10.460856+00:00",
-    "sha256": "9400666c44f1d8947306c50bcd47bf92b27bfeb4c8b85de580a09c78b3fd1028"
+    "capturedAt": "2026-12-12T06:15:31.045549+00:00",
+    "sha256": "0df31148092b61dbe976739b2436d882e52d60682b3baa5ebef0903c6ea4d4b8"
   },
   {
     "page": "jacoco-platform",
     "url": "file:///C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices/microservices/coverage-report/target/site/jacoco-aggregate/index.html",
     "httpStatus": 200,
-    "capturedAt": "2026-12-11T22:53:12.620574+00:00",
-    "sha256": "370aa8ba361dea1b3b49b0a990eae788e0e1e6a1548d00bd96460f3135d09a53"
+    "capturedAt": "2026-12-12T06:15:33.156428+00:00",
+    "sha256": "54f0f0736f918cff5ae76b2c60d06b881741f03f2104fcfe560ceb9f359c649b"
   },
   {
     "page": "platform-participants-history",
     "tab": "people",
     "url": "http://localhost:18080/",
-    "capturedAt": "2026-12-11T22:52:33.475065+00:00",
-    "sha256": "a1cc28f3ea0a347569c66f13dcbe3dcccb74e9f1cfc2938d54a8e3e7f2e20666"
+    "capturedAt": "2026-12-12T06:05:03.464593+00:00",
+    "sha256": "83cddb27e9775890e10ffb8923f00d12110818f08f5df1f405ee8235b9f265eb"
   },
   {
     "page": "platform-events-registrations",
     "tab": "events",
     "url": "http://localhost:18080/",
-    "capturedAt": "2026-12-11T22:52:34.819710+00:00",
-    "sha256": "17c013e0b0a2d0786b4c867f0f40f1c39a73b7dbfb4d010aabaa0bd36e7107ca"
+    "capturedAt": "2026-12-12T06:05:06.046182+00:00",
+    "sha256": "320dacca4bcd334e94541e3436f96e0240cdc2a966c8d98e220c8954bea9b82a"
   },
   {
     "page": "platform-logistics-reservations",
     "tab": "logistics",
     "url": "http://localhost:18080/",
-    "capturedAt": "2026-12-11T22:52:36.043036+00:00",
-    "sha256": "b51a4928e822c2b030c9fe6ce16e5281907d227f250efeaa3979d41f844d7adb"
+    "capturedAt": "2026-12-12T06:05:07.922346+00:00",
+    "sha256": "f8e0d7da8c98f0020aafbf9e207f6bf51697c4ec0c6e0e518d31aad03a1665f6"
   },
   {
     "page": "platform-feedback",
     "tab": "feedback",
     "url": "http://localhost:18080/",
-    "capturedAt": "2026-12-11T22:52:37.164395+00:00",
-    "sha256": "506778ce470aa73de987c5dd8aa38c22f62d6f4cb213642b1c299e8640ba832e"
+    "capturedAt": "2026-12-12T06:05:09.748116+00:00",
+    "sha256": "dd705c86009a196e1706c43b39bf90c6b8b2a1444e71d1605e8790d4c9997594"
   },
   {
     "page": "platform-dashboard",
     "tab": "dashboard",
     "url": "http://localhost:18080/",
-    "capturedAt": "2026-12-11T22:52:38.186165+00:00",
-    "sha256": "7fa3e19e18bf54794773b6e08efb951a22229550a2fbbfc73ac345dc48ad2856"
+    "capturedAt": "2026-12-12T06:05:13.043720+00:00",
+    "sha256": "c67e21772dfddcfa94c00f7471cd50bbb51aea511fa114e12f2e46c67c82e490"
   },
   {
     "page": "platform-architecture",
     "tab": "architecture",
     "url": "http://localhost:18080/",
-    "capturedAt": "2026-12-11T22:52:38.902899+00:00",
-    "sha256": "1e1aafaf63164102d5aba1d29491496cc8d53e52d17adf235d00194f54f07177"
+    "capturedAt": "2026-12-12T06:05:13.829218+00:00",
+    "sha256": "be9d7d9a7263520e934c751a611a3442465a3fac66cc78c3bc04009c3ec7e65e"
+  },
+  {
+    "page": "sonar-release",
+    "url": "http://127.0.0.1:19000/summary/overall?id=agora-microservices",
+    "capturedAt": "2026-12-12T06:12:53.304728+00:00",
+    "sha256": "b737a15eb1898fed0ff92e1fbb442d13659e8e9b1f78fbd4cfcc470744f82216",
+    "analysisId": "a3814eef-37b6-4e43-b062-e514570be38e",
+    "qualityGate": "OK",
+    "authenticBrowserCapture": true,
+    "reviewStatus": "VISUALLY_REVIEWED"
+  },
+  {
+    "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
+    "authenticBrowserCapture": true,
+    "windowTitle": "[KAN-18] Validation élargie, monitoring et preuves de soutenance - Jira - Opera",
+    "reviewStatus": "VISUALLY_REVIEWED",
+    "capturedAt": "2026-12-12T06:10:52.1705453Z",
+    "page": "jira-linked-done",
+    "sha256": "a6692a2c6b2ef12cd90a94ff6da84d56fa1debdb56fd7ea3a56a5b0571e7564e",
+    "width": 1920,
+    "height": 1080
   }
 ]

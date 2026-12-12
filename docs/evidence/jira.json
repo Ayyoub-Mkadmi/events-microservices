@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-11T22:57:35.872796+00:00",
-  "status": "PASSED",
+  "verifiedAt": "2026-12-12T06:14:43.674536+00:00",
+  "status": "IN_PROGRESS",
   "siteUrl": "https://ayyoubmkadmi3-1781120327650.atlassian.net",
   "projectKey": "KAN",
   "projectName": "My Kanban Project",
@@ -158,17 +158,35 @@
       "parent": "KAN-12",
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-18",
       "issueType": "Task"
+    },
+    {
+      "key": "KAN-19",
+      "id": "10018",
+      "summary": "Excellence : analyse SonarQube réelle et corrections vérifiées",
+      "status": "In Progress",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-19",
+      "issueType": "Task"
+    },
+    {
+      "key": "KAN-20",
+      "id": "10019",
+      "summary": "Preuves Jira et Sonar intégrées à la présentation française",
+      "status": "In Progress",
+      "parent": "KAN-12",
+      "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-20",
+      "issueType": "Task"
     }
   ],
   "retrospective": true,
   "backdated": false,
   "verification": {
-    "issueCount": 18,
-    "taskCount": 16,
+    "issueCount": 20,
+    "taskCount": 18,
     "epicCount": 2,
-    "allDone": true,
+    "allDone": false,
     "allTasksParentVerified": true,
-    "nativeGitHubLinksVerified": 18,
+    "nativeGitHubLinksVerified": 20,
     "platformSourceCommit": "a713c4c"
   },
   "nativeGitHubLinks": [
@@ -369,6 +387,18 @@
           "relationship": "implemented by"
         }
       ]
+    },
+    {
+      "key": "KAN-19",
+      "id": "10018",
+      "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/commit/2ab46e89cffbd50a20adb8906b2dd961d7ead61f",
+      "verified": true
+    },
+    {
+      "key": "KAN-20",
+      "id": "10019",
+      "url": "https://github.com/Ayyoub-Mkadmi/events-microservices/pull/3",
+      "verified": true
     }
   ],
   "epics": [
@@ -385,7 +415,7 @@
       "key": "KAN-12",
       "id": "10011",
       "summary": "Application complète de gestion événementielle distribuée",
-      "status": "Done",
+      "status": "In Progress",
       "parent": null,
       "url": "https://ayyoubmkadmi3-1781120327650.atlassian.net/browse/KAN-12",
       "issueType": "Epic"

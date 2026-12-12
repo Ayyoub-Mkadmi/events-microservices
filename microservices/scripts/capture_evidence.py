@@ -103,6 +103,14 @@ def main():
         results.append(shot)
     for result in results:
         result["sha256"] = hashlib.sha256((OUTPUT / (result["page"] + ".png")).read_bytes()).hexdigest()
+    supplemental = OUTPUT / "excellence-index.json"
+    if supplemental.exists():
+        for shot in json.loads(supplemental.read_text(encoding="utf-8")):
+            if shot.get("reviewStatus") != "VISUALLY_REVIEWED":
+                raise RuntimeError("Supplemental capture needs visual review")
+            if hashlib.sha256((OUTPUT / (shot["page"] + ".png")).read_bytes()).hexdigest() != shot["sha256"]:
+                raise RuntimeError("Supplemental capture provenance mismatch")
+            results.append(shot)
     (OUTPUT / "index.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

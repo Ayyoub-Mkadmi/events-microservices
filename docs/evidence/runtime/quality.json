@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T22:39:33.713850+00:00",
+  "timestamp": "2026-12-12T05:59:54.279410+00:00",
   "status": "PASSED",
   "testCount": 64,
   "suites": [
@@ -134,10 +134,10 @@
   ],
   "aggregateCounters": {
     "INSTRUCTION": {
-      "covered": 2670,
+      "covered": 2679,
       "missed": 567,
-      "total": 3237,
-      "percent": 82.48
+      "total": 3246,
+      "percent": 82.53
     },
     "BRANCH": {
       "covered": 102,
@@ -362,10 +362,10 @@
       "module": "role-service",
       "counters": {
         "INSTRUCTION": {
-          "covered": 824,
+          "covered": 833,
           "missed": 217,
-          "total": 1041,
-          "percent": 79.15
+          "total": 1050,
+          "percent": 79.33
         },
         "BRANCH": {
           "covered": 44,

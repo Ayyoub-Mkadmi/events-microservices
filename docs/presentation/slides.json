@@ -115,7 +115,7 @@
   {
     "title": "Une couverture agrégée sans exclusions",
     "image": "docs/evidence/screenshots/jacoco-platform.png",
-    "description": "JaCoCo : 85.04 % des lignes et 67.55 % des branches.\n\nOnze modules, DTO et bootstrap inclus.\n\nLe navigateur est vérifié séparément. Aucune analyse SonarQube fictive."
+    "description": "JaCoCo : 85.04 % des lignes et 67.55 % des branches.\n\nOnze modules, DTO et bootstrap inclus.\n\nLe navigateur est vérifié séparément. Le gate Sonar strict et ses mesures sont présentés ensuite."
   },
   {
     "title": "Défendre les choix et leurs limites",
@@ -123,6 +123,24 @@
   },
   {
     "title": "Git et Jira : une livraison traçable",
-    "description": "Commits structurés depuis le commit initial, sans réécriture.\n\nProjet KAN : deux epics, KAN-1 et KAN-12.\n16 tâches liées aux commits et aux preuves réelles.\n\nLes statuts reflètent les validations ; l'activité n'est pas antidatée.\nLa maîtrise orale reste à démontrer par l'étudiant."
+    "description": "Commits structurés depuis le commit initial, sans réécriture.\n\nProjet KAN : deux epics, KAN-1 et KAN-12.\n18 tâches liées aux commits et aux preuves réelles.\n\nLes statuts reflètent les validations ; l'activité n'est pas antidatée.\nLa maîtrise orale reste à démontrer par l'étudiant."
+  },
+  {
+    "title": "SonarQube : une analyse réelle de tout le Java",
+    "image": "docs/evidence/screenshots/sonar-release.png",
+    "description": "Quality gate Agora Excellence : Passed.\n\nZéro bug, vulnérabilité, code smell ou hotspot ouvert ; aucune alerte d'analyse.\n\nCouverture combinée Sonar : 80,3 % ; lignes : 85,0 % ; branches : 67,5 %.\nCes métriques diffèrent du pourcentage de lignes JaCoCo."
+  },
+  {
+    "title": "Corriger puis mesurer à nouveau",
+    "description": "18 constats initiaux corrigés, puis un dernier chemin URI rendu configurable après un gate strict en échec.\n\nRésultat final : zéro constat ouvert, aucune règle désactivée, aucun constat accepté ou masqué, aucune exclusion ajoutée.\n\nAnalyse liée au commit 2ab46e8 et aux empreintes des sources et du rapport JaCoCo. Le gate Sonar par défaut reste intact."
+  },
+  {
+    "title": "Jira : des tickets reliés au code livré",
+    "image": "docs/evidence/screenshots/jira-linked-done.png",
+    "description": "Capture authentique de KAN-18 dans Opera : statut Done, epic parent et lien GitHub natif.\n\nLes identifiants et les dates proviennent du projet réel KAN.\n\nLes preuves de clôture finale sont conservées dans docs/evidence/jira.json."
+  },
+  {
+    "title": "Rejouer la démonstration sur cette machine",
+    "description": "Mode application : vingt conteneurs, interface sur localhost:18080.\n\nMode qualité séparé : SonarQube et PostgreSQL dédiés sur localhost:19000 ; les services applicatifs sont temporairement arrêtés puis restaurés sans effacer leurs volumes.\n\nCette séparation respecte les 7,38 Gio disponibles dans Docker. Sonar Community analyse le Java ; les parcours frontend sont vérifiés dans Edge."
   }
 ]

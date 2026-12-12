@@ -11,4 +11,3 @@ def main():
     tk.Label(root,text="Mot de passe protégé par DPAPI ; aucune valeur écrite dans les logs.").pack(pady=8)
     root.mainloop()
 if __name__=="__main__":main()
-

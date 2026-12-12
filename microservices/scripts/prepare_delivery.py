@@ -22,6 +22,15 @@ def read_passed(name):
 def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     reports = {name: read_passed(name) for name in ["acceptance.json", "failure-scenarios.json", "platform-acceptance.json", "browser-verification.json", "quality.json", "demo-data.json", "postman-run.json", "observability.json"]}
+    sonar = read_passed("sonar-analysis.json")
+    if sonar["qualityGate"]["status"] != "OK" or sonar["openIssues"] or sonar["computeTask"]["warningCount"]:
+        raise RuntimeError("Sonar release acceptance incomplete")
+    source_digest = hashlib.sha256()
+    for path in sorted(list(MICRO.glob("*/src/main/java/**/*.java")) + list(MICRO.glob("*/src/test/java/**/*.java"))):
+        source_digest.update(path.relative_to(MICRO).as_posix().encode() + b"\0" + path.read_bytes())
+    if source_digest.hexdigest() != sonar["provenance"]["analysisJavaSourcesSha256"]:
+        raise RuntimeError("Java sources changed after Sonar release analysis")
+    reports["sonar-analysis.json"] = sonar
     tests = []
     for path in sorted(MICRO.glob("*/target/surefire-reports/TEST-*.xml")):
         suite = ET.parse(path).getroot()
@@ -122,11 +131,18 @@ def main():
     text("Deux preuves de persistance complémentaires", "Axon : journal conservé après redémarrage ; une commande suivante reconstitue l'aggregate et actualise la projection.\n\nStatistiques : un relevé reste identique après recréation du conteneur applicatif.\n\nLes scénarios comparent les valeurs réelles et conservent leurs résultats JSON.")
     evidence("Des API documentées et vérifiées", "swagger-roles", "Swagger couvre les six services métier.\n\nLa collection Postman réalise le parcours complet et nettoie uniquement ses propres données.\n\nLes contrats sont décrits dans docs/API.md et PLATFORM.md.")
     text("Des vérifications complémentaires", f"{count} tests Maven/Spring réussis.\n{len(core['checks'])} contrôles initiaux ; {len(failures['checks'])} contrôles de panne/persistance.\n{len(platform['checks'])} contrôles de plateforme ; {len(browser['checks'])} contrôles Edge.\n\nPostman : {len(postman['requests'])} requêtes et {len(postman['assertions'])} assertions réussies.\nObservabilité : {len(reports['observability.json']['checks'])} contrôles.")
-    evidence("Une couverture agrégée sans exclusions", "jacoco-platform", f"JaCoCo : {quality['aggregateCounters']['LINE']['percent']} % des lignes et {quality['aggregateCounters']['BRANCH']['percent']} % des branches.\n\nOnze modules, DTO et bootstrap inclus.\n\nLe navigateur est vérifié séparément. Aucune analyse SonarQube fictive.")
+    evidence("Une couverture agrégée sans exclusions", "jacoco-platform", f"JaCoCo : {quality['aggregateCounters']['LINE']['percent']} % des lignes et {quality['aggregateCounters']['BRANCH']['percent']} % des branches.\n\nOnze modules, DTO et bootstrap inclus.\n\nLe navigateur est vérifié séparément. Le gate Sonar strict et ses mesures sont présentés ensuite.")
     text("Défendre les choix et leurs limites", "Pourquoi un verrou ? Pour protéger une capacité ou un stock sous concurrence.\nPourquoi copier le prix ? Pour conserver le coût historique.\nPourquoi une projection ? Pour séparer commandes et lectures.\nPourquoi un relevé local ? Pour relire sans toutes les sources.\n\nREST ne fournit pas une transaction distribuée. Une annulation concurrente peut demander une réconciliation.")
     jira = json.loads((ROOT / "docs/evidence/jira.json").read_text(encoding="utf-8"))
     text("Git et Jira : une livraison traçable", f"Commits structurés depuis le commit initial, sans réécriture.\n\nProjet KAN : deux epics, KAN-1 et KAN-12.\n{len(jira['issues'])} tâches liées aux commits et aux preuves réelles.\n\nLes statuts reflètent les validations ; l'activité n'est pas antidatée.\nLa maîtrise orale reste à démontrer par l'étudiant.")
 
+    evidence("SonarQube : une analyse réelle de tout le Java", "sonar-release", "Quality gate Agora Excellence : Passed.\n\nZéro bug, vulnérabilité, code smell ou hotspot ouvert ; aucune alerte d'analyse.\n\nCouverture combinée Sonar : 80,3 % ; lignes : 85,0 % ; branches : 67,5 %.\nCes métriques diffèrent du pourcentage de lignes JaCoCo.")
+    text("Corriger puis mesurer à nouveau", "18 constats initiaux corrigés, puis un dernier chemin URI rendu configurable après un gate strict en échec.\n\nRésultat final : zéro constat ouvert, aucune règle désactivée, aucun constat accepté ou masqué, aucune exclusion ajoutée.\n\nAnalyse liée au commit 2ab46e8 et aux empreintes des sources et du rapport JaCoCo. Le gate Sonar par défaut reste intact.")
+    evidence("Jira : des tickets reliés au code livré", "jira-linked-done", "Capture authentique de KAN-18 dans Opera : statut Done, epic parent et lien GitHub natif.\n\nLes identifiants et les dates proviennent du projet réel KAN.\n\nLes preuves de clôture finale sont conservées dans docs/evidence/jira.json.")
+    board = ROOT / "docs/evidence/screenshots/jira-final-board.png"
+    if board.exists():
+        evidence("Jira : vérification de la clôture", "jira-final-board", "Vue réelle du projet KAN après validation et publication.\n\nVingt éléments : deux epics et dix-huit tâches, tous Done.\n\nLa lecture API paginée et les liens GitHub complètent la capture visible.")
+    text("Rejouer la démonstration sur cette machine", "Mode application : vingt conteneurs, interface sur localhost:18080.\n\nMode qualité séparé : SonarQube et PostgreSQL dédiés sur localhost:19000 ; les services applicatifs sont temporairement arrêtés puis restaurés sans effacer leurs volumes.\n\nCette séparation respecte les 7,38 Gio disponibles dans Docker. Sonar Community analyse le Java ; les parcours frontend sont vérifiés dans Edge.")
     destination = ROOT / "docs/presentation/slides.json"
     destination.parent.mkdir(exist_ok=True)
     destination.write_text(json.dumps(slides, ensure_ascii=False, indent=2), encoding="utf-8")

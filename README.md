@@ -78,8 +78,9 @@ powershell -ExecutionPolicy Bypass -File microservices/scripts/Verify-All.ps1 -W
 Cette commande injecte des pannes réversibles dans les seuls conteneurs du projet,
 crée des données de validation identifiables et conserve les journaux immuables.
 Les rapports courants sont dans [docs/evidence/runtime](docs/evidence/runtime).
-Une analyse SonarQube n'est pas prétendue ; la couverture mesurée et la
-validation navigateur sont des preuves distinctes.
+SonarQube réel : gate strict OK, zéro constat ouvert et zéro avertissement.
+Couverture combinée 80,3 % (lignes 85,0 %, branches 67,5 %).
+Voir [EXCELLENCE.md](docs/EXCELLENCE.md) pour les preuves et le mode qualité séparé.
 
 ## Adresses locales
 

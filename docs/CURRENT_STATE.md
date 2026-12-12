@@ -3,7 +3,9 @@
 Excellence supplémentaire en cours, demandée explicitement le 12 décembre :
 SonarQube et captures Jira réelles dans la présentation. Voir EXCELLENCE.md.
 KAN-19 et KAN-20 sont In Progress ; KAN-12 est rouvert pendant ce travail.
-Les chiffres de livraison ci-dessous restent les résultats déjà vérifiés.
+Sonar est validé ; API 42, Edge 27, Postman 31/34 et observabilité 19 repassés
+après correction. Captures Sonar global et ticket Jira Done revues visuellement.
+Intégration et publication du support final en cours.
 
 Dépôt : https://github.com/Ayyoub-Mkadmi/events-microservices
 Dossier : C:/Users/Ayyoub/FORMATIK/DevOps/events-microservices
@@ -38,7 +40,9 @@ et pom.xml reste inchangé ; aucune copie de code tiers.
 - Interface française complète : http://localhost:18080 ; utilisateur etudiant.
   Secrets uniquement dans microservices/.env ignoré.
 - Présentation élargie validée : 28 slides/pages, descriptions visibles, aucune note orateur.
-- SonarQube non exécuté ; aucune analyse ou note fictive.
+- SonarQube réel : gate strict OK, zéro constat ouvert, zéro avertissement.
+  Couverture combinée 80,3 %, lignes 85,0 %, branches 67,5 % ; preuve du commit 2ab46e8.
+  Mode qualité séparé pour respecter le budget mémoire Docker. Voir EXCELLENCE.md.
 
 ## Traçabilité et clôture
 
